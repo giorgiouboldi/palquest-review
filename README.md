@@ -125,7 +125,3 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 - Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
 - The year axis is designed like in the other timelines. It could be interesting to understand if it can be rescaled to be from the oldest to the newest date of the timeline, in order to better visualize the events.
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
-
-**Placeholders and copyright**
-- Event descriptions and the example texts are placeholders. Highlight titles on the examples were taken from the screenshots supplied for the review; the final text comes from the thematic chronology data.
-- Images are the project photos in `assets/thematic/`.

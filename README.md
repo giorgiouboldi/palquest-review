@@ -70,6 +70,31 @@ Prototype: [chronologies.html](chronologies.html)
 - The two blocks stack, with the image above the text, and the divider is hidden.
 - The compact logo is used in the header.
 
+## Overall chronology (desktop and mobile)
+
+Prototype: [chronologies-overall.html](chronologies-overall.html)
+
+**Timeline scale**
+- The years axis is compressed from 1500 to 1900 and linear from 1900 to 2020, so the recent decades get more room.
+- Axis labels are 12px and sit above a thin tick line, matching the Figma design.
+
+**Periods**
+- Periods are compact rows: the title is left-aligned, the dates appear on hover, and a thin timeline strip runs under each title.
+- Opening a period shows its description, a picture with caption, and its events. The open period header stays under the sticky bar until the period ends.
+
+**Event rows and panel**
+- Each event row has a date column, a title and a small thumbnail. Key events are shown larger than main events.
+- The event panel uses dark 16px headings with a rule underneath, and closes with its Close button, a click outside, or Escape.
+
+**Toolbar and filters**
+- The toolbar has a search box ("Search events...") and a "Show" dropdown with All, Main events and Key events.
+- The Filters panel is full height, with four columns and dropdowns. Groups with sub-items can be expanded, and the Apply and Reset buttons stay pinned to the bottom.
+- "Jump to year" scrolls to the first event from that year in All events, and in Periods it opens the period that contains that year.
+
+**Mobile**
+- The layout is stacked as on the other pages. The search and view options open as rows under the toolbar buttons.
+- The compact logo is used in the header.
+
 ## Thematic chronology (desktop and mobile)
 
 Prototypes: [chronologies-thematic.html](chronologies-thematic.html) (list of themes), [thematic-example-long.html](thematic-example-long.html) ("Regulating Palestinian Land") and [thematic-example-short.html](thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing").

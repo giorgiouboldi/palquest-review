@@ -61,7 +61,13 @@ Prototype: [chronologies.html](chronologies.html)
 - The two sections sit side by side, each with an image above its title.
 - A thin vertical line divides the two blocks, with space on both sides.
 - "Explore section →" sits under the description.
-- New pictures were created from the images used in the periods and thematic chronologies.
+- Each card has one picture, chosen to stand for its section: the overall chronology card uses `assets/web/overall-chronology.jpg`, and the thematic chronology card uses `assets/web/thematic-chronology.jpg`.
+- Both pictures were made from photographs already used in the periods and thematic chronologies, so the hub introduces the archive with images the reader will see again inside each section.
+- The two images are shown below as they appear on the hub. Replacing either one only means swapping the file, as long as it keeps the same width-to-height proportion so the cards stay aligned.
+
+![Overall chronology picture on the hub](assets/web/overall-chronology.jpg)
+
+![Thematic chronology picture on the hub](assets/web/thematic-chronology.jpg)
 
 **Hover and click**
 - The whole card is clickable, with a hover effect similar to the home page: a light green background, the title turns green with an underline, and the image zooms in slightly.
@@ -77,6 +83,7 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 **Timeline scale**
 - The years axis is compressed from 1500 to 1900 and linear from 1900 to 2020, so the recent decades get more room.
 - Axis labels are 12px and sit above a thin tick line, matching the Figma design.
+- Between 1500 and 1900 there are three unlabelled century tick marks, at 1600, 1700 and 1800.
 
 **Periods**
 - Periods are compact rows: the title is left-aligned, the dates appear on hover, and a thin timeline strip runs under each title.
@@ -105,6 +112,7 @@ Prototypes: [chronologies-thematic.html](chronologies-thematic.html) (list of th
 - Hovering a tab turns its text green. On mobile the tabs become rounded chips in a horizontal row above the list, and the selected chip is filled dark.
 - Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
 - Timeline rows: years are always visible, and the title underlines on hover.
+- The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
 
 **Example pages (long and short)**
 - Header: a large title, the number of events (36 on the long page, 56 on the short page), and an introduction beside a photo with a caption. On mobile the text and photo stack full width, and the photo keeps a 4:3 ratio.

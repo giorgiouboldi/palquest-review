@@ -477,6 +477,10 @@ button, input, select { font: inherit; color: inherit; }
 
   /* ---------- Axis ---------- */
   var axis = $('#axis');
+  /* Century tick marks between 1500 and 1900 (no labels) */
+  [1600, 1700, 1800].forEach(function (y) {
+    var t = document.createElement('div'); t.className = 'axis__tick'; t.style.left = pct(y); axis.appendChild(t);
+  });
   [1500, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2030].forEach(function (y) {
     var t = document.createElement('div'); t.className = 'axis__tick'; t.style.left = pct(y); axis.appendChild(t);
     var l = document.createElement('div'); l.className = 'axis__lbl' + ([1900, 1950, 2000].indexOf(y) < 0 ? ' axis__lbl--sm' : ''); l.style.left = pct(y); l.textContent = y; axis.appendChild(l);

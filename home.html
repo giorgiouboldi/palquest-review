@@ -163,6 +163,17 @@ body.is-docked .col { overflow-y: auto; scrollbar-width: thin; scrollbar-color: 
 .sec:hover h3, .sec:focus-visible h3, .sec[aria-expanded="true"] h3 { color: var(--accent); }
 .sec:hover h3::after, .sec:focus-visible h3::after, .sec[aria-expanded="true"] h3::after { opacity: 1; transform: none; }
 .sec[aria-expanded="true"] { background: var(--accent-soft); }
+.search-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); background: var(--accent-soft); }
+.search-panel.is-open { grid-template-rows: 1fr; border-bottom: 1px solid var(--rule); }
+.search-panel > div { overflow: hidden; }
+.search-panel form { display: flex; gap: 8px; padding: 4px 12px 12px; }
+.search-panel input { flex: 1; min-width: 0; height: 44px; border: 1px solid var(--rule); border-radius: 22px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; padding: 0 16px; transition: border-color .15s, box-shadow .15s; }
+.search-panel input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.search-panel button { height: 44px; border: 0; border-radius: 22px; padding: 0 18px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; transition: transform .1s; }
+.search-try { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 16px; font-size: 13px; color: var(--muted); align-items: center; }
+.search-try button { height: auto; padding: 3px 10px; border-radius: 999px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); font-weight: 500; font-size: 13px; }
+.search-try button:hover { border-color: var(--accent); color: var(--accent); }
+.search-msg { margin: 0; padding: 0 12px 14px; font-size: 13px; color: var(--accent); min-height: 0; }
 
 
 /* Featured: stacked cards with full-width images */
@@ -431,7 +442,17 @@ body.menu-open { overflow: hidden; }
       <a class="sec" href="#biographies"><h3>Biographies</h3></a>
       <a class="sec" href="#places"><h3>Places</h3></a>
       <a class="sec" href="#documents"><h3>Documents</h3></a>
-      <a class="sec" href="#search"><h3>Search</h3></a>
+      <button class="sec" type="button" id="search-toggle" aria-expanded="false" aria-controls="search-panel"><h3>Search</h3></button>
+      <div class="search-panel" id="search-panel">
+        <div>
+          <form role="search" id="search-form">
+            <input id="q" type="search" placeholder="Name, place, event, document…" aria-label="Search the encyclopedia" autocomplete="off" tabindex="-1">
+            <button type="submit" tabindex="-1">Search</button>
+          </form>
+          <div class="search-try"><span>Try</span><button type="button" tabindex="-1">Nakba</button><button type="button" tabindex="-1">Oslo</button><button type="button" tabindex="-1">Edward Said</button><button type="button" tabindex="-1">Resolution 194</button></div>
+          <p class="search-msg" id="search-msg" aria-live="polite"></p>
+        </div>
+      </div>
       <div class="col__fade" aria-hidden="true"></div>
       <div style="height:40px"></div>
     </section>
@@ -686,6 +707,27 @@ body.menu-open { overflow: hidden; }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
+
+  /* Search section: expands in place */
+  const tog = document.getElementById('search-toggle');
+  const sp = document.getElementById('search-panel');
+  const q = document.getElementById('q');
+  const inner = sp.querySelectorAll('input, button');
+  tog.addEventListener('click', () => {
+    const open = tog.getAttribute('aria-expanded') !== 'true';
+    tog.setAttribute('aria-expanded', open);
+    sp.classList.toggle('is-open', open);
+    inner.forEach(el => el.tabIndex = open ? 0 : -1);
+    if (open) setTimeout(() => { q.focus({ preventScroll: true }); sp.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }, 200);
+  });
+  const msg = document.getElementById('search-msg');
+  function go(term) {
+    term = term.trim();
+    msg.textContent = term ? 'Opens results for “' + term + '”' : 'Type a name, place, event or document.';
+  }
+  document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); go(q.value); });
+  sp.querySelectorAll('.search-try button').forEach(b => b.addEventListener('click', () => { q.value = b.textContent; go(b.textContent); q.focus(); }));
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { tog.click(); tog.focus(); } });
 })();
 </script>
 </body>

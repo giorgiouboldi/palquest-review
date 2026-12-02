@@ -1,126 +1,97 @@
-# Palquest front-end review
+# Palquest front-end prototypes
 
-Design and interaction proposals for the Interactive Encyclopedia of the Palestine Question. Each page is a static prototype: open the HTML file in a browser. Images and fonts are in `assets/`.
+Static HTML, CSS and JavaScript prototypes for the Interactive Encyclopedia of the Palestine Question. They show the intended design and interaction for the home page and the chronology pages.
 
-## Home (desktop and mobile)
+These are prototypes, not the production site. They are meant to be implemented in the Drupal theme on the development site, not copied across as they are.
 
-Prototype: [home.html](home.html)
+- Development site: https://questdev.palestine-studies.org/en
+- Target theme: `bbCustomIPS` (Drupal 10, subtheme of Bootstrap Barrio)
+- The prototypes are shown in English. Arabic (right-to-left) is not covered here.
 
-**Scrolling**
-- The page scrolls more naturally. The intro banner stays in place and the three columns slide up over it.
-- Once the columns reach the top, the navigation bar appears and each column scrolls on its own.
-- Column titles stay pinned while scrolling, with the labels "Editors' selection" and "17 November".
-- A white gradient at the bottom of each column shows there is more to scroll.
+## Running the prototypes
 
-**Banner and navigation**
-- As requested the IPS logo is in the bottom-left of the banner, labelled "A project by".
-- The logo and text in the banner and navigation bar now share the same side margins as the columns below, so everything lines up.
-- The banner is a series of archival photos that fade slowly into each other every 5 seconds, instead of a single image. This gives the site a stronger visual identity and shows more of the archive.
-- The language switch is now a dropdown (English, Arabic). The current language has a checkmark, and Arabic is written in Arabic script so Arabic speakers can find it.
+There is no build step. Open any `.html` file in a browser. To avoid path issues, serve the repo root with a static server, for example:
 
-**Sections**
-- Search is now listed with the sections, after Documents, and opens a search box in place. Search is one of the main ways into the encyclopedia, so it should be on the home page.
+```
+python3 -m http.server 8000
+```
 
-**Featured**
-- All featured images use the same 3:2 crop, so the column looks even instead of mixing tall and wide images.
-- The "Highlight" and "Biography" labels use the site's font (Suisse). On the live site they show in Times because a font file is missing.
+Then open http://localhost:8000/home.html.
 
-**Event panel**
-- The panel closes when you click anywhere outside it, as well as with Close or the Escape key.
-- An "Open event in chronologies" button replaces the small icon next to the title. A labelled button makes it clearer what the link does.
+## Pages
 
-**Hover and click**
-- The whole row or card is clickable, not only the text. This also makes items easier to tap on mobile.
-- Hovering a section or event highlights the row in light green and shows an arrow.
-- Hovering a featured item shows "Read highlight →" or "Read biography →".
-- Images in Featured and It happened today zoom in slightly on hover.
+| File | Page | Notes |
+| --- | --- | --- |
+| `home.html` | Home (desktop and mobile) | Single file with inline CSS and JavaScript, including its own header code. |
+| `chronologies.html` | Chronologies hub | Two cards: overall and thematic chronology. |
+| `chronologies-overall.html` | Overall chronology | Timeline from 1500 to 2020, periods, events, search and filters. |
+| `chronologies-thematic.html` | Thematic chronologies | Four categories, grid and timeline views of 39 themes. |
+| `thematic-example-long.html` | Example theme (long) | Example page with 36 events. |
+| `thematic-example-short.html` | Example theme (short) | Example page with 56 events. |
 
-**Mobile**
-- The three columns become tabs (Sections, Featured, Today), so each list is one tap away instead of a long scroll.
-- The tab bar stays pinned under the navigation bar, and switching tabs jumps back to the top of the column.
-- The navigation bar uses the compact logo that was developed in the identity design phase: English on the English site, Arabic on the Arabic site. The logo files can be provided again if needed.
+## Repository layout
 
-**Performance**
-- Try to reduce the size of images if possible to reduce the loading time. 
+```
+*.html                 Page prototypes (see table above)
+assets/
+  web/                 Web-ready files used by the prototypes: resized images,
+                       logos, shared CSS and JS, event data, period images
+  thematic/            Project photos used by the thematic example pages
+  fonts/               Lyon Text and Suisse Intl (licensed, git-ignored)
+  (other files)        Original files supplied by the designer. Do not edit.
+_work/                 Working files and notes (git-ignored)
+docs/                  Local output folder (git-ignored)
+```
 
-**Accessibility notes (general)**
-- Everything works with the keyboard: Escape closes the panel and menus, and focus returns to where you were.
-- Every image has a text description, and the banner logo is the page's main heading.
-- Animations are reduced, and the banner photos stop changing, for visitors who turn motion down in their system settings.
+New pages follow the same pattern: the page at the root, its assets in `assets/web/`.
 
-## Chronologies hub (desktop and mobile)
+## Shared code
 
-Prototype: [chronologies.html](chronologies.html)
+- `assets/web/site-header.css` and `assets/web/site-header.js`: the header, language dropdown and side menu. Used by the chronology pages and the example pages. `home.html` does not use them and has its own header code, so merging the two is a sensible first step.
+- `assets/web/overall-events.js`: the event data for the overall chronology, also loaded by the thematic pages. Each event has `id`, `date`, `y` (decimal year), `title`, `cls` (for example `xl` for key events), `meta`, `period`, and `img`. The file header records that it was generated from the Palquest export of June 2023.
 
-**Content**
-- The "The requested page could not be found" line under the intro is removed. The page title on /chronologies also reads "Page not found", so the route needs checking.
-- The intro matches the live site: title on the left, the paragraph on the right, with a thin rule underneath.
-- Each section shows its count between the title and the description: 13 periods (Overall Chronology) and 39 themes (Thematic Chronologies). The count is styled like the years on the live thematic page.
+## Design conventions
 
-**Layout**
-- The two sections sit side by side, each with an image above its title.
-- A thin vertical line divides the two blocks, with space on both sides.
-- "Explore section →" sits under the description.
-- Each card has one picture, chosen to stand for its section: the overall chronology card uses `assets/web/overall-chronology.jpg`, and the thematic chronology card uses `assets/web/thematic-chronology.jpg`.
-- Both pictures were made from photographs already used in the periods and thematic chronologies, so the hub introduces the archive with images the reader will see again inside each section.
-- The two images are shown below as they appear on the hub. Replacing either one only means swapping the file, as long as it keeps the same width-to-height proportion so the cards stay aligned.
+Keep these consistent when adding or changing pages.
 
-![Overall chronology picture on the hub](assets/web/overall-chronology.jpg)
+- **Layout:** one container, max-width 1320px, with a 12px text inset. The header, banner and content share the same left and right edges.
+- **Colours:** ink `#0f2a20`, accent green `#2f8664`, light green `#e6f2ec`, rules `#dfe5e1`, dark banner and menu green `#06281e`. Light theme only; there is no dark mode.
+- **Fonts:** Lyon Text for serif titles, Suisse Intl for text and UI. One weight each, with `font-synthesis: none`.
+- **Breakpoint:** 960px. Below this, the three columns become tabs.
+- **Hover:** rows get a light green background; titles turn green with a thin underline; sections and events show a small arrow. Images zoom slightly (scale 1.05). No click or ripple effects.
+- **Clickable areas:** the whole row or card is the link, not only its text.
+- **Panels:** event panels and the side menu slide in from the right and close on Close, a click outside, or Escape. Event panels end with a dark "Open event in chronologies" button.
+- **Archival photos:** 75% `#06281E` overlay, then multiply with `#C7D7CD`.
+- **Image crops:** featured images use a 3:2 crop. Hub images must keep their width-to-height ratio so the cards stay aligned.
+- **Accessibility:** keyboard focus and operation, alt text on images, and `prefers-reduced-motion` respected (the banner stops changing).
 
-![Thematic chronology picture on the hub](assets/web/thematic-chronology.jpg)
+## Fonts
 
-**Hover and click**
-- The whole card is clickable, with a hover effect similar to the home page: a light green background, the title turns green with an underline, and the image zooms in slightly.
+The prototypes load Lyon Text and Suisse Intl. The live theme also references fonts that have no font file, so those rules fall back to system fonts:
 
-**Mobile**
-- The two blocks stack, with the image above the text, and the divider is hidden.
-- The compact logo is used in the header.
+- PP Neue Montreal (home card labels)
+- Fedra Serif Arabic Medium (side menu headings)
+- Fedra Sans Arabic Bold and Book (platform header and side menu links)
 
-## Overall chronology (desktop and mobile)
+Decide for each rule whether to add the licensed font file or switch to Suisse Intl or Lyon Text. The font files are licensed for the site's domain only. Do not publish them elsewhere.
 
-Prototype: [chronologies-overall.html](chronologies-overall.html)
+## Images
 
-**Timeline scale**
-- The years axis is compressed from 1500 to 1900 and linear from 1900 to 2020, so the recent decades get more room.
-- Axis labels are 12px and sit above a thin tick line, matching the Figma design.
-- Between 1500 and 1900 there are three unlabelled century tick marks, at 1600, 1700 and 1800.
+- Use the `assets/web/` copies in pages, not the originals in `assets/`. Web copies are resized to a maximum of 1200px. Banner photos have `-1200` versions for phones.
+- Some placeholder images in the chronology scripts load from `external-content.duckduckgo.com`. Replace them with project images before production.
 
-**Periods**
-- Periods are compact rows: the title is left-aligned, the dates appear on hover, and a thin timeline strip runs under each title.
-- Opening a period shows its description, a picture with caption, and its events. The open period header stays under the sticky bar until the period ends.
+## Known gaps in the prototypes
 
-**Event rows and panel**
-- Each event row has a date column, a title and a small thumbnail. Key events are shown larger than main events.
-- The event panel uses dark 16px headings with a rule underneath, and closes with its Close button, a click outside, or Escape.
+- Event descriptions and the example theme texts are placeholders. Highlight titles on the examples are taken from review screenshots.
+- Links do not navigate, except within the prototypes.
+- Page text is copied from the development site as of 17 November 2026.
+- The prototype loads all event data at once. In production, load each period's events when it is opened.
 
-**Toolbar and filters**
-- The toolbar has a search box ("Search events...") and a "Show" dropdown with All, Main events and Key events.
-- The Filters panel is full height, with four columns and dropdowns. Groups with sub-items can be expanded, and the Apply and Reset buttons stay pinned to the bottom.
-- "Jump to year" scrolls to the first event from that year in All events, and in Periods it opens the period that contains that year.
+## Working on the repo
 
-**Mobile**
-- The layout is stacked as on the other pages. The search and view options open as rows under the toolbar buttons.
-- The compact logo is used in the header.
+- Edit the HTML, CSS and JavaScript files directly. There is no build step.
+- Do not edit the originals in `assets/`.
+- `_work/`, `docs/` and `assets/fonts/` are git-ignored. Keep them out of commits.
+- `REVIEW-NOTES.md` is the design review log, with page-by-page points from the review.
 
-## Thematic chronology (desktop and mobile)
-
-Prototypes: [chronologies-thematic.html](chronologies-thematic.html) (list of themes), [thematic-example-long.html](thematic-example-long.html) ("Regulating Palestinian Land") and [thematic-example-short.html](thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing").
-
-**Theme list (chronologies-thematic.html)**
-- Category filter: in Grid view the four categories are vertical tabs on the left, each with its number of themes. The active tab is shown with dark text, and the tabs sit on the same left and right edges as the header and toolbar.
-- In Timeline view the category dropdown ("Show") stays in the toolbar, because the tabs are hidden there. Both controls filter the same list.
-- Hovering a tab turns its text green. On mobile the tabs become rounded chips in a horizontal row above the list, and the selected chip is filled dark.
-- Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
-- Timeline rows: years are always visible, and the title underlines on hover.
-- The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
-
-**Example pages (long and short)**
-- Header: a large title, the number of events (36 on the long page, 56 on the short page), and an introduction beside a photo with a caption. On mobile the text and photo stack full width, and the photo keeps a 4:3 ratio.
-- Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
-- Highlight cards: a 105px image with the title and subtitle beside it. Hovering a card lifts it slightly, zooms the image and underlines the title in green.
-- Timeline: a "Related Events" heading sits above a year axis. Years are shown above the axis, ticks hang below it, and a thin grey baseline runs the full width. Each event row has a date, title and optional thumbnail. Key events are shown larger, and the short page shows the first-phase range as a band.
-- Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
-
-**Placeholders and copyright**
-- Event descriptions and the example texts are placeholders. Highlight titles on the examples were taken from the screenshots supplied for the review; the final text comes from the thematic chronology data.
-- Images are the project photos in `assets/thematic/`.
+Maintainer: Giorgio Uboldi (GitHub: giorgiouboldi).

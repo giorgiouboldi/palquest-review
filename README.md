@@ -2,21 +2,33 @@
 
 Design and interaction proposals for the Interactive Encyclopedia of the Palestine Question. Each page is a static prototype: open the HTML file in a browser. Images and fonts are in `assets/`.
 
+## Header and nav
+
+Applies to all pages.
+
+**Banner and logo (home)**
+- As requested the IPS logo is in the bottom-left of the banner, labelled "A project by".
+- The logo and text in the banner and navigation bar now share the same side margins as the columns below, so everything lines up.
+- The banner is a series of archival photos that fade slowly into each other every 5 seconds, instead of a single image. This gives the site a stronger visual identity and shows more of the archive.
+
+**Navigation bar (home)**
+- Once the columns reach the top, the navigation bar appears and each column scrolls on its own.
+
+**Language switch**
+- The language switch is now a dropdown (English, Arabic). The current language has a checkmark, and Arabic is written in Arabic script so Arabic speakers can find it.
+
+**Mobile**
+- The navigation bar uses the compact logo that was developed in the identity design phase: English on the English site, Arabic on the Arabic site. The logo files can be provided again if needed.
+- The compact logo is used in the header of the chronologies hub and the overall chronology.
+
 ## Home (desktop and mobile)
 
 Prototype: [home.html](home.html)
 
 **Scrolling**
 - The page scrolls more naturally. The intro banner stays in place and the three columns slide up over it.
-- Once the columns reach the top, the navigation bar appears and each column scrolls on its own.
 - Column titles stay pinned while scrolling, with the labels "Editors' selection" and "17 November".
 - A white gradient at the bottom of each column shows there is more to scroll.
-
-**Banner and navigation**
-- As requested the IPS logo is in the bottom-left of the banner, labelled "A project by".
-- The logo and text in the banner and navigation bar now share the same side margins as the columns below, so everything lines up.
-- The banner is a series of archival photos that fade slowly into each other every 5 seconds, instead of a single image. This gives the site a stronger visual identity and shows more of the archive.
-- The language switch is now a dropdown (English, Arabic). The current language has a checkmark, and Arabic is written in Arabic script so Arabic speakers can find it.
 
 **Sections**
 - Search is now listed with the sections, after Documents, and opens a search box in place. Search is one of the main ways into the encyclopedia, so it should be on the home page.
@@ -38,7 +50,6 @@ Prototype: [home.html](home.html)
 **Mobile**
 - The three columns become tabs (Sections, Featured, Today), so each list is one tap away instead of a long scroll.
 - The tab bar stays pinned under the navigation bar, and switching tabs jumps back to the top of the column.
-- The navigation bar uses the compact logo that was developed in the identity design phase: English on the English site, Arabic on the Arabic site. The logo files can be provided again if needed.
 
 **Performance**
 - Try to reduce the size of images if possible to reduce the loading time. 
@@ -74,7 +85,6 @@ Prototype: [chronologies.html](chronologies.html)
 
 **Mobile**
 - The two blocks stack, with the image above the text, and the divider is hidden.
-- The compact logo is used in the header.
 
 ## Overall chronology (desktop and mobile)
 
@@ -100,7 +110,6 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 
 **Mobile**
 - The layout is stacked as on the other pages. The search and view options open as rows under the toolbar buttons.
-- The compact logo is used in the header.
 
 ## Thematic chronology (desktop and mobile)
 

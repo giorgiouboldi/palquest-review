@@ -108,12 +108,9 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
 
 **Theme list (chronologies-thematic.html)**
-- Category filter: in Grid view the four categories are vertical tabs on the left, each with its number of themes. The active tab is shown with dark text, and the tabs sit on the same left and right edges as the header and toolbar.
-- In Timeline view the category dropdown ("Show") stays in the toolbar, because the tabs are hidden there. Both controls filter the same list.
-- The same logic applies here where space allows: the category filter should be shown as a switch rather than hidden in a dropdown, so the user can see every option.
-- Hovering a tab turns its text green. On mobile the tabs become rounded chips in a horizontal row above the list, and the selected chip is filled dark.
+- Category filter: in Grid view they have been improved with the number of chronologies.
+- On mobile the category filter becomes rounded chips in a horizontal row above the list, and the selected category chip is filled dark.
 - Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
-- Timeline rows: years are always visible, and the title underlines on hover.
 - The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
 
 ## Thematic chronologies pages (desktop and mobile)

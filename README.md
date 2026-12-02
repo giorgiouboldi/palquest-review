@@ -80,6 +80,8 @@ Prototype: [chronologies.html](chronologies.html)
 
 ## Overall chronology (desktop and mobile)
 
+> **NOTE:** The visualization and the data are not real. They are placeholders, and there are sometimes mistakes in the visualization, content and images.
+
 Prototype: [chronologies-overall.html](chronologies-overall.html)
 
 **Timeline scale**
@@ -105,10 +107,6 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 
 Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
 
-Individual chronologies:
-- [thematic-example-long.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-long.html) ("Regulating Palestinian Land")
-- [thematic-example-short.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing")
-
 **Theme list (chronologies-thematic.html)**
 - Category filter: in Grid view the four categories are vertical tabs on the left, each with its number of themes. The active tab is shown with dark text, and the tabs sit on the same left and right edges as the header and toolbar.
 - In Timeline view the category dropdown ("Show") stays in the toolbar, because the tabs are hidden there. Both controls filter the same list.
@@ -119,6 +117,8 @@ Individual chronologies:
 - The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
 
 **Example pages (long and short)**
+- [thematic-example-long.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-long.html) ("Regulating Palestinian Land")
+- [thematic-example-short.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing")
 - Header: a large title, the number of events (36 on the long page, 56 on the short page), and an introduction beside a photo with a caption. On mobile the text and photo stack full width, and the photo keeps a 4:3 ratio.
 - Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
 - Highlight cards: a 105px image with the title and subtitle beside it. Hovering a card lifts it slightly, zooms the image and underlines the title in green.

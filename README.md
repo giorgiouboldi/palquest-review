@@ -116,7 +116,8 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 - Timeline rows: years are always visible, and the title underlines on hover.
 - The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
 
-**Example pages (long and short)**
+## Thematic chronologies pages (desktop and mobile)
+
 - [thematic-example-long.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-long.html) ("Regulating Palestinian Land")
 - [thematic-example-short.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing")
 - Header: a large title, the number of events (36 on the long page, 56 on the short page), and an introduction beside a photo with a caption. On mobile the text and photo stack full width, and the photo keeps a 4:3 ratio.

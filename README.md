@@ -103,7 +103,7 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 **Mobile**
 - The layout is stacked as on the other pages. The search and view options open as rows under the toolbar buttons.
 
-## Thematic chronology (desktop and mobile)
+## Thematic chronologies (desktop and mobile)
 
 Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
 

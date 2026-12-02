@@ -84,6 +84,9 @@ Prototype: [chronologies.html](chronologies.html)
 
 Prototype: [chronologies-overall.html](chronologies-overall.html)
 
+**Breadcrumb**
+- Breadcrumb: "← Chronologies / Overall Chronology" above the title.
+
 **Timeline scale**
 - The years axis is compressed from 1500 to 1900 and linear from 1900 to 2020, so the recent decades get more room.
 - Axis labels are 12px and sit above a thin tick line, matching the Figma design.
@@ -108,6 +111,7 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
 
 **Theme list (chronologies-thematic.html)**
+- Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
 - Category filter: in Grid view they have been improved with the number of chronologies.
 - On mobile the category filter becomes rounded chips in a horizontal row above the list, and the selected category chip is filled dark.
 - Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
@@ -117,10 +121,9 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 
 - [thematic-example-long.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-long.html) ("Regulating Palestinian Land")
 - [thematic-example-short.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing")
-- Header: a large title, the number of events (36 on the long page, 56 on the short page), and an introduction beside a photo with a caption. On mobile the text and photo stack full width, and the photo keeps a 4:3 ratio.
+- Header as previously developed. The highlights, since there were many, have been moved.
 - Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
-- Highlight cards: a 105px image with the title and subtitle beside it. Hovering a card lifts it slightly, zooms the image and underlines the title in green.
-- Timeline: a "Related Events" heading sits above a year axis. Years are shown above the axis, ticks hang below it, and a thin grey baseline runs the full width. Each event row has a date, title and optional thumbnail. Key events are shown larger, and the short page shows the first-phase range as a band.
+- The year axis is designed like in the other timelines. It could be interesting to understand if it can be rescaled to be from the oldest to the newest date of the timeline, in order to better visualize the events.
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
 
 **Placeholders and copyright**

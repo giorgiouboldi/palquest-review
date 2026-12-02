@@ -70,9 +70,10 @@ Prototype: [chronologies.html](chronologies.html)
 - The two sections sit side by side, each with an image above its title.
 - Both pictures were made from photographs already used in the periods and thematic chronologies, so the hub introduces the archive with images the reader will see again inside each section.
 
-![Overall chronology picture on the hub](assets/web/overall-chronology.jpg)
-
-![Thematic chronology picture on the hub](assets/web/thematic-chronology.jpg)
+<p align="center">
+  <img src="assets/web/overall-chronology.jpg" alt="Overall chronology picture on the hub" width="48%">
+  <img src="assets/web/thematic-chronology.jpg" alt="Thematic chronology picture on the hub" width="48%">
+</p>
 
 **Mobile**
 - The two blocks stack, with the image above the text, and the divider is hidden.

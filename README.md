@@ -69,3 +69,25 @@ Prototype: [chronologies.html](chronologies.html)
 **Mobile**
 - The two blocks stack, with the image above the text, and the divider is hidden.
 - The compact logo is used in the header.
+
+## Thematic chronology (desktop and mobile)
+
+Prototypes: [chronologies-thematic.html](chronologies-thematic.html) (list of themes), [thematic-example-long.html](thematic-example-long.html) ("Regulating Palestinian Land") and [thematic-example-short.html](thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing").
+
+**Theme list (chronologies-thematic.html)**
+- Category filter: in Grid view the four categories are vertical tabs on the left, each with its number of themes. The active tab is shown with dark text, and the tabs sit on the same left and right edges as the header and toolbar.
+- In Timeline view the category dropdown ("Show") stays in the toolbar, because the tabs are hidden there. Both controls filter the same list.
+- Hovering a tab turns its text green. On mobile the tabs become rounded chips in a horizontal row above the list, and the selected chip is filled dark.
+- Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
+- Timeline rows: years are always visible, and the title underlines on hover.
+
+**Example pages (long and short)**
+- Header: a large title, the number of events (36 on the long page, 56 on the short page), and an introduction beside a photo with a caption. On mobile the text and photo stack full width, and the photo keeps a 4:3 ratio.
+- Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
+- Highlight cards: a 105px image with the title and subtitle beside it. Hovering a card lifts it slightly, zooms the image and underlines the title in green.
+- Timeline: a "Related Events" heading sits above a year axis. Years are shown above the axis, ticks hang below it, and a thin grey baseline runs the full width. Each event row has a date, title and optional thumbnail. Key events are shown larger, and the short page shows the first-phase range as a band.
+- Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
+
+**Placeholders and copyright**
+- Event descriptions and the example texts are placeholders. Highlight titles on the examples were taken from the screenshots supplied for the review; the final text comes from the thematic chronology data.
+- Images are the project photos in `assets/thematic/`.

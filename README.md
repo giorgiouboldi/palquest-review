@@ -64,24 +64,15 @@ Prototype: [home.html](home.html)
 Prototype: [chronologies.html](chronologies.html)
 
 **Content**
-- The "The requested page could not be found" line under the intro is removed. The page title on /chronologies also reads "Page not found", so the route needs checking.
-- The intro matches the live site: title on the left, the paragraph on the right, with a thin rule underneath.
 - Each section shows its count between the title and the description: 13 periods (Overall Chronology) and 39 themes (Thematic Chronologies). The count is styled like the years on the live thematic page.
 
 **Layout**
 - The two sections sit side by side, each with an image above its title.
-- A thin vertical line divides the two blocks, with space on both sides.
-- "Explore section →" sits under the description.
-- Each card has one picture, chosen to stand for its section: the overall chronology card uses `assets/web/overall-chronology.jpg`, and the thematic chronology card uses `assets/web/thematic-chronology.jpg`.
 - Both pictures were made from photographs already used in the periods and thematic chronologies, so the hub introduces the archive with images the reader will see again inside each section.
-- The two images are shown below as they appear on the hub. Replacing either one only means swapping the file, as long as it keeps the same width-to-height proportion so the cards stay aligned.
 
 ![Overall chronology picture on the hub](assets/web/overall-chronology.jpg)
 
 ![Thematic chronology picture on the hub](assets/web/thematic-chronology.jpg)
-
-**Hover and click**
-- The whole card is clickable, with a hover effect similar to the home page: a light green background, the title turns green with an underline, and the image zooms in slightly.
 
 **Mobile**
 - The two blocks stack, with the image above the text, and the divider is hidden.
@@ -98,13 +89,11 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 **Periods**
 - Periods are compact rows: the title is left-aligned, the dates appear on hover, and a thin timeline strip runs under each title.
 - Opening a period shows its description, a picture with caption, and its events. The open period header stays under the sticky bar until the period ends.
-
-**Event rows and panel**
-- Each event row has a date column, a title and a small thumbnail. Key events are shown larger than main events.
-- The event panel uses dark 16px headings with a rule underneath, and closes with its Close button, a click outside, or Escape.
+- Periods and events have been redesigned in size to display more content to the user.
 
 **Toolbar and filters**
 - The toolbar has a search box ("Search events...") and a "Show" dropdown with All, Main events and Key events.
+- The switch between Periods and All events is now a switch, not a dropdown. There is space for it, and the options should not be hidden from the user.
 - The Filters panel is full height, with four columns and dropdowns. Groups with sub-items can be expanded, and the Apply and Reset buttons stay pinned to the bottom.
 - "Jump to year" scrolls to the first event from that year in All events, and in Periods it opens the period that contains that year.
 
@@ -113,11 +102,16 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 
 ## Thematic chronology (desktop and mobile)
 
-Prototypes: [chronologies-thematic.html](chronologies-thematic.html) (list of themes), [thematic-example-long.html](thematic-example-long.html) ("Regulating Palestinian Land") and [thematic-example-short.html](thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing").
+Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
+
+Individual chronologies:
+- [thematic-example-long.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-long.html) ("Regulating Palestinian Land")
+- [thematic-example-short.html](https://github.com/giorgiouboldi/palquest-review/blob/main/thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing")
 
 **Theme list (chronologies-thematic.html)**
 - Category filter: in Grid view the four categories are vertical tabs on the left, each with its number of themes. The active tab is shown with dark text, and the tabs sit on the same left and right edges as the header and toolbar.
 - In Timeline view the category dropdown ("Show") stays in the toolbar, because the tabs are hidden there. Both controls filter the same list.
+- The same logic applies here where space allows: the category filter should be shown as a switch rather than hidden in a dropdown, so the user can see every option.
 - Hovering a tab turns its text green. On mobile the tabs become rounded chips in a horizontal row above the list, and the selected chip is filled dark.
 - Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
 - Timeline rows: years are always visible, and the title underlines on hover.

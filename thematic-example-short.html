@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Military Operations and Zionist Ethnic Cleansing | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #06281e; --grey: #a8a39f; --rule: #dbdbdb;
+  --hl: #4ca487; --light: #c7d7cd; --soft: #e6f2ec;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 60px; --bar: 64px;
+  --edge: max(16px, calc((100% - 1296px) / 2));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 20px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- Sticky header and secondary bar (Figma: navbar 60px, secondary bar 64px) ---------- */
+.bar { position: sticky; top: var(--hdr); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar__in { margin: 0 var(--edge); height: var(--bar); display: flex; align-items: center; gap: 24px; padding: 8px 0; }
+.bar__group { display: flex; align-items: center; gap: 8px; }
+.bar__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+#cat-select { width: 180px; max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.lbl { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; }
+.search { width: 196px; height: 36px; border: 1px solid var(--rule); border-radius: 6px; padding: 0 16px; font-size: 14px; background: var(--paper); }
+.search::placeholder { color: var(--ink); opacity: .75; }
+.search:focus { outline: 2px solid var(--hl); outline-offset: 1px; border-color: transparent; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; padding: 2px; background: var(--paper); }
+.seg__btn { border: 0; background: none; height: 32px; padding: 0 14px; border-radius: 4px; font-size: 14px; letter-spacing: -.02em; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.seg__btn:hover:not([aria-pressed="true"]) { background: var(--soft); }
+.seg__btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.dd { height: 36px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; padding: 4px 32px 4px 16px; font-size: 14px; letter-spacing: -.02em; appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 17px) 17px, calc(100% - 12px) 17px; background-size: 5px 5px; background-repeat: no-repeat; transition: background-color .2s var(--ease); }
+.dd:hover { background-color: #0d3d2e; }
+.btn { height: 36px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; padding: 0 16px; font-size: 14px; letter-spacing: -.02em; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color .2s var(--ease); }
+.btn:hover { background: var(--hl); }
+.btn--ghost { background: var(--paper); color: var(--ink); border: 1px solid var(--rule); }
+.btn--ghost:hover { background: var(--soft); color: var(--ink); }
+
+/* Years axis (Figma: 12px labels, thin tick line) */
+.axis { margin: 0 var(--edge); position: relative; height: 32px; border-bottom: 1px solid var(--rule); font-size: 12px; }
+.axis__lbl { position: absolute; bottom: 8px; transform: translateX(-50%); white-space: nowrap; font-feature-settings: "lnum" 1, "tnum" 1; }
+.axis__tick { position: absolute; bottom: 0; width: 1px; height: 5px; background: var(--ink); }
+
+/* ---------- Page head ---------- */
+.head { margin: 0; padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
+.head .crumb { grid-column: 1 / -1; }
+.crumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--grey); margin: 0 0 12px; }
+.crumb a { text-decoration: none; transition: color .2s var(--ease); }
+.crumb a:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 3.8vw, 56px); line-height: 1; letter-spacing: -.01em; }
+.head .lede { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
+
+/* ---------- Periods ---------- */
+/* Periods: compact rows, title left-aligned, dates on hover, timeline as a thin strip under each title */
+.per__row { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 64px; padding: 0 0 6px; cursor: pointer; position: relative; transition: background-color .3s var(--ease); }
+.per__row:focus-visible { outline: 2px solid var(--hl); outline-offset: -2px; }
+.per__name { font-size: 28px; line-height: 1; white-space: nowrap; position: relative; z-index: 1; }
+.per__dates { font-size: 16px; color: var(--grey); margin-left: 16px; opacity: 0; transform: translateX(-4px); display: inline-block; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.per__row:hover .per__dates, .per__row:focus-visible .per__dates { opacity: 1; transform: none; }
+.per__plus { font-size: 24px; line-height: 1; padding-right: 16px; transition: transform .35s var(--ease); }
+.per__band { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none; }
+.per__band i { position: absolute; top: 0; bottom: 0; background: var(--hl); transition: background-color .3s var(--ease); }
+.per__row:hover .per__band i { background: #3d9a78; }
+.per[data-open="true"] .per__row { background: var(--light); }
+.per[data-open="true"] .per__plus { transform: rotate(45deg); }
+.per__row:hover { background: var(--soft); }
+.per__row:hover .per__name, .per__row:focus-visible .per__name { text-decoration: underline; text-underline-offset: 3px; }
+.per[data-open="true"] .per__row:hover { background: var(--light); }
+
+.list { margin: 0 var(--edge); padding-bottom: 80px; }
+.per { border-bottom: 1px solid var(--rule); }
+.per__body { padding: 16px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 506px; gap: 40px 140px; }
+.per__body[hidden] { display: none; }
+.per__text { padding-left: 0; }
+.per__text p { margin: 0 0 20px; font-size: 18px; line-height: 20px; }
+.per__read { display: inline-flex; align-items: center; height: 38px; padding: 4px 16px; border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; font-size: 16px; letter-spacing: -.02em; transition: background-color .2s var(--ease); }
+.per__read:hover { background: var(--hl); }
+.per__fig { margin: 0; }
+.per__fig .frame { overflow: hidden; border-radius: 2px; aspect-ratio: 506 / 294; background: var(--soft); }
+.per__fig img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.per__fig:hover img { transform: scale(1.04); }
+.per__fig figcaption { font-size: 13px; line-height: 14px; margin-top: 8px; }
+.per__fig figcaption .src { color: var(--grey); display: block; }
+.per__events { grid-column: 1 / -1; }
+
+/* ---------- Event rows (Figma: date 196px, title 856px, thumbnail 37px) ---------- */
+.ev { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 196px minmax(0, 1fr) 37px; column-gap: 24px; align-items: center; width: 100%; min-height: 40px; padding: 8px 0; border-top: 1px solid var(--rule); cursor: pointer; overflow: hidden; transition: background-color .25s var(--ease); }
+.ev:focus-visible { outline: 2px solid var(--hl); outline-offset: -2px; }
+.ev:hover { background: var(--soft); }
+.ev__d { font-size: 16px; line-height: 20px; color: var(--grey); white-space: nowrap; transition: color .25s var(--ease); }
+.ev__t { font-size: 16px; line-height: 20px; position: relative; z-index: 1; transition: transform .35s var(--ease), color .3s var(--ease); }
+.ev__t::after { content: "→"; margin-left: 8px; color: var(--hl); opacity: 0; display: inline-block; transform: translateX(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.ev--main .ev__t { font-size: 24px; line-height: 1.1; }
+.ev--xl .ev__t { font-size: 32px; line-height: 1.1; }
+.ev:hover .ev__t { transform: translateX(6px); color: var(--hl); }
+.ev:hover .ev__t::after { opacity: 1; transform: none; }
+.ev:hover .ev__d { color: var(--ink); }
+.ev__mark { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--hl); pointer-events: none; transition: width .3s var(--ease), background-color .3s var(--ease); }
+.ev:hover .ev__mark { width: 2px; background: #3d9a78; }
+.ev__thumb { width: 37px; height: 37px; border-radius: 2px; overflow: hidden; background: var(--soft); position: relative; z-index: 1; }
+.ev__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.ev:hover .ev__thumb img { transform: scale(1.08); }
+
+/* ---------- Side panels ---------- */
+.panel { position: fixed; top: 0; right: 0; height: 100dvh; width: min(560px, 100%); background: var(--paper); z-index: 60; box-shadow: -16px 0 36px rgba(6, 40, 30, .12); transform: translateX(100%); transition: transform .4s var(--ease); overflow: auto; overscroll-behavior: contain; visibility: hidden; }
+.panel.is-open { transform: none; visibility: visible; }
+.panel__in { padding: 28px 40px 40px; }
+.panel__top { display: flex; justify-content: flex-end; }
+.panel__close { background: none; border: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; transition: color .2s var(--ease); }
+.panel__close:hover { color: var(--hl); }
+.filters h2 { font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0 0 24px; }
+.filters { width: min(1200px, calc(100% - 40px)); top: 27px; right: 20px; height: calc(100dvh - 54px); }
+.filters .panel__in { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 24px 32px 32px; }
+.filters h2 { font-size: 40px; }
+.filters__grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 0; flex: 1; min-height: 0; overflow: auto; margin-top: 24px; }
+.filters__grid > .fgroup { padding: 0 24px; border-left: 1px solid var(--rule); }
+.filters__grid > .fgroup:first-child { padding-left: 0; border-left: 0; }
+.fgroup ul.sub { padding-left: 24px; }
+.fgroup h3 { font-size: 24px; font-weight: 400; color: var(--ink); margin: 0 0 12px; }
+.fgroup ul { list-style: none; margin: 0; padding: 0; }
+.fgroup label { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 14px; transition: color .2s var(--ease); }
+.fgroup label:hover { color: var(--hl); }
+.fgroup input { accent-color: var(--ink); width: 15px; height: 15px; margin: 0; }
+.fgroup .n { margin-left: auto; font-size: 12px; color: var(--ink); background: var(--soft); border-radius: 999px; padding: 1px 8px; }
+.fgroup .all { color: var(--ink); text-transform: uppercase; font-size: 14px; letter-spacing: .02em; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 4px; }
+.filters__act { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.evp__date { font-size: 17px; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
+.evp h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.12; margin: 6px 0 0; text-wrap: balance; }
+.meta { margin: 36px 0 0; border-top: 1px solid var(--rule); }
+.meta div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.meta dt { color: var(--grey); }
+.meta dd { margin: 0; }
+.meta dd a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); transition: color .2s var(--ease); }
+.meta dd a:hover { color: var(--hl); text-decoration-color: var(--hl); }
+.evp__text { margin: 32px 0 0; font-size: 17px; line-height: 1.55; max-width: 62ch; }
+.evp__text p { margin: 0 0 1em; }
+.evp h3 { font-size: 14px; font-weight: 400; color: var(--grey); margin: 28px 0 8px; }
+.rel { display: block; padding: 12px 0; border-top: 1px solid var(--rule); text-decoration: none; transition: color .2s var(--ease); }
+.rel:hover .rel__t, .evp__row:hover .evp__t, .evp__txt:hover .evp__t, .evp__place:hover .evp__t, .thm:hover .evp__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.evp__row:hover img, .thm:hover img { opacity: .85; }
+.evp__row img, .thm img { transition: opacity .3s var(--ease); }
+.evp__row, .evp__txt, .evp__place, .thm { color: inherit; text-decoration: none; cursor: pointer; }
+.evp__t { transition: color .2s var(--ease); }
+.rel__d { display: block; font-size: 14px; color: var(--grey); }
+.rel--ic { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; }
+.rel__ic { color: var(--ink); display: block; }
+.rel__ic svg { display: block; }
+.evp__row, .evp__txt, .evp__place { display: grid; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); align-items: start; }
+.evp__row { grid-template-columns: 56px minmax(0, 1fr); }
+.evp__row img { width: 56px; height: 56px; object-fit: cover; border-radius: 2px; display: block; }
+.evp__txt { grid-template-columns: 120px minmax(0, 1fr); }
+.evp__place { grid-template-columns: 80px minmax(0, 1fr); }
+.evp__y, .evp__cat { font-size: 14px; color: var(--grey); display: block; }
+.evp__cat { font-size: 12px; text-transform: uppercase; letter-spacing: .02em; padding-top: 2px; }
+.evp__t { font-size: 14px; display: block; }
+.evp__sub { font-size: 14px; color: var(--grey); display: block; margin-top: 4px; }
+.thm { display: block; max-width: 352px; text-decoration: none; padding: 12px 0; }
+.thm img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; margin-bottom: 8px; }
+.thm .evp__y { margin-bottom: 2px; }
+.hl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); text-decoration: none; }
+.hl img { width: 96px; height: 64px; object-fit: cover; border-radius: 2px; transition: transform .5s var(--ease); }
+.hl:hover img { transform: scale(1.04); }
+.hl:hover .hl__t { color: var(--hl); }
+.hl__t { transition: color .2s var(--ease); }
+.hl__s { display: block; font-size: 14px; color: var(--grey); margin-top: 4px; }
+.evp__fig { display: grid; grid-template-columns: 289px minmax(0, 1fr); gap: 24px; margin: 24px 0; }
+.evp__fig img { width: 289px; height: 288px; object-fit: cover; border-radius: 2px; display: block; }
+.evp__fig figcaption { font-size: 14px; line-height: 1.4; align-self: start; }
+.evp__fig figcaption .src { color: var(--grey); display: block; margin-top: 8px; }
+.evp__ph { display: block; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--grey); }
+.evp__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.evp__thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+
+.note { margin: 0 var(--edge); padding: 0 0 40px; font-size: 13px; color: var(--grey); }
+
+/* ---------- Mobile (Figma has no mobile frame here; stacked as on the other pages) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Filters: full-height panel, four columns, dropdowns, footer pinned to the bottom */
+.filters { top: 0; right: 0; height: 100dvh; width: min(1280px, 100%); }
+.filters .panel__in { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 24px 28px 0; }
+.filters h2 { font-size: 40px; line-height: 1.1; margin: 8px 0 28px; }
+.filters__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; flex: 1; min-height: 0; overflow: auto; }
+.filters__grid > .fgroup { padding: 0 20px; border-left: 1px solid var(--rule); }
+.filters__grid > .fgroup:first-child { padding-left: 0; border-left: 0; }
+.fgroup h3 { font-size: 24px; font-weight: 400; color: var(--ink); margin: 0 0 16px; }
+.fgroup ul { margin: 0; }
+.fgroup .all { text-transform: uppercase; font-size: 14px; letter-spacing: .02em; border-bottom: 1px solid var(--rule); padding: 0 0 12px; margin-bottom: 8px; }
+.fgroup li > .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fgroup li > .row label { flex: 1; min-width: 0; }
+.fgroup .tail { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.fgroup .n { font-size: 14px; }
+.fgroup .chev { width: 24px; height: 24px; border: 0; background: none; cursor: pointer; padding: 0; position: relative; }
+.fgroup .chev::before { content: ""; position: absolute; left: 6px; top: 6px; width: 8px; height: 8px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); transition: transform .2s var(--ease); }
+.fgroup .chev.is-open::before { transform: rotate(-135deg); top: 10px; }
+.fgroup ul.sub { padding-left: 24px; margin-top: 4px; }
+.fgroup ul.sub[hidden] { display: none; }
+.filters__act { flex-shrink: 0; margin: 0 -28px; padding: 20px 28px 24px; display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.filters__act .btn { min-width: 200px; }
+
+
+/* Timeline: bars across the full width, behind the title */
+.tl { position: relative; min-height: 40px; border-top: 1px solid var(--rule); }
+.tl:last-child { border-bottom: 1px solid var(--rule); }
+.tl__track { position: absolute; left: 0; right: 0; top: 2px; bottom: 2px; }
+.tl__track i { position: absolute; top: 0; bottom: 0; background: var(--hl); transition: background-color .3s var(--ease); }
+.tl__lead { position: relative; z-index: 1; display: grid; grid-template-columns: 28px 84px minmax(0, 420px); gap: 8px; align-items: center; padding: 6px 0; pointer-events: none; }
+.tl__thumb img { width: 28px; height: 28px; object-fit: cover; display: block; }
+.tl__y { font-size: 12px; line-height: 16px; color: var(--grey); white-space: nowrap; }
+.tl__name { display: block; font-size: 13px; line-height: 16px; white-space: normal; }
+.tl__cat { display: block; font-size: 11px; line-height: 14px; color: var(--grey); white-space: normal; }
+.tl:hover .tl__track i { background: #3d9a78; }
+/* Grid */
+.gcat { all: unset; cursor: pointer; font-size: 12px; line-height: 1.3; color: var(--grey); transition: color .2s var(--ease); }
+.gcat:hover { color: var(--hl); }
+.gcat.is-on { color: var(--ink); }
+.ggrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.gcard { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--rule); text-decoration: none; color: inherit; }
+.gcard__t { display: block; font-size: 22px; line-height: 1.15; transition: color .2s var(--ease); }
+.gcard__y { display: block; font-size: 13px; color: var(--grey); margin-top: 6px; }
+.gcard img { width: 140px; height: 100px; object-fit: cover; display: block; }
+.gcard:hover .gcard__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.gcard:hover img { opacity: .85; }
+@media (max-width: 960px) { .ggrid { grid-template-columns: 1fr; } }
+
+/* Timeline rows: years on hover, + to open the details, as in the periods */
+.tl__head { position: relative; min-height: 40px; }
+.tl__head .tl__track { position: absolute; left: 0; right: 0; top: 2px; bottom: 2px; }
+.tl__y { opacity: 0; transition: opacity .3s var(--ease); }
+.tl:hover .tl__y, .tl__head:focus-within .tl__y, .tl[data-open="true"] .tl__y { opacity: 1; }
+.tl__plus { position: absolute; right: 0; top: 50%; z-index: 2; width: 24px; height: 24px; margin-top: -12px; padding: 0; border: 0; background: none; font-size: 22px; line-height: 24px; color: var(--ink); cursor: pointer; transition: transform .35s var(--ease); pointer-events: auto; }
+.tl[data-open="true"] .tl__plus { transform: rotate(45deg); }
+.tl__lead { pointer-events: none; padding-right: 40px; }
+.tl__body { padding: 16px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.tl__body[hidden] { display: none; }
+.tl__text p { margin: 0 0 16px; font-size: 16px; line-height: 20px; }
+.tl__body .per__fig { margin: 0; }
+.tl__body .per__fig .frame { overflow: hidden; border-radius: 2px; aspect-ratio: 506 / 294; background: var(--soft); }
+.tl__body .per__fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tl__body .per__fig figcaption { font-size: 12px; line-height: 16px; margin-top: 8px; }
+.tl__body .per__fig figcaption .src { color: var(--grey); display: block; }
+
+/* Timeline rows: links, with a thin bar at the bottom of each row, as in the periods */
+a.tl { display: block; color: inherit; text-decoration: none; }
+.tl__head { display: block; position: relative; min-height: 40px; }
+.tl__head .tl__track { top: auto; bottom: 0; height: 6px; }
+.tl__track i { top: 0; bottom: 0; }
+.tl__lead { padding-right: 0; }
+.tl:hover .tl__name { text-decoration: underline; text-underline-offset: 3px; }
+a.tl:hover { background: var(--soft); }
+.tl:hover .tl__track i { background: #3d9a78; }
+
+/* Timeline: years always visible, larger titles */
+.tl__y { opacity: 1; }
+.tl__name { font-size: 16px; line-height: 20px; }
+.tl__cat { font-size: 12px; line-height: 16px; }
+.tl__head { min-height: 48px; }
+.tl__lead { grid-template-columns: 28px 96px minmax(0, 420px); }
+
+/* Thematic: bigger texts, dates aligned with the top of the titles */
+.tl__lead { align-items: start; padding-top: 8px; padding-bottom: 8px; }
+.tl__y { font-size: 14px; line-height: 22px; }
+.tl__name { font-size: 18px; line-height: 22px; }
+.tl__cat { font-size: 14px; line-height: 18px; margin-top: 2px; }
+.tl__thumb img { width: 32px; height: 32px; }
+.tl__lead { grid-template-columns: 32px 100px minmax(0, 480px); }
+.tl__head { min-height: 56px; }
+.gcat { font-size: 14px; }
+.gcard__t { font-size: 24px; }
+.gcard__y { font-size: 15px; }
+
+/* Titles run to the right edge of the row before wrapping */
+.tl__lead { grid-template-columns: 32px 100px minmax(0, 1fr); }
+
+/* Thematic images: fit inside their frame instead of filling it; timeline thumbnails as tall as the title and category */
+.gcard img { object-fit: contain; }
+.tl__lead { grid-template-columns: auto 100px minmax(0, 1fr); }
+.tl__thumb img { width: auto; height: 42px; max-width: 64px; object-fit: contain; }
+
+/* Timeline thumbnails: square, filled, as tall as the title and category */
+.tl__lead { grid-template-columns: 42px 100px minmax(0, 1fr); }
+.tl__thumb img { width: 42px; height: 42px; max-width: none; object-fit: cover; }
+
+/* Grid cards as in the live grid: wide filled pictures, larger title and years */
+.gcard { grid-template-columns: minmax(0, 1fr) 224px; gap: 16px; padding: 18px 0; }
+.gcard img { width: 224px; height: 156px; object-fit: cover; }
+.gcard__t { font-size: 24px; line-height: 27px; }
+.gcard__y { font-size: 15px; line-height: 18px; margin-top: 8px; }
+
+/* Grid images: 224 by 216, filled, as on the live site */
+.gcard { grid-template-columns: minmax(0, 1fr) 224px; }
+.gcard img { width: 224px; height: 216px; object-fit: cover; }
+
+/* Grid images as on the live site: 224 wide, natural proportions, capped at 216 high */
+.gcard img { width: 224px; height: 240px; max-height: none; object-fit: cover; }
+.axis[hidden] { display: none; }
+
+/* Grid: wider category column with more space before the cards */
+
+/* Category list starts level with the first card title */
+
+/* Selected category gets a dash, as on the live site */
+
+/* No filter button on the thematic page */
+#open-filters { display: none; }
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --bar: auto; --edge: 16px; }
+  .bar__in { flex-wrap: wrap; height: auto; gap: 8px; padding: 10px 0; }
+  .search { width: 100%; }
+  .bar__right { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .axis { display: none; }
+  .per__row { height: auto; min-height: 56px; }
+  .per__dates { opacity: 1; transform: none; font-size: 14px; }
+  .per__name { font-size: 24px; white-space: normal; }
+  .per__band { display: none; }
+  .per__text { padding-left: 0; }
+  .per__body { grid-template-columns: 1fr; gap: 20px; }
+  .ev { grid-template-columns: minmax(0, 1fr) 37px; row-gap: 4px; }
+  .ev__d { grid-column: 1 / -1; font-size: 13px; }
+  .ev__mark { display: none; }
+  .ev__t { font-size: 16px; }
+  .ev--main .ev__t, .ev--xl .ev__t { font-size: 22px; }
+  .head { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; }
+  .head h1 { font-size: 32px; }
+  .filters__grid { grid-template-columns: 1fr; }
+  .filters__grid > .fgroup { padding: 0; border-left: 0; }
+  .panel__in { padding: 22px 20px 32px; }
+}
+
+/* Timeline like the periods: full-height band behind each row, larger titles, years on the axis */
+.tl__head { position: relative; display: block; min-height: 48px; }
+.tl__head .tl__track { position: absolute; left: 0; right: 0; top: 0; bottom: 0; height: auto; }
+.tl__track i { top: 0; bottom: 0; }
+.tl__lead { position: relative; z-index: 1; display: grid; grid-template-columns: 40px 120px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 48px; padding: 0; }
+.tl__thumb img { width: 40px; height: 40px; object-fit: cover; display: block; }
+.tl__y { font-size: 14px; line-height: 18px; color: var(--ink); opacity: 1; white-space: nowrap; }
+.tl__name { font-size: 16px; line-height: 20px; }
+.tl__cat { font-size: 13px; line-height: 16px; color: var(--ink); margin-top: 2px; }
+
+/* ---------- Mobile (last, so it wins over the desktop rules above) ---------- */
+@media (max-width: 960px) {
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 8px; padding: 10px 0; }
+  .search { width: 100%; }
+  .bar__in > .bar__group { width: 100%; justify-content: space-between; }
+  .bar__in > .bar__group .seg { flex: 1; }
+  .bar__in > .bar__group .seg__btn { flex: 1; padding: 0 8px; }
+  .bar__right { margin: 0; width: 100%; }
+  #cat-select { width: 60%; }
+  #open-filters { width: 100%; height: 44px; }
+  .tl__lead { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; padding-right: 0; align-items: start; }
+  .tl__lead .tl__thumb { grid-row: 1 / span 2; }
+  .tl__y { grid-column: 2; grid-row: 1; font-size: 14px; }
+  .tl__txt { grid-column: 2; grid-row: 2; }
+  .tl__name { font-size: 16px; line-height: 20px; }
+  .tl__cat { font-size: 12px; }
+  .tl__body { grid-template-columns: 1fr; gap: 20px; }
+  .tl__plus { right: 0; }
+  .ggrid { display: grid; grid-template-columns: 1fr; column-gap: 0; row-gap: 20px; }
+  .gcard { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 12px; align-items: start; }
+  .gcard img { width: 104px; height: 104px; max-height: none; object-fit: cover; }
+  .gcard__t { font-size: 18px; line-height: 22px; }
+  .gcard__y { font-size: 14px; }
+}
+/* Grid images as in the screenshot: 224 wide, natural proportions, capped at 216 high (desktop) */
+@media (min-width: 961px) {
+  .gcard { grid-template-columns: minmax(0, 1fr) 224px; }
+  .gcard__txt { align-self: start; }
+  .gcard { min-height: 216px; }
+  .gcard img { width: 224px; height: 216px; max-height: none; object-fit: contain; object-position: center bottom; display: block; align-self: end; }
+}
+
+/* ---------- Example thematic chronology (prototype) ---------- */
+.crumb { padding: 24px 0 0; font-size: 14px; color: var(--grey); }
+.crumb a { text-decoration: none; }
+.head { margin: 0 var(--edge); padding: 40px 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 64px; line-height: 1.05; }
+.head .meta-line { margin-top: 16px; font-size: 16px; color: var(--ink); }
+.head p { margin: 0; font-size: 16px; line-height: 20px; }
+.tbar { margin: 0 var(--edge); height: 56px; display: flex; align-items: center; gap: 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.tbar input { width: 320px; height: 36px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; font-size: 14px; }
+.tl-wrap { margin: 0 var(--edge); padding-bottom: 80px; }
+.axis { position: sticky; top: calc(var(--hdr) + 0px); z-index: 2; background: #fff; display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; align-items: center; height: 40px; font-size: 13px; color: var(--grey); border-bottom: 1px solid var(--rule); }
+.axis__scale { position: relative; height: 100%; }
+.axis__tick { position: absolute; top: 0; transform: translateX(-50%); line-height: 40px; white-space: nowrap; }
+.axis__tick::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 6px; background: var(--rule); }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--rule); transition: background-color .3s var(--ease); }
+.row:hover { background: var(--soft); }
+.row__d { font-size: 14px; color: var(--grey); }
+.row__t { font-size: 16px; line-height: 20px; padding: 14px 0; }
+.row:hover .row__t { text-decoration: underline; text-underline-offset: 3px; }
+.row__track { position: relative; height: 100%; min-height: 48px; }
+.row__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.row__dot { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--hl); }
+.row:hover .row__dot { background: #3d9a78; }
+@media (max-width: 960px) {
+  .head { grid-template-columns: 1fr; gap: 20px; padding: 24px 0 32px; }
+  .head h1 { font-size: 44px; }
+  .tbar { height: auto; padding: 12px 0; flex-wrap: wrap; }
+  .tbar input { width: 100%; }
+  .axis, .row { grid-template-columns: 110px minmax(0, 1fr); }
+  .axis__scale, .row__track { display: none; }
+  .row__d { font-size: 13px; }
+  .row__t { font-size: 15px; }
+}
+
+/* Example head: intro, figure and related highlights, with project photos */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) 260px 320px; gap: 40px; align-items: start; padding: 32px 0 48px; }
+.head__intro p { margin: 0 0 16px; font-size: 16px; line-height: 20px; }
+.head__author { font-size: 13px; line-height: 16px; }
+.head__author a { display: inline-block; margin-top: 8px; }
+.head__fig img { width: 100%; height: 200px; object-fit: cover; }
+.head__fig figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; }
+.hl { list-style: none; margin: 0; padding: 0; }
+.hl li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); align-items: start; }
+.hl li:first-child { border-top: 0; }
+.hl img { width: 96px; height: 72px; object-fit: cover; }
+.hl__t { font-size: 16px; line-height: 20px; }
+.hl__s { font-size: 14px; line-height: 18px; color: var(--grey); margin-top: 4px; }
+.hl__h { font-size: 16px; margin: 0 0 8px; }
+@media (max-width: 960px) { .head { grid-template-columns: 1fr; } .head__fig img { height: auto; } }
+
+/* Timeline as in the overall scale: full-width rows, vertical markers */
+.tl-wrap { margin: 0 var(--edge); padding-bottom: 80px; position: relative; }
+.axis { position: sticky; top: var(--hdr); z-index: 2; background: #fff; display: grid; grid-template-columns: 200px minmax(0, 1fr); height: 40px; font-size: 14px; color: var(--ink); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.axis__scale { position: relative; height: 100%; }
+.axis__tick { position: absolute; top: 0; transform: translateX(-50%); line-height: 40px; white-space: nowrap; }
+.axis__tick::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 6px; background: var(--ink); }
+.row { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; min-height: 48px; border-bottom: 1px solid var(--rule); transition: background-color .3s var(--ease); }
+.row:hover { background: var(--soft); }
+.row__d { font-size: 14px; color: var(--grey); padding-left: 0; }
+.row__t { font-size: 16px; line-height: 20px; padding: 14px 16px 14px 0; position: relative; z-index: 1; }
+.row:hover .row__t { text-decoration: underline; text-underline-offset: 3px; }
+.row__mark { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--hl); pointer-events: none; }
+.row:hover .row__mark { width: 3px; background: #3d9a78; }
+@media (max-width: 960px) { .axis, .row { grid-template-columns: 110px minmax(0, 1fr); } .row__mark, .axis__scale { display: none; } }
+
+/* Timeline rows and axis copied from the overall chronology (without periods) */
+.axis { display: block; margin: 0 var(--edge); position: sticky; top: var(--hdr); z-index: 2; background: #fff; height: 32px; border-bottom: 1px solid var(--rule); font-size: 12px; }
+.axis__lbl { position: absolute; bottom: 8px; transform: translateX(-50%); white-space: nowrap; font-feature-settings: "lnum" 1, "tnum" 1; }
+.axis__tick { position: absolute; bottom: 0; width: 1px; height: 5px; background: var(--ink); }
+.tl-wrap { margin: 0 var(--edge); padding-bottom: 80px; }
+.ev { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 196px minmax(0, 1fr) 32px; column-gap: 24px; align-items: center; width: 100%; min-height: 32px; padding: 4px 4px 4px 0; border-top: 1px solid var(--rule); cursor: pointer; overflow: hidden; transition: background-color .25s var(--ease); }
+.ev:hover { background: var(--soft); }
+.ev__d { font-size: 14px; line-height: 20px; color: var(--grey); white-space: nowrap; transition: color .25s var(--ease); }
+.ev__t { font-size: 14px; line-height: 20px; position: relative; z-index: 1; transition: transform .35s var(--ease), color .3s var(--ease); }
+.ev__t::after { content: "→"; margin-left: 8px; color: var(--hl); opacity: 0; display: inline-block; transform: translateX(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.ev:hover .ev__t { transform: translateX(6px); color: var(--hl); }
+.ev:hover .ev__t::after { opacity: 1; transform: none; }
+.ev:hover .ev__d { color: var(--ink); }
+.ev__mark { position: absolute; top: 0; bottom: 0; left: calc(220px + (100% - 281px) * var(--p)); width: 1px; background: var(--hl); pointer-events: none; transition: width .3s var(--ease), background-color .3s var(--ease); }
+.ev:hover .ev__mark { width: 2px; background: #3d9a78; }
+@media (max-width: 960px) {
+  .axis { margin: 0 16px; height: 40px; }
+  .ev { grid-template-columns: minmax(0, 1fr) 32px; row-gap: 2px; padding: 4px 4px 4px 0; }
+  .ev__d { grid-column: 1 / -1; font-size: 14px; }
+  .ev__mark { left: calc(16px + (100% - 32px) * var(--p)); }
+  .ev__t { font-size: 14px; }
+}
+.crumb { margin: 0 var(--edge); padding: 24px 0 0; }
+
+.ev--main .ev__t { font-size: 20px; line-height: 1.1; }
+.ev--xl .ev__t { font-size: 24px; line-height: 1.1; }
+@media (max-width: 960px) { .ev--main .ev__t { font-size: 16px; } .ev--xl .ev__t { font-size: 17px; } }
+.ev__mark--range { width: auto; left: calc(220px + (100% - 281px) * var(--p)); right: auto; }
+.ev__mark--range::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc((100% - 281px) * var(--w)); min-width: 6px; background: var(--hl); }
+
+/* Related highlights laid out as in the reference: large image left, title and subtitle right */
+.hl { border-top: 0; }
+.hl li { grid-template-columns: 210px minmax(0, 1fr); gap: 20px; padding: 16px 0; align-items: start; }
+.hl img { width: 210px; height: auto; max-height: 260px; object-fit: contain; }
+.hl__t { font-size: 22px; line-height: 26px; }
+.hl__s { font-size: 18px; line-height: 22px; margin-top: 6px; }
+
+.head { grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr); gap: 32px; }
+.hl li { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 0; }
+.hl img { width: 150px; max-height: 200px; }
+.hl__t { font-size: 18px; line-height: 22px; }
+.hl__s { font-size: 15px; line-height: 19px; }
+@media (max-width: 960px) { .head { grid-template-columns: 1fr; } .hl li { grid-template-columns: 120px minmax(0, 1fr); } .hl img { width: 120px; } }
+
+.hl { display: block; }
+.hl li { display: grid; width: 100%; }
+.head { grid-template-columns: minmax(0, 1fr) 260px minmax(0, 360px); }
+
+/* Highlight hover applies to the hovered item only */
+.hl:hover img { transform: none; }
+.hl li:hover img { transform: scale(1.04); }
+.hl:hover .hl__t { color: inherit; }
+.hl li:hover .hl__t { color: var(--hl); }
+.hl li:hover .hl__t { text-decoration: underline; text-underline-offset: 3px; }
+.hl li { cursor: pointer; }
+.tl-h { margin: 48px var(--edge) 16px; }
+.head__top { margin: 0 var(--edge); padding-top: 40px; }
+.head__top h1 { margin: 0; }
+.head { padding-top: 32px; }
+
+/* Header as in the reference: large lede, photo with caption, highlights column */
+.head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 40px; }
+.head__intro p { font-size: 24px; line-height: 30px; margin: 0 0 32px; }
+.head__author { font-size: 16px; line-height: 20px; }
+.head__author a { margin-top: 4px; font-size: 16px; }
+.head__fig figcaption { font-size: 14px; line-height: 20px; margin-top: 12px; }
+.hl__h { font-size: 20px; line-height: 24px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.hl li { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 20px 0; }
+.hl img { width: 120px; max-height: 150px; height: auto; object-fit: contain; }
+.hl__t { font-size: 20px; line-height: 24px; }
+.hl__s { font-size: 16px; line-height: 20px; margin-top: 6px; }
+
+/* Measured on the questdev page: column widths 530 / 267 / 424, lede 16/20, highlight title 16/20, subtitle 14/20 */
+.head { grid-template-columns: 530px 267px minmax(0, 1fr); column-gap: 24px; row-gap: 0; }
+.head__intro p { font-size: 16px; line-height: 20px; margin: 0 0 24px; }
+.head__author { font-size: 16px; line-height: 20px; }
+.head__fig img { width: 267px; height: 195px; object-fit: cover; }
+.head__fig figcaption { font-size: 14px; line-height: 20px; margin-top: 8px; }
+.hl__h { font-size: 16px; line-height: 19px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.hl li { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px 0; }
+.hl img { width: 96px; height: auto; max-height: 130px; object-fit: contain; }
+.hl__t { font-size: 16px; line-height: 20px; }
+.hl__s { font-size: 14px; line-height: 20px; margin-top: 4px; }
+
+/* Related highlights as a full-width horizontal scroll (short page) */
+.head { grid-template-columns: 530px 267px; }
+.hl-strip { margin: 0 var(--edge); padding: 8px 0 56px; }
+.hl-strip .hl__h { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.hl-row { list-style: none; margin: 0; padding: 0 0 12px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.hl-row li { flex: 0 0 260px; display: block; padding: 0; border-top: 0; scroll-snap-align: start; }
+.hl-row img { width: 260px; height: 180px; max-height: none; object-fit: cover; }
+.hl-row .hl__t { margin-top: 12px; }
+.hl-row .hl__s { margin-top: 4px; }
+.head { align-items: start; }
+.head__intro p { margin-top: 0; }
+.head__fig { margin-top: 0; }
+
+/* Larger, more prominent photo on the short page */
+.head { grid-template-columns: minmax(0, 1fr) 460px; column-gap: 56px; }
+.head__intro p { font-size: 18px; line-height: 26px; max-width: 520px; }
+.head__fig img { width: 460px; height: 345px; object-fit: cover; }
+.head__fig figcaption { font-size: 14px; line-height: 20px; margin-top: 12px; max-width: 460px; }
+.hl-strip { border-top: 0; }
+.hl-strip .hl__h { border-top: 0; }
+.head + .hl-strip, .head ~ .hl-strip { border-top: 0; }
+.head { border-bottom: 0; }
+.head + .hl-strip { border-top: 0; }
+
+/* Highlight cards: image left, larger title and subtitle, as in the reference */
+.hl-row li { flex: 0 0 440px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; align-items: start; }
+.hl-row img { width: 180px; height: 150px; object-fit: cover; }
+.hl-row .hl__t { margin-top: 0; font-size: 24px; line-height: 28px; }
+.hl-row .hl__s { margin-top: 8px; font-size: 20px; line-height: 24px; }
+
+/* Highlight cards styled like the event panel rows */
+.hl-row li { flex: 0 0 360px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); align-items: start; }
+.hl-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 2px; }
+.hl-row .hl__t { font-size: 14px; line-height: 20px; }
+.hl-row .hl__s { margin-top: 0; font-size: 14px; line-height: 20px; color: var(--grey); }
+
+/* Highlight cards measured on the reference page: 105px image, 16px title, 8px top padding, 1px rule */
+.hl-row li { flex: 0 0 424px; display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 12px; padding: 8px 0 0; border-top: 1px solid var(--rule); align-items: start; }
+.hl-row img { width: 105px; height: auto; max-height: none; object-fit: contain; }
+.hl-row .hl__t { font-size: 16px; line-height: 24px; }
+.hl-row .hl__s { margin-top: 0; font-size: 14px; line-height: 20px; color: var(--grey); }
+.hl-row li { border-top: 0; }
+.hl-strip, .hl-row { border-top: 0; }
+.hl-row li { flex: 0 0 340px; }
+/* White fade on the right edge of the highlights strip: more items to scroll */
+.hl-strip { position: relative; }
+.hl-strip::after { content: ""; position: absolute; top: 0; right: 0; bottom: 12px; width: 96px; background: linear-gradient(to right, rgba(255,255,255,0), #fff); pointer-events: none; }
+/* Highlights header row with scroll arrows on the right */
+.hl-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.hl-head .hl__h { margin: 0; padding: 0; border: 0; }
+.hl-arrows { display: flex; gap: 8px; }
+.hl-arrows button { width: 36px; height: 36px; border: 1px solid var(--rule); border-radius: 50%; background: #fff; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.hl-arrows button:hover, .hl-arrows button:focus-visible { background: var(--soft); color: var(--hl); }
+.hl-arrows button:disabled { opacity: .35; cursor: default; background: #fff; color: var(--ink); }
+.hl-arrows { position: relative; z-index: 2; }
+.hl-strip::after { z-index: 1; }
+.hl-arrows button { border: 0; border-radius: 0; background: none; width: 28px; height: 28px; font-size: 22px; }
+.hl-arrows button:hover, .hl-arrows button:focus-visible { background: none; color: var(--hl); }
+.hl-arrows button:disabled { background: none; }
+.axis { border-top: 0; border-bottom: 0; }
+/* Axis as in the overall chronology: labels and ticks sit on the bottom edge */
+.axis { height: 32px; }
+.axis__lbl { position: absolute; bottom: 8px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-feature-settings: "lnum" 1, "tnum" 1; line-height: 16px; }
+.axis__tick { position: absolute; bottom: 0; width: 1px; height: 5px; background: var(--ink); }
+/* Years above the axis, ticks hanging below */
+.axis { height: 36px; }
+.axis__lbl { top: 0; bottom: auto; line-height: 16px; }
+.axis__tick { top: 22px; bottom: auto; height: 6px; }
+/* Full-width baseline under the ticks, years above */
+.axis { height: 40px; border-top: 0; border-bottom: 1px solid var(--rule); }
+.axis__lbl { top: 4px; bottom: auto; line-height: 16px; }
+.axis__tick { top: auto; bottom: 0; height: 6px; }
+.axis { border-bottom: 0; }
+.axis { border-bottom: 1px solid var(--rule); }
+.axis { border-bottom: 0; }
+/* Event rows with thumbnails, as in the overall chronology */
+.ev__thumb { width: 32px; height: 32px; border-radius: 2px; overflow: hidden; background: var(--soft); position: relative; z-index: 1; }
+.ev__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hl-row { scrollbar-width: none; -ms-overflow-style: none; }
+.hl-row::-webkit-scrollbar { display: none; }
+/* Hover on highlight cards: image zooms slightly, title underlines, card lifts */
+.hl-row li { transition: transform .3s var(--ease); }
+.hl-row img { transition: transform .5s var(--ease); }
+.hl-row li:hover { transform: translateY(-2px); }
+.hl-row li:hover img { transform: scale(1.04); }
+.hl-row li:hover .hl__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.hl-strip.no-overflow::after, .hl-strip.no-overflow .hl-arrows { display: none; }
+/* Mobile intro: stack text and photo full width */
+@media (max-width: 960px) {
+  .head { grid-template-columns: 1fr; column-gap: 0; row-gap: 24px; }
+  .head__intro p { font-size: 16px; line-height: 22px; max-width: none; }
+  .head__fig { margin: 0; }
+  .head__fig img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .head__fig figcaption { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/web/logo-2l-dark.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+<main>
+  <p class="crumb"><a href="chronologies.html">← Chronologies</a><span aria-hidden="true">/</span><a href="chronologies-thematic.html">Thematic Chronologies</a></p>
+  <div class="head__top"><h1 style="margin:0;font-family:var(--f-display);font-weight:400;font-size:64px;line-height:1.05">Military Operations and Zionist Ethnic Cleansing</h1><div style="margin-top:16px;font-size:28px;line-height:32px">56 events (1946 - 1949)</div></div>
+  <section class="head">
+    <div class="head__intro">
+      <p>Covers the main Zionist military plans and operations, the Palestinian and Arab responses, and the events that shaped the Nakba: the destruction of hundreds of Palestinian villages, mass expulsion, and the armistice agreements of 1949.</p>
+      <div class="head__author">Camille Mansour<br><a href="#">See all texts by the author &rarr;</a></div>
+    </div>
+    <figure class="head__fig" style="margin:0"><img src="assets/thematic/M33-9229.jpg" alt=""><figcaption>Scenes of destruction in the commercial centre of Jerusalem, Spring 1948.</figcaption></figure>
+  </section>
+  <section class="hl-strip" aria-label="Related highlights">
+    <div class="hl-head">
+      <h2 class="hl__h">Related Highlights</h2>
+      <div class="hl-arrows">
+        <button type="button" data-dir="-1" aria-label="Scroll highlights left">&larr;</button>
+        <button type="button" data-dir="1" aria-label="Scroll highlights right">&rarr;</button>
+      </div>
+    </div>
+    <ul class="hl-row"><li><img src="assets/thematic/PC_81-77.jpg" alt=""><div><div class="hl__t">The Nakba</div><div class="hl__s">Stages of a Forced Displacement</div></div></li><li><img src="assets/thematic/PC_82-55.jpg" alt=""><div><div class="hl__t">Palestinian Visual Arts (I)</div><div class="hl__s">Beginners (1795-1955)</div></div></li><li><img src="assets/thematic/R-309_0.jpg" alt=""><div><div class="hl__t">The Deir Yasin Massacre, 9 April 1948</div><div class="hl__s">An Ominous Sign of Worse to Come</div></div></li><li><img src="assets/thematic/TXPGNE_1.jpg" alt=""><div><div class="hl__t">Al-Dawayima, 29 October 1948</div><div class="hl__s">A Most Brutal Massacre Long Kept Under Wraps</div></div></li><li><img src="assets/thematic/ME8HXR.jpg" alt=""><div><div class="hl__t">The Evolving Infrastructure of Palestinian Refugee Camps</div><div class="hl__s">Perpetuating the Temporary</div></div></li><li><img src="assets/thematic/UN_General_Assembly_hall.jpg" alt=""><div><div class="hl__t">Lydda, 9-13 July 1948</div><div class="hl__s">A City-Wide Massacre Culminating in the Death March</div></div></li><li><img src="assets/thematic/thumbnail_UNRWA-250.jpg" alt=""><div><div class="hl__t">IV. The Palestine War And The Nakba</div><div class="hl__s">1947-1950</div></div></li><li><img src="assets/thematic/main_image21031_HfPh70LHLl.jpg" alt=""><div><div class="hl__t">Palestine-Lebanon Border</div><div class="hl__s">A Line Drawn with the Stroke of Foreign Pens</div></div></li><li><img src="assets/thematic/Olmert_Bush_Habbas_in_Annapolis_Conference_1600_x_1143.jpg" alt=""><div><div class="hl__t">The Algerians of Palestine</div><div class="hl__s">1830-1948</div></div></li></ul>
+  </section>
+  <div class="tl-wrap">
+    <h2 class="hl__h tl-h">Related Events</h2>
+  <div class="axis" id="axis" aria-hidden="true"></div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var START = 1946, END = 1950;
+  var TICKS = [1500, 1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2030];
+  var EVENTS = [{"d": "1946, May", "y": 1946.333, "t": "Haganah's Plan Gimmel", "cls": "main"}, {"d": "1947, November 29", "y": 1947.911, "t": "First Phase of Palestine War: Offensive Defense versus Active Defense", "cls": "regular", "end": 1948.19}, {"d": "1947, December 1", "y": 1947.919, "t": "The Haganah Implements Plan Gimmel", "cls": "main"}, {"d": "1947, December 2", "y": 1947.922, "t": "Palestinian Strike Against Partition Plan and Palestinian-Zionist Clashes", "cls": "regular"}, {"d": "1947, December 6", "y": 1947.933, "t": "Series of Zionist Attacks on Palestinians in the Wake of the Partition Plan", "cls": "main"}, {"d": "1947, December 8", "y": 1947.938, "t": "Arab League Rejects Partition Plan", "cls": "main"}, {"d": "1948, January 1", "y": 1948.003, "t": "Arab Liberation Army Organized", "cls": "main"}, {"d": "1948, January 2", "y": 1948.005, "t": "Series of Zionist Attacks", "cls": "regular"}, {"d": "1948, January 14", "y": 1948.038, "t": "Palestinian Attacks", "cls": "regular"}, {"d": "1948, January 14", "y": 1948.038, "t": "Zionist Military Preparations", "cls": "regular"}, {"d": "1948, January 21", "y": 1948.056, "t": "Contingents of ALA Volunteers", "cls": "regular"}, {"d": "1948, February 6", "y": 1948.099, "t": "British Break Arab Attacks", "cls": "regular"}, {"d": "1948, February 15", "y": 1948.124, "t": "Zionist Attacks", "cls": "regular"}, {"d": "1948, March 5", "y": 1948.18, "t": "Fawzi al-Qawuqji Enters Palestine", "cls": "regular"}, {"d": "1948, March 10", "y": 1948.194, "t": "Second Phase of the Palestine War: Zionist Offensive", "cls": "regular"}, {"d": "1948, March 10", "y": 1948.194, "t": "Plan Dalet Finalized by the Haganah", "cls": "main"}, {"d": "1948, March 11", "y": 1948.196, "t": "Haganah Operations", "cls": "regular"}, {"d": "1948, March 11", "y": 1948.196, "t": "Palestinian Operations", "cls": "regular"}, {"d": "1948, April 1", "y": 1948.253, "t": "Plan Dalet Launched", "cls": "main"}, {"d": "1948, April 1", "y": 1948.253, "t": "Arms for the Zionist Forces", "cls": "regular"}, {"d": "1948, April 3", "y": 1948.258, "t": "Operations Nachshon and Har'el to Open Tel Aviv-Jerusalem Road", "cls": "regular"}, {"d": "1948, April 4", "y": 1948.261, "t": "The Battle for Haifa and Its Surroundings", "cls": "regular"}, {"d": "1948, April 10", "y": 1948.277, "t": "Unit of Egyptian Muslim Brotherhood Attacks Kfar Darom", "cls": "regular"}, {"d": "1948, April 12", "y": 1948.282, "t": "Fighting Around Jerusalem", "cls": "regular"}, {"d": "1948, April 16", "y": 1948.293, "t": "Fall of Tiberias", "cls": "regular"}, {"d": "1948, April 24", "y": 1948.315, "t": "Operation Hametz and the Fall of Jaffa", "cls": "regular"}, {"d": "1948, April 26", "y": 1948.32, "t": "Operation Jevussi for the Conquest of Jerusalem", "cls": "regular"}, {"d": "1948, April 28", "y": 1948.325, "t": "Zionist Conquest of Eastern Galilee", "cls": "regular"}, {"d": "1948, April 30", "y": 1948.331, "t": "Arab States (Reluctantly) Prepare for Intervention in Palestine", "cls": "regular"}, {"d": "1948, May 3", "y": 1948.341, "t": "Arab Gains in Gush Etzion", "cls": "regular"}, {"d": "1948, May 8", "y": 1948.355, "t": "Operations Makkabi and Ben-Nun in al-Latrun Area", "cls": "regular"}, {"d": "1948, May 9", "y": 1948.358, "t": "Operation Barak Toward the South", "cls": "regular"}, {"d": "1948, May 13", "y": 1948.368, "t": "Operation Ben-Ami in Western Galilee", "cls": "regular"}, {"d": "1948, May 13", "y": 1948.368, "t": "Control of Coastal Plain Haifa-Tel Aviv", "cls": "regular"}, {"d": "1948, May 14", "y": 1948.371, "t": "Operations Shfifon and Kilshon in Jerusalem", "cls": "regular"}, {"d": "1948, May 15", "y": 1948.374, "t": "Third Phase of the Palestine War: Arab-Israeli War", "cls": "regular"}, {"d": "1948, May 15", "y": 1948.374, "t": "Arab Armies Cross Palestine Borders", "cls": "main"}, {"d": "1948, May 22", "y": 1948.392, "t": "SC Res. 49: Calling for a Cease-fire and Maintenance of the Truce in Jerusalem", "cls": "regular"}, {"d": "1948, May 29", "y": 1948.411, "t": "SC Res. 50: Calling for a 4-week Cessation of Hostilities in Palestine", "cls": "regular"}, {"d": "1948, June 11", "y": 1948.446, "t": "First Palestine Truce, Israeli Reinforcements and Destruction of Palestinian Villages", "cls": "main"}, {"d": "1948, June 16", "y": 1948.46, "t": "Ahmad Hilmi Abd al-Baqi Is Appointed Military Governor of Jerusalem", "cls": "regular"}, {"d": "1948, July 7", "y": 1948.519, "t": "SC Res. 53: Appealing to all Parties for Prolongation of the Truce in Palestine", "cls": "regular"}, {"d": "1948, July 8", "y": 1948.522, "t": "End of First Truce: Israeli Operations An-Far, Dani and Qedem", "cls": "regular"}, {"d": "1948, July 18", "y": 1948.548, "t": "Second Palestine Truce", "cls": "main"}, {"d": "1948, July 24", "y": 1948.565, "t": "Ethnic Cleansing During the Second Truce", "cls": "main"}, {"d": "1948, October 15", "y": 1948.79, "t": "Operations Yoav and ha-Har in the South Put End to 2nd Truce", "cls": "regular"}, {"d": "1948, October 28", "y": 1948.825, "t": "Operation Hiram in the North", "cls": "regular"}, {"d": "1948, November 4", "y": 1948.844, "t": "SC Res. 61: Calling for Withdrawal of Forces and Establishment of Permanent Truce Lines and Demilitarized Zones", "cls": "regular"}, {"d": "1948, November 16", "y": 1948.876, "t": "SC Res. 62: Calling for Establishment of Armistice in all Sectors of Palestine", "cls": "regular"}, {"d": "1948, December 22", "y": 1948.976, "t": "Operation Horev Against Egyptian Forces", "cls": "regular"}, {"d": "1949, January 12", "y": 1949.032, "t": "First Arab-Israeli Armistice Talks Commence Under UN Supervision in Rhodes", "cls": "main"}, {"d": "1949, February 24", "y": 1949.148, "t": "Egypt-Israel Armistice Agreement", "cls": "main"}, {"d": "1949, March 1", "y": 1949.169, "t": "Palestinians Are Expelled from al-Faluja Pocket", "cls": "regular"}, {"d": "1949, March 23", "y": 1949.228, "t": "Lebanon-Israel Armistice Agreement", "cls": "main"}, {"d": "1949, April 3", "y": 1949.258, "t": "Jordan-Israel Armistice Agreement", "cls": "main"}, {"d": "1949, July 20", "y": 1949.554, "t": "Syria-Israel Armistice Agreement", "cls": "main"}];
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    var SPLIT = 0.088;
+  function pos(y) { return y <= 1900 ? SPLIT * (y - 1500) / 400 : SPLIT + (1 - SPLIT) * (y - 1900) / 130; }
+  function pct(y) { return (pos(y) * 100).toFixed(2) + '%'; }
+  var THUMBS = ["assets/thematic/09792u_2000_x_1338.jpg", "assets/thematic/147667.jpg", "assets/thematic/199460.jpg", "assets/thematic/2AA0RJ4_0.jpg", "assets/thematic/2D2B4FK_0.jpg", "assets/thematic/3194424982_97bb7be141_o.jpg", "assets/thematic/375581691_dc34d3243e_o.jpg", "assets/thematic/E-31975.jpg", "assets/thematic/Hamas-Fatah_Rally.jpg", "assets/thematic/M33-9229.jpg", "assets/thematic/PC_81-77.jpg", "assets/thematic/PC_82-55.jpg", "assets/thematic/R-309_0.jpg", "assets/thematic/TXPGNE_1.jpg", "assets/thematic/UN_General_Assembly_hall.jpg", "assets/thematic/zionist congress.jpg"];
+  function eventRow(e, i) {
+    var hasImg = (e.cls !== 'regular') || (i % 3 === 0);
+    var thumb = hasImg ? '<span class="ev__thumb"><img src="' + THUMBS[i % THUMBS.length] + '" alt=""></span>' : '<span></span>';
+    return '<button class="ev' + (e.cls === 'main' ? ' ev--main' : e.cls === 'xl' ? ' ev--xl' : '') + '" type="button">' +
+      (e.end ? '<span class="ev__mark ev__mark--range" style="--p:' + pos(e.y).toFixed(4) + ';--w:' + (pos(e.end) - pos(e.y)).toFixed(4) + '"></span>' : '<span class="ev__mark" style="--p:' + pos(e.y).toFixed(4) + '"></span>') +
+      '<span class="ev__d">' + esc(e.d) + '</span>' +
+      '<span class="ev__t">' + esc(e.t) + '</span>' + thumb + '</button>';
+  }
+  document.getElementById('axis').innerHTML = TICKS.map(function (t) {
+    return '<span class="axis__tick" style="left:' + pct(t) + '"></span><span class="axis__lbl" style="left:' + pct(t) + '">' + t + '</span>';
+  }).join('');
+  document.getElementById('list').innerHTML = EVENTS.map(eventRow).join('');
+})();
+</script>
+<script>
+(function () {
+  var row = document.querySelector('.hl-row');
+  var prev = document.querySelector('.hl-arrows [data-dir="-1"]');
+  var next = document.querySelector('.hl-arrows [data-dir="1"]');
+  if (!row || !prev || !next) return;
+  function step(dir) {
+    var card = row.querySelector('li');
+    var amount = card ? card.getBoundingClientRect().width + 24 : 340;
+    row.scrollBy({ left: dir * amount, behavior: 'smooth' });
+  }
+  var strip = document.querySelector('.hl-strip');
+  function update() {
+    var overflow = row.scrollWidth > row.clientWidth + 2;
+    strip.classList.toggle('no-overflow', !overflow);
+    var max = row.scrollWidth - row.clientWidth - 2;
+    prev.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft >= max;
+  }
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  row.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script src="assets/web/site-header.js"></script>
+</body>
+</html>

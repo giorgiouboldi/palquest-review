@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chronologies | Interactive Encyclopedia of the Palestine Question</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
 <style>
 @font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -33,15 +34,6 @@ img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
 /* ---------- Header (always docked on this page) ---------- */
-.hdr { position: sticky; top: 0; z-index: 30; height: var(--hdr); background: var(--paper); box-shadow: 0 1px 0 var(--rule); }
-.hdr__inner { height: 100%; display: flex; align-items: center; gap: 12px; padding: 0 var(--edge); }
-.hdr__logo { line-height: 0; }
-.hdr__logo img { height: 44px; width: auto; }
-.hdr__spacer { flex: 1; }
-.hdr__btn { background: none; border: 0; color: inherit; font: inherit; font-size: 15px; font-weight: 600; height: 38px; padding: 0 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border-radius: 19px; white-space: nowrap; transition: background .15s; }
-.hdr__btn:hover { background: var(--accent-soft); }
-.hdr__btn svg { width: 22px; height: 22px; }
-.hdr__btn:last-child { margin-inline-end: -10px; }
 
 /* ---------- Intro ---------- */
 .intro { padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
@@ -67,9 +59,9 @@ img { display: block; max-width: 100%; }
 .card__body { padding-top: 22px; display: grid; gap: 14px; }
 .card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .card h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 3vw, 44px); line-height: 1.05; transition: color .2s; }
-.card h2 span { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .3s var(--ease), color .2s; padding-bottom: 2px; }
+.card h2 span { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .2s, text-decoration-color .2s; }
 .card:hover h2, .card:focus-visible h2 { color: var(--accent); }
-.card:hover h2 span, .card:focus-visible h2 span { background-size: 100% 1px; }
+.card:hover h2 span, .card:focus-visible h2 span { text-decoration-color: currentColor; }
 .card__go { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent); }
 .card p { margin: 0; max-width: 40em; }
 
@@ -92,7 +84,6 @@ img { display: block; max-width: 100%; }
 /* ---------- Mobile ---------- */
 @media (max-width: 960px) {
   :root { --hdr: 56px; }
-  .hdr__logo img { content: url("assets/web/logo-mobile-dark.png"); height: 30px; }
   .intro { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; }
   .card__media { aspect-ratio: 3 / 2; }
   .card__body { padding-top: 22px; }
@@ -110,13 +101,36 @@ img { display: block; max-width: 100%; }
 <body>
 
 <header class="hdr">
-  <div class="hdr__inner">
-    <a class="hdr__logo" href="#top" aria-label="Interactive Encyclopedia of the Palestine Question, home"><img src="assets/web/logo-2l-dark.svg" alt=""></a>
-    <div class="hdr__spacer"></div>
-    <button class="hdr__btn" type="button" aria-haspopup="true" aria-expanded="false">English <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:12px;height:12px"><path d="M5 8h14l-7 8z"/></svg></button>
-    <button class="hdr__btn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/web/logo-2l-dark.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
   </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
 
 <main id="top">
   <section class="intro" aria-labelledby="chr-title">
@@ -160,5 +174,6 @@ img { display: block; max-width: 100%; }
 
 </main>
 
+<script src="assets/web/site-header.js"></script>
 </body>
 </html>

@@ -164,17 +164,6 @@ body.is-docked .col { overflow-y: auto; scrollbar-width: thin; scrollbar-color: 
 .sec:hover h3::after, .sec:focus-visible h3::after, .sec[aria-expanded="true"] h3::after { opacity: 1; transform: none; }
 .sec[aria-expanded="true"] { background: var(--accent-soft); }
 
-.search-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); background: var(--accent-soft); }
-.search-panel.is-open { grid-template-rows: 1fr; border-bottom: 1px solid var(--rule); }
-.search-panel > div { overflow: hidden; }
-.search-panel form { display: flex; gap: 8px; padding: 4px 12px 12px; }
-.search-panel input { flex: 1; min-width: 0; height: 44px; border: 1px solid var(--rule); border-radius: 22px; background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; padding: 0 16px; transition: border-color .15s, box-shadow .15s; }
-.search-panel input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
-.search-panel button { height: 44px; border: 0; border-radius: 22px; padding: 0 18px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; transition: transform .1s; }
-.search-try { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 16px; font-size: 13px; color: var(--muted); align-items: center; }
-.search-try button { height: auto; padding: 3px 10px; border-radius: 999px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); font-weight: 500; font-size: 13px; }
-.search-try button:hover { border-color: var(--accent); color: var(--accent); }
-.search-msg { margin: 0; padding: 0 12px 14px; font-size: 13px; color: var(--accent); min-height: 0; }
 
 /* Featured: stacked cards with full-width images */
 .feat { display: block; text-decoration: none; padding: 10px 12px 18px; border-bottom: 1px solid var(--rule); position: relative; transition: background .2s; }
@@ -243,12 +232,12 @@ body.is-docked .col { overflow-y: auto; scrollbar-width: thin; scrollbar-color: 
 .menu__close:hover { background: rgba(242, 245, 241, .1); }
 .menu__close img { width: 24px; height: 24px; }
 .menu__nav ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
-.menu__nav a {
+.menu__item {
   display: inline-block; padding: 8px 0; color: #f2f5f1; font-family: var(--f-display); font-size: clamp(32px, 4.2vh, 40px); line-height: 1.15;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; text-decoration-color: rgba(242, 245, 241, .55);
   transition: color .2s, text-decoration-color .2s;
 }
-.menu__nav a:hover, .menu__nav a:focus-visible { color: var(--hero-ar); text-decoration-color: currentColor; }
+.menu__item:hover, .menu__item:focus-visible { color: var(--hero-ar); text-decoration-color: currentColor; }
 .menu__about { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(242, 245, 241, .35); display: grid; gap: 20px; }
 .menu__about p { margin: 0; font-size: 14px; line-height: 1.5; max-width: 34ch; }
 .menu__about img { width: 112px; height: auto; display: block; }
@@ -398,13 +387,13 @@ body.menu-open { overflow: hidden; }
   <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
   <nav class="menu__nav" aria-label="Main navigation">
     <ul>
-      <li><a href="#search" id="menu-search">Search</a></li>
-      <li><a href="#chronologies">Chronologies</a></li>
-      <li><a href="#highlights">Highlights</a></li>
-      <li><a href="#biographies">Biographies</a></li>
-      <li><a href="#places">Places</a></li>
-      <li><a href="#documents">Documents</a></li>
-      <li><a href="#about">About</a></li>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
     </ul>
   </nav>
   <div class="menu__about">
@@ -442,17 +431,7 @@ body.menu-open { overflow: hidden; }
       <a class="sec" href="#biographies"><h3>Biographies</h3></a>
       <a class="sec" href="#places"><h3>Places</h3></a>
       <a class="sec" href="#documents"><h3>Documents</h3></a>
-      <button class="sec" type="button" id="search-toggle" aria-expanded="false" aria-controls="search-panel"><h3>Search</h3></button>
-      <div class="search-panel" id="search-panel">
-        <div>
-          <form role="search" id="search-form">
-            <input id="q" type="search" placeholder="Name, place, event, document…" aria-label="Search the encyclopedia" autocomplete="off" tabindex="-1">
-            <button type="submit" tabindex="-1">Search</button>
-          </form>
-          <div class="search-try"><span>Try</span><button type="button" tabindex="-1">Nakba</button><button type="button" tabindex="-1">Oslo</button><button type="button" tabindex="-1">Edward Said</button><button type="button" tabindex="-1">Resolution 194</button></div>
-          <p class="search-msg" id="search-msg" aria-live="polite"></p>
-        </div>
-      </div>
+      <a class="sec" href="#search"><h3>Search</h3></a>
       <div class="col__fade" aria-hidden="true"></div>
       <div style="height:40px"></div>
     </section>
@@ -596,7 +575,7 @@ body.menu-open { overflow: hidden; }
     menu.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open);
     menu.setAttribute('aria-hidden', !open); menuBtn.setAttribute('aria-expanded', open);
     document.body.classList.toggle('menu-open', open);
-    if (open) setTimeout(() => menu.querySelector('.menu__nav a').focus({ preventScroll: true }), 50);
+    if (open) setTimeout(() => menu.querySelector('.menu__close').focus({ preventScroll: true }), 50);
     else menuBtn.focus({ preventScroll: true });
   }
   menuBtn.addEventListener('click', () => setMenu(true));
@@ -610,7 +589,7 @@ body.menu-open { overflow: hidden; }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  menu.querySelectorAll('.menu__nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (a.id !== 'menu-search') setMenu(false); }));
+  menu.querySelectorAll('.menu__item').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setMenu(false); }));
 
   /* Mobile tabs */
   const mq = matchMedia('(max-width: 960px)');
@@ -707,33 +686,6 @@ body.menu-open { overflow: hidden; }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  /* Search section: expands in place */
-  const tog = document.getElementById('search-toggle');
-  const sp = document.getElementById('search-panel');
-  const q = document.getElementById('q');
-  const inner = sp.querySelectorAll('input, button');
-  tog.addEventListener('click', () => {
-    const open = tog.getAttribute('aria-expanded') !== 'true';
-    tog.setAttribute('aria-expanded', open);
-    sp.classList.toggle('is-open', open);
-    inner.forEach(el => el.tabIndex = open ? 0 : -1);
-    if (open) setTimeout(() => { q.focus({ preventScroll: true }); sp.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }, 200);
-  });
-  const msg = document.getElementById('search-msg');
-  function go(term) {
-    term = term.trim();
-    msg.textContent = term ? 'Opens results for “' + term + '”' : 'Type a name, place, event or document.';
-  }
-  document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); go(q.value); });
-  sp.querySelectorAll('.search-try button').forEach(b => b.addEventListener('click', () => { q.value = b.textContent; go(b.textContent); q.focus(); }));
-  q.addEventListener('keydown', e => { if (e.key === 'Escape') { tog.click(); tog.focus(); } });
-  document.getElementById('menu-search').addEventListener('click', () => {
-    setMenu(false);
-    selectTab(tabs[0]);
-    const hdr = parseFloat(getComputedStyle(root).getPropertyValue('--hdr')) || 60;
-    scrollTo({ top: panel.getBoundingClientRect().top + scrollY - hdr, behavior: reduce ? 'auto' : 'smooth' });
-    if (tog.getAttribute('aria-expanded') !== 'true') setTimeout(() => tog.click(), reduce ? 0 : 450);
-  });
 })();
 </script>
 </body>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thematic Chronologies | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
 <style>
 @font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -27,12 +28,6 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
 
 /* ---------- Sticky header and secondary bar (Figma: navbar 60px, secondary bar 64px) ---------- */
-.nav { position: sticky; top: 0; z-index: 30; height: var(--hdr); background: var(--paper); border-bottom: 1px solid var(--rule); }
-.nav__in { height: 100%; margin: 0 var(--edge); display: flex; align-items: center; gap: 16px; }
-.nav__logo img { height: 40px; width: auto; }
-.nav__sp { flex: 1; }
-.nav__btn { background: none; border: 0; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0; cursor: pointer; font-size: 16px; transition: color .2s var(--ease); }
-.nav__btn:hover { color: var(--hl); }
 .bar { position: sticky; top: var(--hdr); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .bar__in { margin: 0 var(--edge); height: var(--bar); display: flex; align-items: center; gap: 24px; padding: 8px 0; }
 .bar__group { display: flex; align-items: center; gap: 8px; }
@@ -80,6 +75,7 @@ button, input, select { font: inherit; color: inherit; }
 .per[data-open="true"] .per__row { background: var(--light); }
 .per[data-open="true"] .per__plus { transform: rotate(45deg); }
 .per__row:hover { background: var(--soft); }
+.per__row:hover .per__name, .per__row:focus-visible .per__name { text-decoration: underline; text-underline-offset: 3px; }
 .per[data-open="true"] .per__row:hover { background: var(--light); }
 
 .list { margin: 0 var(--edge); padding-bottom: 80px; }
@@ -136,7 +132,7 @@ button, input, select { font: inherit; color: inherit; }
 .fgroup label { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 14px; transition: color .2s var(--ease); }
 .fgroup label:hover { color: var(--hl); }
 .fgroup input { accent-color: var(--ink); width: 15px; height: 15px; margin: 0; }
-.fgroup .n { margin-left: auto; font-size: 12px; color: var(--grey); background: var(--soft); border-radius: 999px; padding: 1px 8px; }
+.fgroup .n { margin-left: auto; font-size: 12px; color: var(--ink); background: var(--soft); border-radius: 999px; padding: 1px 8px; }
 .fgroup .all { color: var(--ink); text-transform: uppercase; font-size: 14px; letter-spacing: .02em; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 4px; }
 .filters__act { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
 .evp__date { font-size: 17px; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
@@ -189,30 +185,7 @@ button, input, select { font: inherit; color: inherit; }
 .note { margin: 0 var(--edge); padding: 0 0 40px; font-size: 13px; color: var(--grey); }
 
 /* ---------- Mobile (Figma has no mobile frame here; stacked as on the other pages) ---------- */
-@media (max-width: 960px) {
-  :root { --hdr: 56px; --bar: auto; --edge: 16px; }
-  .nav__logo img { content: url("assets/web/logo-mobile-dark.png"); height: 30px; }
-  .bar__in { flex-wrap: wrap; height: auto; gap: 8px; padding: 10px 0; }
-  .search { width: 100%; }
-  .bar__right { margin-left: 0; width: 100%; flex-wrap: wrap; }
-  .axis { display: none; }
-  .per__row { height: auto; min-height: 56px; }
-  .per__dates { opacity: 1; transform: none; font-size: 14px; }
-  .per__name { font-size: 24px; white-space: normal; }
-  .per__band { display: none; }
-  .per__text { padding-left: 0; }
-  .per__body { grid-template-columns: 1fr; gap: 20px; }
-  .ev { grid-template-columns: minmax(0, 1fr) 37px; row-gap: 4px; }
-  .ev__d { grid-column: 1 / -1; font-size: 13px; }
-  .ev__mark { display: none; }
-  .ev__t { font-size: 16px; }
-  .ev--main .ev__t, .ev--xl .ev__t { font-size: 22px; }
-  .head { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; }
-  .head h1 { font-size: 32px; }
-  .filters__grid { grid-template-columns: 1fr; }
-  .filters__grid > .fgroup { padding: 0; border-left: 0; }
-  .panel__in { padding: 22px 20px 32px; }
-}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
@@ -252,9 +225,6 @@ button, input, select { font: inherit; color: inherit; }
 .tl__cat { display: block; font-size: 11px; line-height: 14px; color: var(--grey); white-space: normal; }
 .tl:hover .tl__track i { background: #3d9a78; }
 /* Grid */
-.gwrap { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 40px; align-items: start; }
-.gcats { list-style: none; margin: 0; padding: 0; position: sticky; top: 160px; }
-.gcats li + li { margin-top: 12px; }
 .gcat { all: unset; cursor: pointer; font-size: 12px; line-height: 1.3; color: var(--grey); transition: color .2s var(--ease); }
 .gcat:hover { color: var(--hl); }
 .gcat.is-on { color: var(--ink); }
@@ -265,7 +235,7 @@ button, input, select { font: inherit; color: inherit; }
 .gcard img { width: 140px; height: 100px; object-fit: cover; display: block; }
 .gcard:hover .gcard__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
 .gcard:hover img { opacity: .85; }
-@media (max-width: 960px) { .gwrap { grid-template-columns: 1fr; } .ggrid { grid-template-columns: 1fr; } .gcats { position: static; } }
+@media (max-width: 960px) { .ggrid { grid-template-columns: 1fr; } }
 
 /* Timeline rows: years on hover, + to open the details, as in the periods */
 .tl__head { position: relative; min-height: 40px; }
@@ -290,7 +260,8 @@ a.tl { display: block; color: inherit; text-decoration: none; }
 .tl__head .tl__track { top: auto; bottom: 0; height: 6px; }
 .tl__track i { top: 0; bottom: 0; }
 .tl__lead { padding-right: 0; }
-.tl:hover .tl__name { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.tl:hover .tl__name { text-decoration: underline; text-underline-offset: 3px; }
+a.tl:hover { background: var(--soft); }
 .tl:hover .tl__track i { background: #3d9a78; }
 
 /* Timeline: years always visible, larger titles */
@@ -335,56 +306,175 @@ a.tl { display: block; color: inherit; text-decoration: none; }
 .gcard img { width: 224px; height: 216px; object-fit: cover; }
 
 /* Grid images as on the live site: 224 wide, natural proportions, capped at 216 high */
-.gcard img { width: 224px; height: auto; max-height: 216px; object-fit: cover; }
+.gcard img { width: 224px; height: 240px; max-height: none; object-fit: cover; }
 .axis[hidden] { display: none; }
 
 /* Grid: wider category column with more space before the cards */
-.gwrap { grid-template-columns: 200px minmax(0, 1fr); column-gap: 56px; }
-.gcats { padding-right: 16px; }
 
 /* Category list starts level with the first card title */
-.gcats { padding-top: 18px; }
 
 /* Selected category gets a dash, as on the live site */
-.gcat.is-on::before { content: "– "; }
 
 /* No filter button on the thematic page */
 #open-filters { display: none; }
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --bar: auto; --edge: 16px; }
+  .bar__in { flex-wrap: wrap; height: auto; gap: 8px; padding: 10px 0; }
+  .search { width: 100%; }
+  .bar__right { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .axis { display: none; }
+  .per__row { height: auto; min-height: 56px; }
+  .per__dates { opacity: 1; transform: none; font-size: 14px; }
+  .per__name { font-size: 24px; white-space: normal; }
+  .per__band { display: none; }
+  .per__text { padding-left: 0; }
+  .per__body { grid-template-columns: 1fr; gap: 20px; }
+  .ev { grid-template-columns: minmax(0, 1fr) 37px; row-gap: 4px; }
+  .ev__d { grid-column: 1 / -1; font-size: 13px; }
+  .ev__mark { display: none; }
+  .ev__t { font-size: 16px; }
+  .ev--main .ev__t, .ev--xl .ev__t { font-size: 22px; }
+  .head { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; }
+  .head h1 { font-size: 32px; }
+  .filters__grid { grid-template-columns: 1fr; }
+  .filters__grid > .fgroup { padding: 0; border-left: 0; }
+  .panel__in { padding: 22px 20px 32px; }
+}
+
+/* Timeline like the periods: full-height band behind each row, larger titles, years on the axis */
+.tl__head { position: relative; display: block; min-height: 48px; }
+.tl__head .tl__track { position: absolute; left: 0; right: 0; top: 0; bottom: 0; height: auto; }
+.tl__track i { top: 0; bottom: 0; }
+.tl__lead { position: relative; z-index: 1; display: grid; grid-template-columns: 40px 120px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 48px; padding: 0; }
+.tl__thumb img { width: 40px; height: 40px; object-fit: cover; display: block; }
+.tl__y { font-size: 14px; line-height: 18px; color: var(--ink); opacity: 1; white-space: nowrap; }
+.tl__name { font-size: 16px; line-height: 20px; }
+.tl__cat { font-size: 13px; line-height: 16px; color: var(--ink); margin-top: 2px; }
+
+#cat-select { width: 180px; max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+/* Categories as vertical tabs beside the list: grid view only; timeline keeps the dropdown */
+body:not(.is-grid) .vtabs { display: none; }
+body:not(.is-grid) .cats-layout { grid-template-columns: minmax(0, 1fr); padding: 0; }
+body:not(.is-grid) .cats-layout .list { margin: 0 var(--edge); }
+body.is-grid #cat-group { display: none; }
+.cats-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 0 var(--edge); }
+.cats-layout .list { margin: 0; }
+.vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0 0; }
+.vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease); }
+.vtab__n { flex: none; font-size: 13px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.vtab:hover { color: var(--hl); }
+.vtab:hover .vtab__n { color: var(--hl); }
+.vtab[aria-selected="true"] { color: var(--ink); }
+.vtab[aria-selected="true"] .vtab__n { color: var(--ink); }
+.vtab:focus-visible { outline-offset: -2px; }
+
+/* ---------- Mobile (last, so it wins over the desktop rules above) ---------- */
+@media (max-width: 960px) {
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 8px; padding: 10px 0; }
+  .search { width: 100%; }
+  .bar__in > .bar__group { width: 100%; justify-content: space-between; }
+  .bar__in > .bar__group .seg { flex: 1; }
+  .bar__in > .bar__group .seg__btn { flex: 1; padding: 0 8px; }
+  .bar__right { margin: 0; width: 100%; }
+  #cat-select { width: 60%; }
+  #open-filters { width: 100%; height: 44px; }
+  .tl__lead { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; padding-right: 0; align-items: start; }
+  .tl__lead .tl__thumb { grid-row: 1 / span 2; }
+  .tl__y { grid-column: 2; grid-row: 1; font-size: 14px; }
+  .tl__txt { grid-column: 2; grid-row: 2; }
+  .tl__name { font-size: 16px; line-height: 20px; }
+  .tl__cat { font-size: 12px; }
+  .tl__body { grid-template-columns: 1fr; gap: 20px; }
+  .tl__plus { right: 0; }
+  .ggrid { display: grid; grid-template-columns: 1fr; column-gap: 0; row-gap: 20px; }
+  .gcard { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 12px; align-items: start; }
+  .gcard img { width: 104px; height: 104px; max-height: none; object-fit: cover; }
+  .gcard__t { font-size: 18px; line-height: 22px; }
+  .gcard__y { font-size: 14px; }
+}
+/* Grid images as in the screenshot: 224 wide, natural proportions, capped at 216 high (desktop) */
+@media (min-width: 961px) {
+  .gcard { grid-template-columns: minmax(0, 1fr) 224px; }
+  .gcard__txt { align-self: start; }
+  .gcard { min-height: 216px; }
+  .gcard img { width: 224px; height: 216px; max-height: none; object-fit: contain; object-position: center bottom; display: block; align-self: end; }
+}
+.axis { border-bottom: 0; }
+/* Mobile: category tabs as a horizontal row above the list */
+@media (max-width: 960px) {
+  .cats-layout { grid-template-columns: 1fr; }
+  .vtabs { position: static; flex-direction: row; overflow-x: auto; gap: 8px; padding: 12px 0 16px; scrollbar-width: none; }
+  .vtabs::-webkit-scrollbar { display: none; }
+  .vtab { width: auto; flex: none; gap: 8px; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14px; line-height: 18px; white-space: nowrap; color: var(--ink); }
+  .vtab:hover { color: var(--ink); border-color: var(--ink); }
+  .vtab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .vtab[aria-selected="true"] .vtab__n { color: #fff; }
+}
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav__in">
-    <a class="nav__logo" href="chronologies.html" aria-label="Chronologies"><img src="assets/web/logo-2l-dark.svg" alt=""></a>
-    <div class="nav__sp"></div>
-    <button class="nav__btn" type="button">English <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg></button>
-    <button class="nav__btn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/web/logo-2l-dark.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
   </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
 
   <section class="head">
     <p class="crumb"><a href="chronologies.html">← Chronologies</a><span aria-hidden="true">/</span><span>Thematic Chronologies</span></p>
     <h1>Thematic Chronologies</h1>
-    <p class="lede">Placeholder text describing the thematic chronologies.</p>
+    <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
   </section>
 <div class="bar">
   <div class="bar__in">
-    <input class="search" type="search" placeholder="Search events..." aria-label="Search events">
+    <input class="search" type="search" placeholder="Search thematic chronology..." aria-label="Search thematic chronology">
     <div class="bar__group">
       <span class="lbl" id="group-lbl">Display as</span>
       <div class="seg" role="group" aria-labelledby="group-lbl"><button class="seg__btn" type="button" data-mode="timeline" aria-pressed="true">Timeline</button><button class="seg__btn" type="button" data-mode="grid" aria-pressed="false">Grid</button></div>
     </div>
     <div class="bar__right">
+      <div class="bar__group" id="cat-group">
+        <span class="lbl" id="cat-lbl">Show</span>
+        <select class="dd" id="cat-select" aria-labelledby="cat-lbl"></select>
+      </div>
       <button class="btn" id="open-filters" type="button" aria-controls="filters" aria-expanded="false">Open filters</button>
     </div>
   </div>
   <div class="axis" id="axis" aria-hidden="true"></div>
 </div>
 
-<main>
-  <div class="list" id="list"></div>
-</main>
+<div class="cats-layout">
+  <nav class="vtabs" id="cats" role="tablist" aria-orientation="vertical" aria-label="Categories"></nav>
+  <main>
+    <div class="list" id="list"></div>
+  </main>
+</div>
 
 <aside class="panel filters" id="filters" aria-label="Filter events" aria-hidden="true">
   <div class="panel__in">
@@ -476,11 +566,42 @@ a.tl { display: block; color: inherit; text-decoration: none; }
       '<span class="ev__d">' + h(e.date) + '</span>' +
       '<span class="ev__t">' + h(e.title) + '</span>' + thumb + '</button>';
   }
+  var CATS = ['Colonialism and Resistance', 'Regional and International Politics and Diplomacy', 'Politics and Political Movements', 'Subjugation, Violence and Wars'];
+  var catNav = $('#cats');
+  var gridCat = null;
+  var catOpts = [{ label: 'All', cat: '' }].concat(CATS.map(function (c) { return { label: c, cat: c }; }));
+  catNav.innerHTML = catOpts.map(function (o) {
+    var n = o.cat ? themes.filter(function (t) { return t.cat === o.cat; }).length : themes.length;
+    return '<button class="vtab" type="button" role="tab" data-cat="' + h(o.cat) + '">' +
+      '<span class="vtab__t">' + h(o.label) + '</span><span class="vtab__n">' + n + '</span></button>';
+  }).join('');
+  catNav.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.vtab');
+    if (!b) return;
+    gridCat = b.getAttribute('data-cat') || null;
+    render();
+  });
+  var catSel = $('#cat-select');
+  catSel.innerHTML = catOpts.map(function (o) { return '<option value="' + h(o.cat) + '">' + h(o.label) + '</option>'; }).join('');
+  catSel.addEventListener('change', function () {
+    gridCat = catSel.value || null;
+    render();
+  });
+  function renderCats() {
+    catSel.value = gridCat || '';
+    catNav.querySelectorAll('.vtab').forEach(function (b) {
+      var on = (b.getAttribute('data-cat') || null) === gridCat;
+      b.setAttribute('aria-selected', String(on));
+      b.classList.toggle('is-on', on);
+    });
+  }
   function render() {
+    document.body.classList.toggle('is-grid', mode === 'grid');
     document.getElementById('axis').hidden = (mode === 'grid');
+    renderCats();
     var list = $('#list');
     if (mode === 'timeline') {
-      list.innerHTML = themes.map(function (t) {
+      list.innerHTML = themes.filter(function (t) { return !gridCat || t.cat === gridCat; }).map(function (t) {
         var a = pos(t.from), b = pos(t.to);
         return '<a class="tl" href="#"><span class="tl__head"><span class="tl__track"><i style="left:' + (a * 100).toFixed(3) + '%;width:' + (Math.max(0.004, b - a) * 100).toFixed(3) + '%"></i></span>' +
           '<span class="tl__lead"><span class="tl__thumb"><img src="' + t.img + '" alt=""></span>' +
@@ -524,7 +645,7 @@ a.tl { display: block; color: inherit; text-decoration: none; }
       row.setAttribute('aria-expanded', String(open));
       sec.querySelector('.per__body').hidden = !open;
       if (open) {
-        var offset = document.querySelector('.nav').offsetHeight + document.querySelector('.bar').offsetHeight + 12;
+        var offset = document.querySelector('.hdr').offsetHeight + document.querySelector('.bar').offsetHeight + 12;
         var top = sec.getBoundingClientRect().top + window.scrollY - offset;
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
@@ -535,25 +656,13 @@ a.tl { display: block; color: inherit; text-decoration: none; }
     if (e) openEvent(e.getAttribute('data-event'), e);
   });
   var mode = 'timeline';
-  var gridCat = 'Regional and International Politics and Diplomacy';
   function gridView() {
-    var cats = [];
-    themes.forEach(function (t) { if (cats.indexOf(t.cat) < 0) cats.push(t.cat); });
-    var side = '<ul class="gcats">' + cats.map(function (c) {
-      return '<li><button class="gcat' + (c === gridCat ? ' is-on' : '') + '" type="button" data-cat="' + h(c) + '">' + h(c) + '</button></li>';
-    }).join('') + '<li><button class="gcat' + (gridCat ? '' : ' is-on') + '" type="button" data-cat="">All</button></li></ul>';
     var cards = themes.filter(function (t) { return !gridCat || t.cat === gridCat; }).map(function (t) {
       return '<a class="gcard" href="#"><span class="gcard__txt"><span class="gcard__t">' + h(t.name) + '</span><span class="gcard__y">' + h(t.years) + '</span></span>' +
         '<img src="' + t.img + '" alt=""></a>';
     }).join('');
-    return '<div class="gwrap">' + side + '<div class="ggrid">' + cards + '</div></div>';
+    return '<div class="ggrid">' + cards + '</div>';
   }
-  $('#list').addEventListener('click', function (ev) {
-    var b = ev.target.closest('.gcat');
-    if (!b) return;
-    gridCat = b.getAttribute('data-cat') || null;
-    render();
-  });
   document.querySelectorAll('.seg__btn').forEach(function (b) {
     b.addEventListener('click', function () {
       mode = b.getAttribute('data-mode');
@@ -686,5 +795,6 @@ a.tl { display: block; color: inherit; text-decoration: none; }
   render();
 })();
 </script>
+<script src="assets/web/site-header.js"></script>
 </body>
 </html>

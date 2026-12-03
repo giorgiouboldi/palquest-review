@@ -113,9 +113,13 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 **Theme list (chronologies-thematic.html)**
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
 - Category filter: in Grid view they have been improved with the number of chronologies.
-- On mobile the category filter becomes rounded chips in a horizontal row above the list, and the selected category chip is filled dark.
+- On mobile the filters appear as rounded chips in a horizontal row above the list, and the selected category chip is filled dark.
 - Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
+- Timeline view (note: this view might still be improved; not fully convinced yet).
 - The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
+
+**Mobile timeline**
+- The year axis is shown. On small screens the minor labels (1910, 1930 and so on) are hidden so the main years fit.
 
 ## Thematic chronologies pages (desktop and mobile)
 
@@ -125,3 +129,27 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 - Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
 - The year axis is designed like in the other timelines. It could be interesting to understand if it can be rescaled to be from the oldest to the newest date of the timeline, in order to better visualize the events.
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
+
+## Biographies (desktop and mobile)
+
+Prototype: [biographies.html](biographies.html)
+
+**Views**
+- Timeline and Grid switch, as in the thematic chronologies.
+- Timeline (note: this view might still be improved; not fully convinced yet): same style as the thematic chronologies. Each row has a thumbnail, the years and the name with its category, and a bar for the person's lifespan runs behind the row. The year axis is linear from 1800 to 2030, since there is space for it. Living people run to 2026.
+- Grid: four columns on desktop, two on tablet, one on small phones. Portraits are shown in portrait format, cropped to keep the faces always visible.
+
+**Filtering and sorting**
+- Category filter (by type): available in both views. In the timeline it is a dropdown; beside the grid it is vertical tabs, each with its count.
+- "All" is the default category in the grid view, as in the thematic chronologies, so the search covers every biography.
+- Sort alphabetically (A to Z), or from oldest or newest by birth year, in both views. Search by name works in both views.
+
+**Content**
+- Names, dates and categories come from the dev site: 147 biographies.
+- Yusuf Diya-uddin al-Khalidi is marked "Newly added" in the live site's badge colour (#b3205e).
+- Portraits are random placeholders drawn from the images in `assets/biographies/`, except Edward W. Said, Naji al-Ali and Najati Sidqi, which use the photos in `assets/`. Real portraits still need supplying.
+
+**Mobile**
+- The filters appear as a row of chips above the list, for both category and sort.
+- Timeline rows stack, with the years above each name.
+- The year axis is shown in timeline view.

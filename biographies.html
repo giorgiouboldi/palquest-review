@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biographies | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #06281e; --grey: #a8a39f; --rule: #dbdbdb;
+  --hl: #4ca487; --light: #c7d7cd; --soft: #e6f2ec;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 60px; --bar: 64px;
+  --edge: max(16px, calc((100% - 1296px) / 2));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 20px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Sticky secondary bar (same as the thematic chronologies) ---------- */
+.bar { position: sticky; top: var(--hdr); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar__in { margin: 0 var(--edge); height: var(--bar); display: flex; align-items: center; gap: 24px; padding: 8px 0; }
+.bar__group { display: flex; align-items: center; gap: 8px; }
+.bar__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.lbl { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; }
+.search { width: 220px; height: 36px; border: 1px solid var(--rule); border-radius: 6px; padding: 0 16px; font-size: 14px; background: var(--paper); }
+.search::placeholder { color: var(--ink); opacity: .75; }
+.search:focus { outline: 2px solid var(--hl); outline-offset: 1px; border-color: transparent; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; padding: 2px; background: var(--paper); }
+.seg__btn { border: 0; background: none; height: 32px; padding: 0 14px; border-radius: 4px; font-size: 14px; letter-spacing: -.02em; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.seg__btn:hover:not([aria-pressed="true"]) { background: var(--soft); }
+.seg__btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.dd { height: 36px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; padding: 4px 32px 4px 16px; font-size: 14px; letter-spacing: -.02em; appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 17px) 17px, calc(100% - 12px) 17px; background-size: 5px 5px; background-repeat: no-repeat; transition: background-color .2s var(--ease); }
+.dd:hover { background-color: #0d3d2e; }
+.dd-wrap { position: relative; display: inline-flex; align-items: center; }
+.dd--icon { background-image: none; padding-right: 44px; }
+.dd-wrap svg g { display: none; }
+.dd-wrap[data-sort="old"] .ico-old, .dd-wrap[data-sort="new"] .ico-new, .dd-wrap[data-sort="az"] .ico-az, .dd-wrap[data-sort="za"] .ico-za { display: inline; }
+.dd-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #fff; pointer-events: none; }
+#cat-select { width: 240px; max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.axis { margin: 0; position: sticky; top: calc(var(--hdr) + var(--bar)); z-index: 5; background: var(--paper); height: 32px; font-size: 12px; }
+.axis[hidden] { display: none; }
+.axis__lbl { position: absolute; bottom: 8px; transform: translateX(-50%); white-space: nowrap; font-feature-settings: "lnum" 1, "tnum" 1; }
+.axis__tick { position: absolute; bottom: 0; width: 1px; height: 5px; background: var(--ink); }
+
+/* ---------- Page head ---------- */
+.head { margin: 0; padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
+.head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 3.8vw, 56px); line-height: 1; letter-spacing: -.01em; }
+.head .lede { margin: 0; font-size: 14px; line-height: 1.4; }
+
+/* ---------- Layout: categories beside the grid, full width for the timeline ---------- */
+.cats-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 0 var(--edge); }
+.list { padding-bottom: 80px; min-width: 0; }
+body:not(.is-grid) .cats-layout { grid-template-columns: minmax(0, 1fr); }
+body:not(.is-grid) .vtabs { display: none; }
+body.is-grid #cat-group { display: none; }
+.vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0 0; }
+.vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease); }
+.vtab__n { flex: none; font-size: 13px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.vtab:hover, .vtab:hover .vtab__n { color: var(--hl); }
+.vtab[aria-selected="true"], .vtab[aria-selected="true"] .vtab__n { color: var(--ink); }
+
+.empty { padding: 48px 0; color: var(--grey); font-size: 16px; }
+
+/* ---------- Timeline: one row per person, bar = lifespan ---------- */
+.tl { position: relative; display: block; color: inherit; text-decoration: none; border-top: 1px solid var(--rule); min-height: 48px; transition: background-color .25s var(--ease); }
+.tl:last-child { border-bottom: 1px solid var(--rule); }
+.tl__track { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+.tl__track i { position: absolute; top: 0; bottom: 0; background: var(--hl); transition: background-color .3s var(--ease); }
+.tl__lead { position: relative; z-index: 1; display: grid; grid-template-columns: 40px 120px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 48px; padding: 0; pointer-events: none; }
+.tl__thumb { width: 40px; height: 40px; border-radius: 2px; overflow: hidden; background: var(--soft); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 16px; color: var(--grey); }
+.tl__thumb img { width: 40px; height: 40px; object-fit: cover; display: block; }
+.tl__y { font-size: 14px; line-height: 18px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl__name { font-size: 16px; line-height: 20px; }
+.tl__cat { display: block; font-size: 13px; line-height: 16px; color: var(--ink); margin-top: 2px; }
+.tl:hover { background: var(--soft); }
+.tl:hover .tl__name { text-decoration: underline; text-underline-offset: 3px; }
+.tl:hover .tl__track i { background: #3d9a78; }
+
+/* ---------- Grid: portrait, name and dates ---------- */
+.ggrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; padding-top: 24px; }
+.gcard { position: relative; display: block; text-decoration: none; }
+.gcard__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 48px; color: var(--grey); }
+.gcard__img img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transition: transform .5s var(--ease); }
+.gcard__n { display: block; font-size: 20px; line-height: 24px; margin-top: 12px; transition: color .2s var(--ease); }
+.gcard__y { display: block; font-size: 14px; color: var(--grey); margin-top: 4px; }
+.gcard:hover img { transform: scale(1.04); }
+.gcard:hover .gcard__n { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* "Newly added" badge */
+.badge { display: inline-block; font-family: var(--f-text); font-size: 12px; line-height: 16px; text-transform: uppercase; background: #b3205e; color: #fff; padding: 0 10px; border-radius: 4px; }
+.gcard .badge { position: absolute; top: 12px; left: 12px; }
+.tl .badge { margin-left: 8px; vertical-align: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Mobile: categories become chips, cards go to two columns, rows stack ---------- */
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --bar: auto; --edge: 16px; }
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 8px; padding: 10px 0; }
+  .search { width: 100%; }
+  .bar__in > .bar__group { width: 100%; justify-content: space-between; }
+  .bar__in > .bar__group .seg { flex: 1; }
+  .bar__in > .bar__group .seg__btn { flex: 1; padding: 0 8px; }
+  .bar__right { margin: 0; width: 100%; }
+  #cat-select { width: 60%; }
+  #cat-group { display: none; }
+  body:not(.is-grid) .vtabs { display: flex; }
+  .axis { position: relative; font-size: 10px; }
+  .head { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; }
+  .head h1 { font-size: 32px; }
+  .cats-layout { grid-template-columns: 1fr; }
+  .vtabs { position: static; flex-direction: row; overflow-x: auto; gap: 8px; padding: 12px 0 16px; scrollbar-width: none; }
+  .vtabs::-webkit-scrollbar { display: none; }
+  .vtab { width: auto; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14px; line-height: 18px; white-space: nowrap; color: var(--ink); }
+  .vtab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .vtab[aria-selected="true"] .vtab__n { color: #fff; }
+  .tl__lead { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 8px 0; }
+  .tl__thumb { grid-row: 1 / span 2; }
+  .tl__y { grid-column: 2; grid-row: 1; }
+  .tl__txt { grid-column: 2; grid-row: 2; }
+  .tl__name { font-size: 16px; line-height: 20px; }
+  .ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 28px; }
+  .gcard__n { font-size: 17px; line-height: 21px; }
+  .gcard__img { font-size: 32px; }
+}
+@media (max-width: 560px) {
+  .ggrid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/web/logo-2l-dark.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+<section class="head">
+  <h1>Biographies</h1>
+  <p class="lede">Learn intellectuals, artists, activists, combatants and politicians who have influenced the history of Palestine since the late nineteenth and early twentieth centuries.</p>
+</section>
+
+<div class="bar">
+  <div class="bar__in">
+    <input class="search" id="q" type="search" placeholder="Search biographies..." aria-label="Search biographies">
+    <div class="bar__group">
+      <span class="lbl" id="view-lbl">Display as</span>
+      <div class="seg" role="group" aria-labelledby="view-lbl"><button class="seg__btn" type="button" data-mode="timeline" aria-pressed="true">Timeline</button><button class="seg__btn" type="button" data-mode="grid" aria-pressed="false">Grid</button></div>
+    </div>
+    <div class="bar__group">
+      <span class="lbl" id="sort-lbl">Sort by</span>
+      <span class="dd-wrap" data-sort="old">
+        <select class="dd dd--icon" id="sort" aria-labelledby="sort-lbl"><option value="old">Oldest</option><option value="new">Newest</option><option value="az">A–Z</option><option value="za">Z–A</option></select>
+        <svg class="dd-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="ico-old"><path d="M6 20V4M2.5 7.5 6 4l3.5 3.5"/><path d="M11 5h9M11 11h6M11 17h3"/></g><g class="ico-new"><path d="M6 4v16M2.5 16.5 6 20l3.5-3.5"/><path d="M11 5h3M11 11h6M11 17h9"/></g><g class="ico-az"><path d="M5 4v16M1.5 16.5 5 20l3.5-3.5"/><path d="M12.5 10 15 3l2.5 7M13.4 7.6h3.2"/><path d="M12.5 14h5l-5 6h5"/></g><g class="ico-za"><path d="M5 20V4M1.5 7.5 5 4l3.5 3.5"/><path d="M12.5 3h5l-5 7h5"/><path d="M12.5 20l2.5-7 2.5 7M13.4 17.6h3.2"/></g></svg>
+      </span>
+    </div>
+    <div class="bar__right">
+      <div class="bar__group" id="cat-group">
+        <span class="lbl" id="cat-lbl">Show</span>
+        <select class="dd" id="cat-select" aria-labelledby="cat-lbl"></select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cats-layout">
+  <nav class="vtabs" id="cats" role="tablist" aria-orientation="vertical" aria-label="Categories"></nav>
+  <main>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var NOW = 2026;
+  var AXIS_FROM = 1800, AXIS_TO = 2030;
+  function pos(y) { return (y - AXIS_FROM) / (AXIS_TO - AXIS_FROM); }
+  function pct(y) { return (pos(y) * 100).toFixed(3) + '%'; }
+
+  /* Categories, in the order of the live site */
+  var CATS = ['Leadership and Militancy', 'Politics and Media', 'Academia', 'Society and Economy', 'Arts and Literature'];
+
+  /* Name, life dates (as on the live site; an open end means living), category index, newly added flag */
+  var P = [
+    ["Yusuf Diya-uddin al-Khalidi","1842–1906",0,1],
+    ["Musa Kazim Husseini","1853–1934",0],
+    ["Freih Abu Middein","1871–1955",0],
+    ["Subhi al-Khadra","1895–1954",0],
+    ["Muhammad Amin al-Husseini","1895–1974",0],
+    ["Ahmad al-Shuqairi","1908–1980",0],
+    ["Abd al-Qadir al-Husseini","1908–1948",0],
+    ["Abd al-Rahim Mahmoud","1913–1948",0],
+    ["Fouad Nassar","1914–1976",0],
+    ["George Habash","1925–2008",0],
+    ["Kamal Nasser","1925–1973",0],
+    ["Yasir Arafat","1929–2004",0],
+    ["Bashir Barghouti","1931–2000",0],
+    ["Sulafa Hijjawi","1934–2021",0],
+    ["Kamal Adwan","1935–1973",0],
+    ["Nayef Hawatmeh","1935–",0],
+    ["Khalil al-Wazir (Abu Jihad)","1935–1988",0],
+    ["Ahmad Ismail Yasin","1936–2004",0],
+    ["Mustafa al-Zabri (Abu Ali Mustafa)","1938–2001",0],
+    ["Faisal al-Husseini","1940–2001",0],
+    ["Leila Khaled","1944–",0],
+    ["Abd al-Aziz Rantisi","1947–2004",0],
+    ["Fathi Shiqaqi","1951–1995",0],
+    ["Dalal al-Mughrabi","1959–1978",0],
+    ["Yahya al-Sinwar","1962–2024",0],
+    ["Ismail Haniyeh","1962–2024",0],
+    ["Khalida Jarrar","1963–",0],
+    ["Izzeddin al-Qassam","1882–1935",0],
+    ["Izzat Tannous","1894–1993",0],
+    ["Tawfiq Ibrahim","1915–1966",0],
+
+    ["Hafiz al-Sa'id","1843–1916",1],
+    ["Sa'id al-Karmi","1852–1935",1],
+    ["Aref al-Dajani","1860–1930",1],
+    ["Ali al-Rimawi","1860–1919",1],
+    ["As'ad al-Shuqairi","1860–1940",1],
+    ["Jurji Habib Hanania","1864–1920",1],
+    ["Najib Nassar","1865–1948",1],
+    ["Said al-Shawwa","1868–1930",1],
+    ["Isa al-Isa","1878–1950",1],
+    ["Omar al-Bitar","1880–1946",1],
+    ["Abd al-Qadir Muzaffar","1880–1949",1],
+    ["Raghib al-Nashashibi","1882–1951",1],
+    ["Boulos Shehadeh","1882–1943",1],
+    ["Alfred Roch","1882–1942",1],
+    ["Suleiman al-Taji al-Faruqi","1882–1958",1],
+    ["Abd al-Latif Salah","1884–1952",1],
+    ["Rashid al-Haj Ibrahim","1889–1953",1],
+    ["Jamal al-Husseini","1892–1982",1],
+    ["Omar al-Saleh al-Barghouti","1894–1965",1],
+    ["Muhammad Ali al-Taher","1896–1974",1],
+    ["Musa Alami","1897–1984",1],
+    ["Mohammed Ali al-Ja'bari","1900–1980",1],
+    ["Abd al-Hamid al-Sayih","1907–2001",1],
+    ["Anwar Nusseibeh","1913–1986",1],
+    ["Qasim al-Rimawi","1918–1982",1],
+    ["Haydar Abd al-Shafi","1919–2007",1],
+    ["Fatima al-Budeiri","1923–2009",1],
+    ["Ibrahim Dakkak","1929–2016",1],
+    ["Bassam Shak'a","1930–2019",1],
+    ["Shafiq al-Hout","1932–2009",1],
+    ["Ezzedine Kalak","1936–1978",1],
+    ["Abd al-Wahhab Darawshah","1943–2026",1],
+    ["Hanan Ashrawi","1946–",1],
+    ["Leila Shahid","1949–2026",1],
+    ["Mu'in al-Madi","1887–1957",1],
+    ["Awni Abd al-Hadi","1889–1970",1],
+
+    ["Muhammad Ruhi al-Khalidi","1864–1913",2],
+    ["Bendali Saliba al-Jawzi","1871–1942",2],
+    ["Abdallah Mukhlis","1878–1947",2],
+    ["Tawfiq Canaan","1882–1964",2],
+    ["Adil Jabir","1885–1953",2],
+    ["Rafiq al-Tamimi","1889–1957",2],
+    ["George Antonius","1891–1942",2],
+    ["Kulthum Odeh","1892–1965",2],
+    ["Aref al-Aref","1892–1973",2],
+    ["Mustafa al-Dabbagh","1897–1989",2],
+    ["Ihsan al-Nimr","1905–1985",2],
+    ["Nicola Ziadeh","1907–2006",2],
+    ["Constantine Zurayk","1909–2000",2],
+    ["Qadri Tuqan","1910–1971",2],
+    ["Emile Touma","1919–1985",2],
+    ["Ihsan Abbas","1920–2003",2],
+    ["Hisham Sharabi","1927–2005",2],
+    ["Antoine Zahlan","1928–2020",2],
+    ["Ibrahim Abu-Lughod","1929–2001",2],
+    ["Anis Abdullah Sayigh","1931–2009",2],
+    ["Edward W. Said","1935–2003",2],
+    ["Bayan Nuwayhed al-Hout","1937–2025",2],
+
+    ["Khalil Baidas","1875–1949",3],
+    ["Ahmad Hilmi Pasha Abd al-Baqi","1882–1963",3],
+    ["Khalil Abdallah Totah","1886–1955",3],
+    ["Abd al-Hamid Shuman","1888–1974",3],
+    ["Issa al-Sifri","1894–1949",3],
+    ["Musa Nasir","1895–1971",3],
+    ["Ahmad Samih al-Khalidi","1896–1951",3],
+    ["Anbara Salam Khalidi","1897–1986",3],
+    ["Matiel Mogannam","1899–1992",3],
+    ["Sadhij Nassar","1900–1970",3],
+    ["Fuad Saba","1902–1984",3],
+    ["Zulaykha al-Shihabi","1903–1992",3],
+    ["Taqi al-Din al-Nabhani","1909–1977",3],
+    ["Sami Taha Hamran","1911–1947",3],
+    ["Abd al-Majid Shuman","1912–2005",3],
+    ["Wadi'a Qaddura Khartabil","1915–2007",3],
+    ["Hind al-Husseini","1916–1994",3],
+    ["Yusra al-Barbari","1923–2009",3],
+    ["Samiha Khalil","1923–1999",3],
+    ["Siba Fahoum","1923–2004",3],
+    ["Issam Abd al-Hadi","1928–2013",3],
+    ["Samira Abu Ghazaleh","1928–2017",3],
+    ["Gabi Baramki","1929–2012",3],
+    ["Khalil al-Sakakini","1878–1953",3],
+
+    ["Isaaf al-Nashashibi","1885–1948",4],
+    ["May Ziadeh","1886–1941",4],
+    ["Muhammad Izzat Darwaza","1887–1984",4],
+    ["Wadi' Faris al-Bustani","1888–1954",4],
+    ["Iskandar al-Khoury al-Beitjali","1889–1973",4],
+    ["Karimeh Abbud","1893–1940",4],
+    ["Wasif Jawhariyyeh","1897–1973",4],
+    ["Ishaq Musa al-Husseini","1904–1990",4],
+    ["Najati Sidqi","1905–1979",4],
+    ["Asma Tubi","1905–1983",4],
+    ["Sophie Halaby","1905–1997",4],
+    ["Ibrahim Tuqan","1905–1941",4],
+    ["Badr Lama","1907–1947",4],
+    ["Abd al-Karim al-Karmi (Abu Salma)","1909–1980",4],
+    ["Qudsia Khourshid","1912–2009",4],
+    ["Fadwa Tuqan","1917–2003",4],
+    ["Jabra Ibrahim Jabra","1919–1994",4],
+    ["Rajeh al-Salfiti","1921–1990",4],
+    ["Emile Habibi","1922–1996",4],
+    ["Salma Khadra Jayyusi","1925–2023",4],
+    ["Ismail Shammout","1930–2006",4],
+    ["Muin Bseiso","1926–1984",4],
+    ["Samira Azzam","1927–1967",4],
+    ["Hanna Abu Hanna","1928–2022",4],
+    ["Tawfiq Zayyad","1929–1994",4],
+    ["Ghassan Kanafani","1936–1972",4],
+    ["Naji al-Ali","1936–1987",4],
+    ["Jamal Bannoura","1938–2020",4],
+    ["Youssef Sami al-Youssef","1938–2013",4],
+    ["Samih al-Qasim","1939–2014",4],
+    ["Mahmoud Darwish","1941–2008",4],
+    ["May Sayegh","1941–2023",4],
+    ["Kamal Boullata","1942–2019",4],
+    ["François Abou Salem","1951–2011",4],
+    ["Rim Banna","1966–2018",4]
+  ];
+
+  /* Portraits: the three already in assets/ are used; the rest are placeholders (initials) until supplied */
+  var PHOTO = {
+    "Yusuf Diya-uddin al-Khalidi": "assets/biographies/Isaf_Nashashibi.jpg",
+    "Musa Kazim Husseini": "assets/biographies/69303_ca_object_representations_media_5878_original_1298_x_1.jpg",
+    "Freih Abu Middein": "assets/biographies/Ibrahim_al-Daqqaq.jpg",
+    "Subhi al-Khadra": "assets/biographies/Khalil_Beidas.jpg",
+    "Muhammad Amin al-Husseini": "assets/biographies/Jamal_Husseini.jpg",
+    "Ahmad al-Shuqairi": "assets/biographies/Leila_Khaled_0.jpg",
+    "Abd al-Qadir al-Husseini": "assets/biographies/Mustafa_al-Dabbag_2.jpg",
+    "Abd al-Rahim Mahmoud": "assets/biographies/Muhammad_Rouhi_al-Khalidi_2.jpg",
+    "Fouad Nassar": "assets/biographies/Isaf_Nashashibi.jpg",
+    "George Habash": "assets/biographies/syd_lkrmy.jpg",
+    "Kamal Nasser": "assets/biographies/Sheikh_Asad_Shukeiri.jpg",
+    "Yasir Arafat": "assets/biographies/Constantine_Zurayk.jpg",
+    "Bashir Barghouti": "assets/biographies/Ibrahim_al-Daqqaq.jpg",
+    "Sulafa Hijjawi": "assets/biographies/Hanna_abu_Hanna.jpg",
+    "Kamal Adwan": "assets/biographies/Dalal_Mughrabi.jpg",
+    "Nayef Hawatmeh": "assets/biographies/Yahya_Sinwar_2012_-_2_cropped.jpg",
+    "Khalil al-Wazir (Abu Jihad)": "assets/biographies/syd_lkrmy.jpg",
+    "Ahmad Ismail Yasin": "assets/biographies/Amin_Husseini.jpg",
+    "Mustafa al-Zabri (Abu Ali Mustafa)": "assets/biographies/Jamal_Husseini.jpg",
+    "Faisal al-Husseini": "assets/biographies/anbara_salam_0.png",
+    "Leila Khaled": "assets/biographies/92024_ca_object_representations_media_5901_original.jpg",
+    "Abd al-Aziz Rantisi": "assets/biographies/Tawfiq_Kanaan.jpg",
+    "Fathi Shiqaqi": "assets/biographies/61943_ca_object_representations_media_11430_original.jpeg",
+    "Dalal al-Mughrabi": "assets/biographies/Khalil_sakakini.jpg",
+    "Yahya al-Sinwar": "assets/biographies/siba_fahoum.jpeg",
+    "Ismail Haniyeh": "assets/biographies/Ghassan_Kanafani.jpg",
+    "Khalida Jarrar": "assets/biographies/Number_26_main_image42740_J5LPtHHY2N.jpg",
+    "Izzeddin al-Qassam": "assets/biographies/Gabi_Baramki.jpg",
+    "Izzat Tannous": "assets/biographies/Izzidin_Qassam.jpg",
+    "Tawfiq Ibrahim": "assets/biographies/shaka_bassam.jpeg",
+    "Hafiz al-Sa'id": "assets/biographies/69303_ca_object_representations_media_5878_original_1298_x_1.jpg",
+    "Sa'id al-Karmi": "assets/biographies/89038_ca_object_representations_media_71289_original.jpg",
+    "Aref al-Dajani": "assets/biographies/Taqiudine_al-Nabahani.jpg",
+    "Ali al-Rimawi": "assets/biographies/Ahmad_S-_Khalidi.jpg",
+    "As'ad al-Shuqairi": "assets/biographies/Nayef_Hawatmeh_2017_cropped.jpeg",
+    "Jurji Habib Hanania": "assets/biographies/Hanan_Ashrawi.jpg",
+    "Najib Nassar": "assets/biographies/Samiha_Khalil.jpg",
+    "Said al-Shawwa": "assets/biographies/Issa_al-Sifri_1200.jpg",
+    "Isa al-Isa": "assets/biographies/Zalikha_al-Shihabi.jpg",
+    "Omar al-Bitar": "assets/biographies/pic4.gif",
+    "Abd al-Qadir Muzaffar": "assets/biographies/fwd_nSr.jpg",
+    "Raghib al-Nashashibi": "assets/biographies/pic4.gif",
+    "Boulos Shehadeh": "assets/biographies/service-pnp-matpc-02900-02907v.jpeg",
+    "Alfred Roch": "assets/biographies/Isaf_Nashashibi.jpg",
+    "Suleiman al-Taji al-Faruqi": "assets/biographies/said.jpg",
+    "Abd al-Latif Salah": "assets/biographies/J_1-12-30.jpg",
+    "Rashid al-Haj Ibrahim": "assets/biographies/Ishaq_Musa_al-Husseini.jpg",
+    "Jamal al-Husseini": "assets/biographies/img505.jpg",
+    "Omar al-Saleh al-Barghouti": "assets/biographies/Musa_Nasir.jpeg",
+    "Muhammad Ali al-Taher": "assets/biographies/Iskandar_al-Khouri_al-Beitjali.jpeg",
+    "Musa Alami": "assets/biographies/Kamal_Boullata.jpg",
+    "Mohammed Ali al-Ja'bari": "assets/biographies/2373_ca_object_representations_media_52971_original_2842_x_1.jpg",
+    "Abd al-Hamid al-Sayih": "assets/biographies/Rachid_al-haj_Ibrahim.jpg",
+    "Anwar Nusseibeh": "assets/biographies/6809_ca_object_representations_media_13894_original.jpg",
+    "Qasim al-Rimawi": "assets/biographies/85_ca_object_representations_media_119849_original.jpeg",
+    "Haydar Abd al-Shafi": "assets/biographies/img505.jpg",
+    "Fatima al-Budeiri": "assets/biographies/Isaf_Nashashibi.jpg",
+    "Ibrahim Dakkak": "assets/biographies/Abd_al-Karim_al-Karmi.jpg",
+    "Bassam Shak'a": "assets/biographies/fwd_nSr.jpg",
+    "Shafiq al-Hout": "assets/biographies/Wadiaa_Qadoura_Khartabil.jpg",
+    "Ezzedine Kalak": "assets/biographies/george-habash-4.jpg",
+    "Abd al-Wahhab Darawshah": "assets/biographies/Rachid_al-haj_Ibrahim.jpg",
+    "Hanan Ashrawi": "assets/biographies/1917.jpg",
+    "Leila Shahid": "assets/biographies/Abdul-Hamid_Shuman.jpg",
+    "Mu'in al-Madi": "assets/biographies/10157299_942219362515442_3930064364419967398_n.jpeg",
+    "Awni Abd al-Hadi": "assets/biographies/Jamal_Husseini.jpg",
+    "Muhammad Ruhi al-Khalidi": "assets/biographies/Haydar_abdel_shafi.jpg",
+    "Bendali Saliba al-Jawzi": "assets/biographies/Abd_al-Karim_al-Karmi.jpg",
+    "Abdallah Mukhlis": "assets/biographies/Omar_Effendi_al_Bitar_-_Mayor_of_Jaffa_1941d.jpeg",
+    "Tawfiq Canaan": "assets/biographies/Khalil_Beidas.jpg",
+    "Adil Jabir": "assets/biographies/Ihsan_Abbas.jpg",
+    "Rafiq al-Tamimi": "assets/biographies/Jamal_Husseini.jpg",
+    "George Antonius": "assets/biographies/Musikk_for_Gaza_Oslo_3-9-2014_cropped_1.jpg",
+    "Kulthum Odeh": "assets/biographies/Abd_al-Wahhab_Darawshah.JPG",
+    "Aref al-Aref": "assets/biographies/2373_ca_object_representations_media_52971_original_2842_x_1.jpg",
+    "Mustafa al-Dabbagh": "assets/biographies/Izzidin_Qassam.jpg",
+    "Ihsan al-Nimr": "assets/biographies/Muhammad_Rouhi_al-Khalidi_2.jpg",
+    "Nicola Ziadeh": "assets/biographies/Tawfiq_Kanaan.jpg",
+    "Constantine Zurayk": "assets/biographies/92024_ca_object_representations_media_5901_original.jpg",
+    "Qadri Tuqan": "assets/biographies/5452_ca_object_representations_media_119845_original.jpg",
+    "Emile Touma": "assets/biographies/shfyq_lHwt.jpeg",
+    "Ihsan Abbas": "assets/biographies/Ibrahim_Tuqan.jpg",
+    "Hisham Sharabi": "assets/biographies/Naji_al-Ali.gif",
+    "Antoine Zahlan": "assets/biographies/Hanan_Ashrawi.jpg",
+    "Ibrahim Abu-Lughod": "assets/biographies/Ihasan_2.jpg",
+    "Anis Abdullah Sayigh": "assets/biographies/2373_ca_object_representations_media_52971_original_2842_x_1.jpg",
+    "Edward W. Said": "assets/web/edward-said.jpg",
+    "Bayan Nuwayhed al-Hout": "assets/biographies/ys_dwd_lys.png",
+    "Khalil Baidas": "assets/biographies/61943_ca_object_representations_media_11430_original.jpeg",
+    "Ahmad Hilmi Pasha Abd al-Baqi": "assets/biographies/1913.jpg",
+    "Khalil Abdallah Totah": "assets/biographies/main.jpeg",
+    "Abd al-Hamid Shuman": "assets/biographies/pd_old-95b8fe-1024.png",
+    "Issa al-Sifri": "assets/biographies/61943_ca_object_representations_media_11430_original.jpeg",
+    "Musa Nasir": "assets/biographies/Yasser_Arafat.jpeg",
+    "Ahmad Samih al-Khalidi": "assets/biographies/70994_ca_object_representations_media_140660_original.jpg",
+    "Anbara Salam Khalidi": "assets/biographies/1913.jpg",
+    "Matiel Mogannam": "assets/biographies/George_Antonius.jpg",
+    "Sadhij Nassar": "assets/biographies/Yasser_Arafat.jpeg",
+    "Fuad Saba": "assets/biographies/Hind_al-Husseini.jpg",
+    "Zulaykha al-Shihabi": "assets/biographies/Khalil-Totah.JPG",
+    "Taqi al-Din al-Nabhani": "assets/biographies/wdy_lbstny_0.jpeg",
+    "Sami Taha Hamran": "assets/biographies/5452_ca_object_representations_media_119845_original.jpg",
+    "Abd al-Majid Shuman": "assets/biographies/92024_ca_object_representations_media_5901_original.jpg",
+    "Wadi'a Qaddura Khartabil": "assets/biographies/0.jpg",
+    "Hind al-Husseini": "assets/biographies/george-habash-4.jpg",
+    "Yusra al-Barbari": "assets/biographies/Abd_al-Qadir_Muzaffar.jpg",
+    "Samiha Khalil": "assets/biographies/Anwar_Nusseibeh.jpg",
+    "Siba Fahoum": "assets/biographies/61943_ca_object_representations_media_11430_original.jpeg",
+    "Issam Abd al-Hadi": "assets/biographies/Sami_Taha.jpg",
+    "Samira Abu Ghazaleh": "assets/biographies/Wasif%20Jawhariyyeh.jpg",
+    "Gabi Baramki": "assets/biographies/Dalal_Mughrabi.jpg",
+    "Khalil al-Sakakini": "assets/biographies/Hind_al-Husseini.jpg",
+    "Isaaf al-Nashashibi": "assets/biographies/Musa_Kazim_Husseini.jpg",
+    "May Ziadeh": "assets/biographies/2707815.jpeg",
+    "Muhammad Izzat Darwaza": "assets/biographies/Issa_al-Sifri_1200.jpg",
+    "Wadi' Faris al-Bustani": "assets/biographies/ys_dwd_lys.png",
+    "Iskandar al-Khoury al-Beitjali": "assets/biographies/ezzidinememorial.jpeg",
+    "Karimeh Abbud": "assets/biographies/Ahmad_S-_Khalidi.jpg",
+    "Wasif Jawhariyyeh": "assets/biographies/Constantine_Zurayk.jpg",
+    "Ishaq Musa al-Husseini": "assets/biographies/Capture_decran_2021-05-04_a_12-33-36.png",
+    "Najati Sidqi": "assets/web/najati-sidqi.jpg",
+    "Asma Tubi": "assets/biographies/Wadiaa_Qadoura_Khartabil.jpg",
+    "Sophie Halaby": "assets/biographies/Ihasan_2.jpg",
+    "Ibrahim Tuqan": "assets/biographies/Ayatollah_Khamenei_welcomed_Ismail_Haniyeh_to_his_office_in_.jpg",
+    "Badr Lama": "assets/biographies/1917.jpg",
+    "Abd al-Karim al-Karmi (Abu Salma)": "assets/biographies/Khalil_sakakini.jpg",
+    "Qudsia Khourshid": "assets/biographies/02-15mogannamcrop_1_0.jpg",
+    "Fadwa Tuqan": "assets/biographies/J_1-12-30.jpg",
+    "Jabra Ibrahim Jabra": "assets/biographies/Muin_al-Madi.jpg",
+    "Rajeh al-Salfiti": "assets/biographies/pic4.gif",
+    "Emile Habibi": "assets/biographies/Nicola_Ziadeh.jpg",
+    "Salma Khadra Jayyusi": "assets/biographies/Said_al-Shawa.jpeg",
+    "Ismail Shammout": "assets/biographies/Hanan_Ashrawi.jpg",
+    "Muin Bseiso": "assets/biographies/Constantine_Zurayk.jpg",
+    "Samira Azzam": "assets/biographies/Anis_Abdullah_Sayigh.jpg",
+    "Hanna Abu Hanna": "assets/biographies/Ihsan_Abbas.jpg",
+    "Tawfiq Zayyad": "assets/biographies/Naji_al-Ali.gif",
+    "Ghassan Kanafani": "assets/biographies/Aref_Dajani.jpg",
+    "Naji al-Ali": "assets/web/naji-al-ali.jpg",
+    "Jamal Bannoura": "assets/biographies/Sathaj_Nassar.jpg",
+    "Youssef Sami al-Youssef": "assets/biographies/Ibrahim_Tuqan.jpg",
+    "Samih al-Qasim": "assets/biographies/Mohamed_Ali_Eltaher_Portrait_1955.jpeg",
+    "Mahmoud Darwish": "assets/biographies/fwd_nSr.jpg",
+    "May Sayegh": "assets/biographies/Hind_al-Husseini.jpg",
+    "Kamal Boullata": "assets/biographies/1913.jpg",
+    "François Abou Salem": "assets/biographies/10157299_942219362515442_3930064364419967398_n.jpeg",
+    "Rim Banna": "assets/biographies/Hisham_Sharabi.jpg"
+  };
+
+  var people = P.map(function (r) {
+    var parts = r[1].split('–');
+    var from = parseInt(parts[0], 10);
+    var open = parts[1] === '';
+    var to = open ? NOW : parseInt(parts[1], 10);
+    return { n: r[0], y: r[1], c: r[2], nw: !!r[3], from: from, to: to, open: open, img: PHOTO[r[0]] || null };
+  });
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function initials(name) {
+    return name.replace(/\(.*?\)/g, '').trim().split(/\s+/).filter(function (w) { return /^[A-Z]/.test(w); }).slice(0, 2).map(function (w) { return w.charAt(0); }).join('');
+  }
+
+  /* ---------- State ---------- */
+  var mode = 'timeline', cat = -1, sort = 'old', q = '';
+
+  /* ---------- Axis (timeline only) ---------- */
+  var axis = $('#axis');
+  for (var y = AXIS_FROM; y <= AXIS_TO; y += 10) {
+    var t = document.createElement('div'); t.className = 'axis__tick'; t.style.left = pct(y); axis.appendChild(t);
+  }
+  [1800, 1850, 1900, 1950, 2000].forEach(function (yy) {
+    var l = document.createElement('div'); l.className = 'axis__lbl'; l.style.left = pct(yy); l.textContent = yy; if (yy === AXIS_FROM) l.style.transform = 'none'; axis.appendChild(l);
+  });
+
+  /* ---------- Categories: vertical tabs (grid) and dropdown (timeline) ---------- */
+  var catOpts = [{ label: 'All', i: -1 }].concat(CATS.map(function (c, i) { return { label: c, i: i }; }));
+  var catNav = $('#cats');
+  var catSel = $('#cat-select');
+  catNav.innerHTML = catOpts.map(function (o) {
+    var n = o.i < 0 ? people.length : people.filter(function (p) { return p.c === o.i; }).length;
+    return '<button class="vtab" type="button" role="tab" data-cat="' + o.i + '"><span>' + h(o.label) + '</span><span class="vtab__n">' + n + '</span></button>';
+  }).join('');
+  catSel.innerHTML = catOpts.map(function (o) { return '<option value="' + o.i + '">' + h(o.label) + '</option>'; }).join('');
+
+  catNav.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.vtab');
+    if (!b) return;
+    cat = parseInt(b.getAttribute('data-cat'), 10);
+    render();
+  });
+  catSel.addEventListener('change', function () {
+    cat = parseInt(catSel.value, 10);
+    render();
+  });
+
+  /* ---------- View, sort and search ---------- */
+  document.querySelectorAll('.seg__btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      document.querySelectorAll('.seg__btn').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+  $('#sort').addEventListener('change', function () {
+    sort = this.value;
+    this.parentElement.dataset.sort = sort;
+    render();
+  });
+  $('#q').addEventListener('input', function () { q = this.value.trim().toLowerCase(); render(); });
+
+  function visible() {
+    var list = people.filter(function (p) {
+      return (cat < 0 || p.c === cat) && (!q || p.n.toLowerCase().indexOf(q) > -1);
+    });
+    list.sort(function (a, b) {
+      if (sort === 'az' || sort === 'za') {
+        var byName = a.n.localeCompare(b.n, 'en', { sensitivity: 'base' });
+        return sort === 'az' ? byName : -byName;
+      }
+      var d = sort === 'old' ? a.from - b.from : b.from - a.from;
+      return d || a.n.localeCompare(b.n);
+    });
+    return list;
+  }
+
+  /* ---------- Rendering ---------- */
+  function timelineRow(p) {
+    var a = pos(p.from), b = pos(p.to);
+    var thumb = p.img ? '<img src="' + p.img + '" alt="">' : h(initials(p.n));
+    return '<a class="tl" href="#">' +
+      '<span class="tl__track"><i style="left:' + (a * 100).toFixed(3) + '%;width:' + (Math.max(0.004, b - a) * 100).toFixed(3) + '%"></i></span>' +
+      '<span class="tl__lead"><span class="tl__thumb">' + thumb + '</span>' +
+      '<span class="tl__y">' + h(p.y) + '</span>' +
+      '<span class="tl__txt"><span class="tl__name">' + h(p.n) + '</span>' + (p.nw ? ' <span class="badge">Newly added</span>' : '') +
+      '<span class="tl__cat">' + h(CATS[p.c]) + '</span></span></span></a>';
+  }
+  function gridCard(p) {
+    var media = p.img
+      ? '<img src="' + p.img + '" alt="">'
+      : '<span aria-hidden="true">' + h(initials(p.n)) + '</span>';
+    return '<a class="gcard" href="#"><span class="gcard__img">' + media + (p.nw ? '<span class="badge">Newly added</span>' : '') + '</span>' +
+      '<span class="gcard__n">' + h(p.n) + '</span><span class="gcard__y">' + h(p.y) + '</span></a>';
+  }
+
+  function render() {
+    document.body.classList.toggle('is-grid', mode === 'grid');
+    axis.hidden = mode === 'grid';
+    catSel.value = String(cat);
+    catNav.querySelectorAll('.vtab').forEach(function (b) {
+      var on = parseInt(b.getAttribute('data-cat'), 10) === cat;
+      b.setAttribute('aria-selected', String(on));
+    });
+    var list = visible();
+    var out;
+    if (!list.length) {
+      out = '<p class="empty">No biographies match.</p>';
+    } else if (mode === 'grid') {
+      out = '<div class="ggrid">' + list.map(gridCard).join('') + '</div>';
+    } else {
+      out = list.map(timelineRow).join('');
+    }
+    $('#list').innerHTML = out;
+    if (mode === 'grid') document.querySelectorAll('.gcard__img img').forEach(anchorGridImage);
+  }
+
+  /* Photos fit the width. A photo taller than its frame keeps its top (heads stay inside)
+     and is cropped at the bottom; shorter photos sit at the bottom of the frame. */
+  function anchorGridImage(img) {
+    var frame = img.parentElement;
+    function fit() {
+      var tall = img.offsetHeight > frame.clientHeight;
+      img.style.top = tall ? '0' : 'auto';
+      img.style.bottom = tall ? 'auto' : '0';
+    }
+    if (img.complete) fit(); else img.addEventListener('load', fit);
+  }
+  window.addEventListener('resize', function () {
+    if (mode === 'grid') document.querySelectorAll('.gcard__img img').forEach(anchorGridImage);
+  });
+
+  render();
+})();
+</script>
+<script src="assets/web/site-header.js"></script>
+</body>
+</html>

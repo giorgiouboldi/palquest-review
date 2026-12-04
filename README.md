@@ -153,3 +153,23 @@ Prototype: [biographies.html](biographies.html)
 - The filters appear as a row of chips above the list, for both category and sort.
 - Timeline rows stack, with the years above each name.
 - The year axis is shown in timeline view.
+
+## Biography pages (two variants)
+
+Both variants show Edward W. Said as the example person. The choice between them is still open.
+
+- [biography-page.html](biography-page.html): variant 1, timeline sheet
+- [biography-page-2.html](biography-page-2.html): variant 2, sidebar list
+
+**Variant 1: timeline sheet**
+- Said's timeline is a bar fixed to the bottom of the screen, opened from the "Edward W. Said's Timeline" button.
+- The sheet shows Said's events as plain rows and the overall chronology events as buttons. Those buttons open a context drawer below the header.
+- The axis has a tick every decade, with the birth and death years in bold. Events are grouped by life stage.
+- The sheet has filters and can be expanded or collapsed. The related sidebar can be folded away.
+- Escape closes the drawer first, then the sheet.
+
+**Variant 2: sidebar list**
+- There is no bottom timeline. Said's events appear as a list in the right sidebar, under "Edward W. Said's Timeline".
+- The list shows the first five events, and a button under it reveals the rest.
+- Overall chronology events in the list are buttons that open the context drawer. Said's own events are plain items.
+- The sidebar also holds Related Highlights and Related Biographies.

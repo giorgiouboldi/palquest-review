@@ -71,7 +71,7 @@ button, input, select { font: inherit; color: inherit; }
 .per__row:focus-visible { outline: 2px solid var(--hl); outline-offset: -2px; }
 .per__num { margin-right: 16px; }
 .per__name { font-size: 28px; line-height: 1; white-space: nowrap; position: relative; z-index: 1; }
-.per__dates { font-size: 16px; color: var(--ink); margin-left: 16px; opacity: 0; transform: translateX(-4px); display: inline-block; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.per__dates { font-size: 16px; font-weight: 450; line-height: 20px; color: var(--ink); margin-left: 16px; opacity: 0; transform: translateX(-4px); display: inline-block; transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .per__row:hover .per__dates, .per__row:focus-visible .per__dates { opacity: 1; transform: none; }
 .per[data-open="true"] .per__dates { opacity: 1; transform: none; }
 .per__plus { font-size: 24px; line-height: 1; padding-right: 16px; transition: transform .35s var(--ease); }
@@ -106,7 +106,7 @@ button, input, select { font: inherit; color: inherit; }
 .ev { all: unset; box-sizing: border-box; position: relative; display: grid; grid-template-columns: 196px minmax(0, 1fr) 32px; column-gap: 24px; align-items: center; width: 100%; min-height: 32px; padding: 4px 4px 4px 0; border-top: 1px solid var(--rule); cursor: pointer; overflow: hidden; transition: background-color .25s var(--ease); }
 .ev:focus-visible { outline: 2px solid var(--hl); outline-offset: -2px; }
 .ev:hover { background: var(--soft); }
-.ev__d { font-size: 14px; line-height: 20px; color: var(--grey); white-space: nowrap; transition: color .25s var(--ease); }
+.ev__d { font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); white-space: nowrap; transition: color .25s var(--ease); }
 .ev__t { font-size: 14px; line-height: 20px; position: relative; z-index: 1; transition: transform .35s var(--ease), color .3s var(--ease); }
 .ev__t::after { content: "→"; margin-left: 8px; color: var(--hl); opacity: 0; display: inline-block; transform: translateX(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
 .ev--main .ev__t { font-size: 20px; line-height: 1.1; }
@@ -143,7 +143,7 @@ button, input, select { font: inherit; color: inherit; }
 .fgroup .n { margin-left: auto; font-size: 12px; color: var(--ink); background: var(--soft); border-radius: 999px; padding: 1px 8px; }
 .fgroup .all { color: var(--ink); text-transform: uppercase; font-size: 14px; letter-spacing: .02em; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 4px; }
 .filters__act { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
-.evp__date { font-size: 17px; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
+.evp__date { font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
 .evp h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.12; margin: 6px 0 0; text-wrap: balance; }
 .meta { margin: 36px 0 0; border-top: 1px solid var(--rule); }
 .meta div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
@@ -160,7 +160,7 @@ button, input, select { font: inherit; color: inherit; }
 .evp__row img, .thm img { transition: opacity .3s var(--ease); }
 .evp__row, .evp__txt, .evp__place, .thm { color: inherit; text-decoration: none; cursor: pointer; }
 .evp__t { transition: color .2s var(--ease); }
-.rel__d { display: block; font-size: 14px; color: var(--grey); }
+.rel__d { display: block; font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); }
 .rel--ic { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; }
 .rel__ic { color: var(--ink); display: block; }
 .rel__ic svg { display: block; }
@@ -169,7 +169,7 @@ button, input, select { font: inherit; color: inherit; }
 .evp__row img { width: 64px; height: 64px; object-fit: cover; border-radius: 2px; display: block; }
 .evp__txt { grid-template-columns: 120px minmax(0, 1fr); }
 .evp__place { grid-template-columns: 80px minmax(0, 1fr); }
-.evp__y, .evp__cat { font-size: 14px; color: var(--grey); display: block; }
+.evp__y, .evp__cat { font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); display: block; }
 .evp__cat { font-size: 12px; text-transform: uppercase; letter-spacing: .02em; padding-top: 2px; }
 .evp__t { font-size: 14px; display: block; }
 .evp__sub { font-size: 14px; color: var(--grey); display: block; margin-top: 4px; }
@@ -233,7 +233,7 @@ button, input, select { font: inherit; color: inherit; }
 .evp__sec > summary { list-style: none; pointer-events: none; font-size: 16px; line-height: 20px; color: var(--ink); padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
 .evp__sec > summary::-webkit-details-marker { display: none; }
 .evp__sec > summary::after { content: none; }
-.rel__d { font-size: 14px; line-height: 20px; }
+.rel__d { font-size: 16px; font-weight: 450; line-height: 20px; }
 .rel__t { font-size: 16px; line-height: 20px; }
 
 /* Mobile overrides last, so they win over the desktop rules above */
@@ -266,11 +266,11 @@ button, input, select { font: inherit; color: inherit; }
   .per__row { height: auto; min-height: 64px; padding: 12px 16px; }
   .per__name { font-size: 18px; line-height: 1.25; white-space: normal; }
   .per__text p { font-size: 15px; line-height: 21px; margin: 0 0 16px; }
-  .per__dates { display: block; opacity: 1; transform: none; font-size: 14px; margin: 4px 0 0; }
+  .per__dates { display: block; opacity: 1; transform: none; font-size: 16px; font-weight: 450; line-height: 20px; margin: 4px 0 0; }
   .per__text { padding-left: 0; }
   .per__body { grid-template-columns: 1fr; gap: 20px; }
   .ev { grid-template-columns: minmax(0, 1fr) 32px; row-gap: 2px; padding: 4px 4px 4px 0; }
-  .ev__d { grid-column: 1 / -1; font-size: 14px; }
+  .ev__d { grid-column: 1 / -1; font-size: 16px; font-weight: 450; line-height: 20px; }
   .ev__mark { left: calc(16px + (100% - 32px) * var(--p)); }
   .ev__t { font-size: 14px; }
   .ev--main .ev__t { font-size: 16px; }
@@ -307,19 +307,69 @@ button, input, select { font: inherit; color: inherit; }
   .evp__fig { grid-template-columns: 1fr; gap: 8px; margin: 20px 0; }
   .evp__fig img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
   .evp__sec { margin-top: 0; }
-  .evp__sec > summary { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-size: 18px; cursor: pointer; border-top: 1px solid var(--rule); border-bottom: 0; }
+  .evp__sec > summary { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-size: 16px; line-height: 20px; cursor: pointer; border-top: 1px solid var(--rule); border-bottom: 0; }
   .evp__sec > summary::after { content: ""; display: block; width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); transition: transform .2s var(--ease); }
   .evp__sec[open] > summary::after { transform: rotate(-135deg); }
   .evp__sec:not([open]) > summary { border-bottom: 0; }
   .evp__sec[open] > summary { border-bottom: 0; }
 }
 .axis { border-bottom: 0; }
+/* Event panel top bar as on the home page: full-width rule under the close row, date in dark ink below */
+.evp .panel__top { height: 72px; align-items: center; padding: 0 40px; margin: -28px -40px 0; border-bottom: 1px solid var(--rule); }
+.evp .panel__close { font-size: 15px; font-weight: 500; letter-spacing: .04em; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.evp__date { color: #0f2a20; margin-top: 20px; font-variant-numeric: normal; }
+@media (max-width: 960px) { .evp .panel__top { height: 60px; margin: -22px -20px 0; padding: 0 20px; } }
+/* Event panel details table as on the home page: darker labels, 30% label column, ink links with thin underlines */
+.evp .meta div { grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); gap: 0; }
+.evp .meta dt { color: #6b7a73; padding-right: 12px; }
+.evp .meta dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: currentColor; }
+.evp .meta dd a:hover { color: var(--hl); text-decoration-color: currentColor; }
+/* Event panel aligned with the home page panel: width, padding, image stacked above a muted caption */
+.evp { width: min(680px, 100%); }
+.evp .panel__in { padding: 20px 32px 48px; }
+.evp .panel__top { margin: -20px -32px 0; padding: 0 32px; }
+.evp__fig { grid-template-columns: 1fr; gap: 0; margin: 8px 0 24px; }
+.evp__fig img { width: 100%; height: auto; aspect-ratio: auto; }
+.evp__fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #6b7a73; }
+.evp__fig figcaption .src { color: #6b7a73; margin-top: 2px; }
+@media (max-width: 960px) {
+  .evp .panel__in { padding: 20px 16px 48px; }
+  .evp .panel__top { margin: -20px -16px 0; padding: 0 16px; }
+  .evp__fig img { aspect-ratio: auto; }
+}
+/* Event panel as in the Figma frame "Event panels": 560px wide, 16px sides, close row 60px, meta label column 160px, image beside caption */
+.evp { width: min(560px, 100%); }
+.evp .panel__in { padding: 0 16px 48px; }
+.evp .panel__top { height: 60px; align-items: center; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+.evp__date { margin-top: 20px; }
+.evp .meta div { grid-template-columns: 160px minmax(0, 1fr); }
+.evp__fig { grid-template-columns: 289px minmax(0, 1fr); gap: 24px; margin: 24px 0; }
+.evp__fig img { width: 289px; height: 288px; aspect-ratio: auto; object-fit: cover; }
+@media (max-width: 960px) {
+  .evp .panel__in { padding: 0 16px 32px; }
+  .evp__fig { grid-template-columns: 1fr; gap: 8px; margin: 20px 0; }
+  .evp__fig img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+}
+/* Open-event button as on the home page */
+.ev-open { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; padding: 14px 20px; background: var(--ink); color: #fff; border-radius: 4px; text-decoration: none; font-size: 16px; transition: background .2s; }
+.ev-open svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.ev-open:hover, .ev-open:focus-visible { background: var(--hl); }
+.ev-open:hover svg, .ev-open:focus-visible svg { transform: translateX(4px); }
+@media (max-width: 960px) { .ev-open { width: 100%; justify-content: center; } }
+/* Event panel width and padding as before the Figma review: 680px wide, 32px sides */
+.evp { width: min(680px, 100%); }
+.evp .panel__in { padding: 20px 32px 48px; }
+.evp .panel__top { height: 72px; margin: -20px -32px 0; padding: 0 32px; }
+@media (max-width: 960px) {
+  .evp .panel__in { padding: 20px 16px 48px; }
+  .evp .panel__top { height: 60px; margin: -20px -16px 0; padding: 0 16px; }
+}
 </style>
 </head>
 <body>
 
 <header class="hdr">
-  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/web/logo-2l-dark.svg" alt=""></picture></a>
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
   <div class="hdr__spacer"></div>
   <div class="lang">
     <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, change language</span></button>
@@ -408,6 +458,7 @@ button, input, select { font: inherit; color: inherit; }
     <dl class="meta" id="evp-meta"></dl>
     <div class="evp__text" id="evp-text"></div>
     <figure class="evp__fig" id="evp-fig"></figure>
+    <a class="ev-open" id="evp-open" href="chronologies-overall.html">Open event in overall chronology <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
     <details class="evp__sec" open><summary>Related Events</summary><div id="evp-related"></div></details>
     <details class="evp__sec" open><summary>Related Highlights</summary><div id="evp-highlights"></div></details>
     <div id="evp-extra"></div>
@@ -559,7 +610,7 @@ button, input, select { font: inherit; color: inherit; }
     var e = events.filter(function (x) { return x.id === id; })[0];
     if (!e) return;
     lastFocus = from || null;
-    $('#evp-date').textContent = e.pe ? e.pd + ' — ' + e.pe : e.pd;
+    $('#evp-date').textContent = e.end ? e.date + ' — ' + e.end : e.date;
     $('#evp-title').textContent = e.title;
     var meta = { Location: (e.meta && e.meta.Location) || 'Placeholder', Actors: 'Placeholder', Subject: 'Placeholder' };
     $('#evp-meta').innerHTML = Object.keys(meta).map(function (k) {
@@ -572,7 +623,7 @@ button, input, select { font: inherit; color: inherit; }
     rel.push(e.next && byId[e.next] ? { icon: ICON_DOWN, ev: byId[e.next] } : { icon: ICON_DOWN, ph: true });
     $('#evp-related').innerHTML = rel.map(function (r) {
       if (r.ph) return '<a class="rel rel--ic" href="#"><span class="rel__ic">' + r.icon + '</span><span><span class="rel__d">Placeholder date</span><span class="rel__t">Placeholder related event title</span></span></a>';
-      return '<a class="rel rel--ic" href="#" data-event="' + r.ev.id + '"><span class="rel__ic">' + r.icon + '</span><span><span class="rel__d">' + h(r.ev.pd) + '</span><span class="rel__t">' + h(r.ev.title) + '</span></span></a>';
+      return '<a class="rel rel--ic" href="#" data-event="' + r.ev.id + '"><span class="rel__ic">' + r.icon + '</span><span><span class="rel__d">' + h(r.ev.date) + '</span><span class="rel__t">' + h(r.ev.title) + '</span></span></a>';
     }).join('');
     $('#evp-highlights').innerHTML = highlights.map(function (x) {
       return '<a class="hl" href="#"><img src="' + x.img + '" alt=""><span><span class="hl__t">' + h(x.t) + '</span><span class="hl__s">' + h(x.s) + '</span></span></a>';

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edward W. Said | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #06281e; --grey: #a8a39f; --rule: #dbdbdb;
+  --hl: #4ca487; --soft: #e6f2ec; --light: #c7d7cd;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 70px;
+  --edge: max(16px, calc((100% - 1296px) / 2));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 20px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.wrap { padding: 0 var(--edge); }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; font-size: 16px; text-decoration: none; }
+.back svg { width: 18px; height: 18px; }
+.back:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Head */
+.head { margin-top: 22px; display: grid; grid-template-columns: 430px minmax(0, 1fr); column-gap: 23px; padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
+.portrait { margin: 0; }
+.portrait img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; }
+.info { display: flex; flex-direction: column; justify-content: space-between; min-height: 285px; }
+.kind { font-size: 16px; line-height: 20px; }
+.info h1 { margin: 4px 0 0; font-family: var(--f-display); font-weight: 400; font-size: 64px; line-height: 1.05; letter-spacing: -.01em; }
+.arabic { margin: 0; text-align: right; font-family: var(--f-display); font-size: 64px; line-height: 1.2; direction: rtl; }
+.facts { margin: 0; font-size: 16px; line-height: 20px; }
+.facts div { display: grid; grid-template-columns: 150px minmax(0, 1fr); padding: 10px 0; }
+.facts div + div { border-top: 1px solid var(--rule); }
+.facts dt { color: var(--grey); }
+.facts dd { margin: 0; }
+
+/* Body */
+.body { display: grid; grid-template-columns: 705px 151px minmax(0, 1fr); padding-top: 32px; padding-bottom: 120px; }
+.text p { margin: 0 0 22px; font-size: 20px; line-height: 32px; scroll-margin-top: calc(var(--hdr) + 40px); transition: background-color .6s var(--ease); }
+.text p.flash { background: var(--soft); }
+.text h2 { margin: 32px 0 12px; font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 32px; }
+.text ul { margin: 0 0 22px; padding-left: 20px; font-size: 16px; line-height: 26px; }
+.rail { position: relative; }
+.rail__btn { position: absolute; top: 2px; right: 0; width: 22px; height: 22px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rail__btn svg { width: 16px; height: 16px; }
+.side { padding-left: 13px; border-left: 1px solid var(--rule); }
+.side h2 { margin: 0 0 14px; font-size: 18px; line-height: 24px; font-weight: 500; }
+.side section { margin-bottom: 40px; }
+.card { display: grid; grid-template-columns: 103px minmax(0, 1fr); column-gap: 14px; text-decoration: none; padding: 10px 0; border-top: 1px solid var(--rule); }
+.card:first-of-type { border-top: 0; }
+.card__img { width: 103px; height: 68px; background: var(--soft); }
+.card__t { font-size: 16px; line-height: 20px; }
+.card__s { display: block; color: var(--grey); font-size: 14px; line-height: 18px; margin-top: 4px; }
+.person { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; text-decoration: none; padding: 12px 0; border-top: 1px solid var(--rule); }
+.person:first-of-type { border-top: 0; }
+.person__img { width: 64px; height: 64px; background: var(--soft); }
+.person__y { display: block; color: var(--grey); font-size: 16px; font-weight: 450; line-height: 20px; }
+.person__n { display: block; font-size: 16px; line-height: 20px; margin-top: 2px; }
+.person__c { display: block; color: var(--grey); font-size: 14px; line-height: 18px; margin-top: 2px; }
+.card:hover .card__t, .person:hover .person__n { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Timeline sheet (sticky at the bottom of the viewport) ---------- */
+.timeline { position: sticky; bottom: 0; z-index: 10; background: var(--paper); border-top: 1px solid var(--ink); }
+.tl-toggle { width: 100%; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 var(--edge); border: 0; background: var(--light); cursor: pointer; text-align: left; }
+.tl-toggle:hover { background: #b9cdc1; }
+.tl-title { font-family: var(--f-text); font-size: 22px; line-height: 28px; }
+.tl-count { font-size: 14px; color: var(--ink); opacity: .75; margin-left: 4px; }
+.tl-plus { margin-left: auto; font-size: 24px; line-height: 1; transition: transform .3s var(--ease); }
+.timeline.is-open .tl-plus { transform: rotate(45deg); }
+
+.tl-panel { max-height: 0; overflow: hidden; transition: max-height .45s var(--ease); }
+.timeline.is-open .tl-panel { max-height: 62vh; overflow: auto; }
+.tl-panel > div { padding: 0 var(--edge); }
+
+.tl-legend { position: sticky; top: 0; z-index: 2; background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 14px 0 10px; border-bottom: 1px solid var(--rule); }
+.tl-filters { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; padding: 2px; }
+.tl-filters button { border: 0; background: none; height: 30px; padding: 0 12px; border-radius: 4px; font-size: 14px; cursor: pointer; }
+.tl-filters button:hover:not([aria-pressed="true"]) { background: var(--soft); }
+.tl-filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tl-key { font-size: 13px; color: var(--grey); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tl-key span { display: inline-flex; align-items: center; gap: 6px; }
+.tl-key i { display: inline-block; background: var(--hl); }
+.tl-key .k-tick { width: 2px; height: 12px; }
+.tl-key .k-bar { width: 18px; height: 8px; }
+
+.tl-axis, .tl-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 16px; align-items: center; position: relative; }
+.tl-axis { position: relative; height: 32px; margin-top: 8px; font-size: 12px; color: var(--ink); }
+.tl-axis .track { position: absolute; left: var(--edge); right: var(--edge); top: 0; bottom: 0; }
+.tl-axis .lbl { position: absolute; bottom: 8px; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-axis .tick { position: absolute; bottom: 0; width: 1px; height: 5px; background: var(--ink); }
+.tl-axis .tick.major { width: 2px; height: 10px; }
+.tl-axis .lbl.major { font-weight: 500; }
+
+.tl-group h3 { margin: 22px 0 0; font-family: var(--f-text); font-size: 13px; line-height: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--grey); }
+.tl-row { width: 100%; min-height: 52px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; font-size: 16px; line-height: 20px; transition: background-color .25s var(--ease); }
+.tl-date { position: relative; z-index: 1; color: var(--grey); font-family: var(--f-text); font-size: 16px; line-height: 20px; font-weight: 450; }
+.tl-ev { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tl-text { display: flex; flex-direction: column; min-width: 0; }
+.tl-sub { font-size: 14px; line-height: 18px; color: var(--grey); }
+.tl-sub .tl-mark { display: inline-block; vertical-align: -3px; width: 14px; height: 14px; }
+.tl-mark { flex: none; width: 16px; height: 16px; opacity: .85; }
+.tl-track { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+.tl-track i { position: absolute; top: 0; bottom: 0; }
+.tl-track .bar { top: 50%; bottom: auto; height: 2px; transform: translateY(-50%); background: var(--hl); min-width: 2px; }
+.tl-track .tick { width: 2px; background: var(--hl); }
+.tl-track .tick.major { width: 5px; }
+
+/* Context events are buttons: hover, title underline and arrow */
+button.tl-row { cursor: pointer; }
+button.tl-row:hover { background: var(--soft); }
+button.tl-row:hover .tl-name { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+button.tl-row:hover .tl-track .bar { background: #3d9a78; }
+button.tl-row:hover .tl-track .tick { background: #3d9a78; }
+.tl-row.is-current { background: var(--light); }
+
+/* Filtered out */
+.tl-row[hidden], .tl-group[hidden] { display: none; }
+
+/* ---------- Context drawer: a side panel below the header ---------- */
+.ctx__close { display: flex; justify-content: flex-end; }
+.ctx__close button { border: 0; background: none; padding: 4px 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ctx__close button:hover { color: var(--hl); }
+.ctx__date { margin-top: 12px; font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); }
+.ctx__meta { margin: 22px 0 0; font-size: 15px; line-height: 20px; border-top: 1px solid var(--rule); }
+.ctx__meta div { display: grid; grid-template-columns: 110px minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.ctx__meta dt { color: var(--grey); }
+.ctx__meta dd { margin: 0; }
+.ctx__desc { margin: 22px 0 0; font-size: 17px; line-height: 26px; }
+.ctx__role { margin: 24px 0 0; padding: 16px 18px; background: var(--light); border-radius: 2px; }
+.ctx__role h3 { margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; opacity: .6; }
+.ctx__role p { margin: 0; font-size: 17px; line-height: 24px; }
+.ctx__read { display: inline-flex; margin-top: 16px; font-size: 16px; border: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 4px; cursor: pointer; }
+.ctx__read:hover { background: #0d3d2e; }
+.ctx__todo { color: var(--grey); font-style: italic; }
+.scrim { position: fixed; inset: 0; z-index: 25; background: transparent; visibility: hidden; }
+.scrim.is-open { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --edge: 16px; }
+  .head { grid-template-columns: 1fr; row-gap: 24px; }
+  .info { min-height: 0; row-gap: 20px; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .text { width: auto; justify-self: stretch; }
+  .rail { display: none; }
+  .side { padding-left: 0; margin-top: 40px; border-left: 0; }
+  .text p { font-size: 17px; line-height: 27px; }
+  .info h1, .arabic { font-size: 44px; }
+  .tl-axis { display: none; }
+  .tl-axis, .tl-row { grid-template-columns: 96px minmax(0, 1fr); }
+  .tl-track { display: none; }
+  .tl-toggle { height: auto; min-height: 56px; padding: 10px var(--edge); flex-wrap: wrap; row-gap: 4px; }
+  .tl-title { font-size: 18px; line-height: 24px; }
+  .tl-count { margin-left: 0; font-size: 13px; width: 100%; }
+  .tl-plus { font-size: 22px; }
+}
+.author { font-size: 16px; line-height: 20px; margin: 0 0 24px; }
+.author a { display: inline-block; margin-top: 4px; font-size: 16px; }
+.author a:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.text { width: 705px; max-width: 100%; justify-self: start; }
+.rail__btn svg { transition: transform .3s var(--ease); }
+.body.is-collapsed { grid-template-columns: minmax(0, 1fr) 0 0; }
+.body.is-collapsed .side { display: none; }
+.body.is-collapsed .text { justify-self: center; }
+.body.is-collapsed .rail { border-left-color: transparent; }
+.body.is-collapsed .rail__btn svg { transform: rotate(180deg); }
+.card__img, .person__img { display: block; object-fit: cover; }
+.panel { position: fixed; top: 0; right: 0; height: 100dvh; width: min(560px, 100%); background: var(--paper); z-index: 60; box-shadow: -16px 0 36px rgba(6, 40, 30, .12); transform: translateX(100%); transition: transform .4s var(--ease); overflow: auto; overscroll-behavior: contain; visibility: hidden; }
+.panel.is-open { transform: none; visibility: visible; }
+.panel__in { padding: 28px 40px 40px; }
+.panel__top { display: flex; justify-content: flex-end; }
+.panel__close { background: none; border: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; transition: color .2s var(--ease); }
+.panel__close:hover { color: var(--hl); }
+.evp__date { font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); margin: 0; font-variant-numeric: tabular-nums; }
+.evp h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.12; margin: 6px 0 0; text-wrap: balance; }
+.meta { margin: 36px 0 0; border-top: 1px solid var(--rule); }
+.meta div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.meta dt { color: var(--grey); }
+.meta dd { margin: 0; }
+.meta dd a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); transition: color .2s var(--ease); }
+.meta dd a:hover { color: var(--hl); text-decoration-color: var(--hl); }
+.evp__text { margin: 32px 0 0; font-size: 17px; line-height: 1.55; max-width: 62ch; }
+.evp__text p { margin: 0 0 1em; }
+.evp h3 { font-size: 14px; font-weight: 400; color: var(--grey); margin: 28px 0 8px; }
+.evp h3 { font-size: 16px; line-height: 20px; font-weight: 400; color: var(--ink); margin: 28px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .panel__in { padding: 22px 20px 32px; }
+  .panel__close { padding: 12px 0; }
+.evp .panel__top { height: 72px; align-items: center; padding: 0 40px; margin: -28px -40px 0; border-bottom: 1px solid var(--rule); }
+.evp .panel__close { font-size: 15px; font-weight: 500; letter-spacing: .04em; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.evp__date { color: #0f2a20; margin-top: 20px; font-variant-numeric: normal; }
+.evp .meta div { grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); gap: 0; }
+.evp .meta dt { color: #6b7a73; padding-right: 12px; }
+.evp .meta dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: currentColor; }
+.evp .meta dd a:hover { color: var(--hl); text-decoration-color: currentColor; }
+.evp { width: min(680px, 100%); }
+.evp .panel__in { padding: 20px 32px 48px; }
+.evp .panel__top { margin: -20px -32px 0; padding: 0 32px; }
+  .evp .panel__in { padding: 20px 16px 48px; }
+  .evp .panel__top { margin: -20px -16px 0; padding: 0 16px; }
+.evp { width: min(560px, 100%); }
+.evp .panel__in { padding: 0 16px 48px; }
+.evp .panel__top { height: 60px; align-items: center; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+.evp__date { margin-top: 20px; }
+.evp .meta div { grid-template-columns: 160px minmax(0, 1fr); }
+  .evp .panel__in { padding: 0 16px 32px; }
+/* Event panel as in the Figma frame "Event panels": 560px wide, 16px sides, close row 60px, meta label column 160px, image beside caption */
+.evp { width: min(560px, 100%); }
+.evp .panel__in { padding: 0 16px 48px; }
+.evp .panel__top { height: 60px; align-items: center; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+.evp__date { margin-top: 20px; }
+.evp .meta div { grid-template-columns: 160px minmax(0, 1fr); }
+@media (max-width: 960px) {
+  .evp .panel__in { padding: 0 16px 32px; }
+}
+
+.ctx__rel { margin: 0; font-size: 16px; line-height: 20px; }
+.ctx__role { margin: 24px 0 0; padding: 16px 18px; background: var(--light); border-radius: 2px; }
+.ctx__role h3 { margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; opacity: .6; border: 0; padding: 0; }
+.ctx__role p { margin: 0; font-size: 17px; line-height: 24px; }
+/* Open-event button as on the home page */
+.ev-open { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; padding: 14px 20px; background: var(--ink); color: #fff; border-radius: 4px; text-decoration: none; font-size: 16px; transition: background .2s; }
+.ev-open svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.ev-open:hover, .ev-open:focus-visible { background: var(--hl); }
+.ev-open:hover svg, .ev-open:focus-visible svg { transform: translateX(4px); }
+@media (max-width: 960px) { .ev-open { width: 100%; justify-content: center; } }
+/* Event panel width and padding as before the Figma review: 680px wide, 32px sides */
+.evp { width: min(680px, 100%); }
+.evp .panel__in { padding: 20px 32px 48px; }
+.evp .panel__top { height: 72px; margin: -20px -32px 0; padding: 0 32px; }
+@media (max-width: 960px) {
+  .evp .panel__in { padding: 20px 16px 48px; }
+  .evp .panel__top { height: 60px; margin: -20px -16px 0; padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English</a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main class="wrap">
+  <a class="back" href="biographies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Biographies</a>
+
+  <section class="head">
+    <figure class="portrait">
+      <img src="assets/biographies/said.jpg" alt="Portrait of Edward W. Said">
+    </figure>
+    <div class="info">
+      <div>
+        <span class="kind">Academia</span>
+        <h1>Edward W. Said</h1>
+      </div>
+      <p class="arabic" lang="ar">إدوارد سعيد</p>
+      <dl class="facts">
+        <div><dt>Birth</dt><dd>1 November 1935, Jerusalem</dd></div>
+        <div><dt>Death</dt><dd>24 September 2003, New York NY</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="body">
+    <article class="text">
+      <p id="p-intro">Edward W. Said was born on 1 November 1935 to Wadih Said and Hilda Moussa in the Talbiyya neighborhood of Jerusalem. He had four sisters: Rose, Jane, Joyce, and Grace. He and his wife, Mariam Cortas, had a son, Wadih, and a daughter, Najla.</p>
+      <p id="p-early">Said’s early education was in Cairo where his father had moved from Jerusalem in 1929 and established a stationary company. Said enrolled at the Gezira Preparatory School in the Egyptian capital. In 1947, the family spent much of the year in Jerusalem, and Said attended St. George’s School. Most of the family left Jerusalem in 1948, and so he enrolled at the new branch of Victoria College in Cairo (the main branch being in Alexandria). He was expelled from Victoria College in 1951, and his father sent him to the Northfield Mount Hermon School in Massachusetts, an elite Anglican preparatory boarding school from which he graduated in 1953.</p>
+      <p id="p-education">Said completed his undergraduate studies at Princeton in 1957 and then earned an MA (1960) and a PhD in English literature (1964) from Harvard University. One year before formally completing his doctoral requirements, he joined the English and Comparative Literature faculty at Columbia University in New York City, where he began an illustrious career as a university professor. Columbia University served as his academic home for the remainder of his career, though he did accept several visiting scholar positions (at Harvard, Stanford, and Yale, among others).</p>
+      <p id="p-career">Said is recognized as one of the world’s leading cultural critics. Michael Sprinker, who edited one of the first books on Said, noted that he represented the very ideal of the “cosmopolitan intellectual” that remains central to the humanities’ self-image today. Said contributed to focal debates in a vast number of social scientific disciplines, including history, sociology, anthropology, and area studies—particularly the study of the Middle East.</p>
+      <p id="p-orientalism">Said’s Orientalism and his subsequent books have helped to create entirely new fields of study, including postcolonial studies. With each book (about thirty in total, many of them translated to more than thirty-five languages) and his constant and sustained interventions as a public intellectual, he remained committed to a liberating humanism. In the dual role as a prolific scholar and a public intellectual, Said insisted that boundaries and barriers must be transgressed. He believed that intellectuals in modern society should speak “truth to power” and that the intellectual must insist on justice and give utterance not to fashion and passing fads but to real ideas and values, which cannot be articulated from inside a position of power.</p>
+      <p>Said was a nuanced and complex man. He is one of the few modern thinkers, along with Raymond Williams and Michel Foucault, to have critically interrogated the modernist project. Through both his literary work and his cultural criticism, he identified both the spectacular successes of modernity and its disastrous failures. In particular, he did not so much defend Islam or the Arabs as attack the reified notions of Orient and Occident. His primary concern was to delineate the sources of Western knowledge about non-Western societies. Like a mirror, Orientalism reflects Western power and its imperial appetite. To rescue the production of knowledge from colonial and imperial constraints, Said’s humanistic critique places primacy on subjective intuition and human individuality, rather than conventional wisdom. For Said, the real task of the intellectual is to advance human freedom and knowledge and resist the lures of power and specialization. The independent intellectual must universalize and give greater scope to the crisis confronting any nation at any given time by associating that experience with the suffering of others. It is precisely these moral concerns that Said invokes to probe issues pertaining to Palestine and the Middle East.</p>
+      <p id="p-pal1">Said engaged with the idea of Palestine and its national movement (PLO) through various ways: (a) solidarity, (b) representation, (c) advocacy, and (d) critique.</p>
+      <p id="p-pal2">The 1967 war pulled Edward Said out of his primary focus on English and comparative literature and in turn occasioned the rebirth of Said the Palestinian Arab. Hence, he found himself thinking and writing contrapuntally, animated by his Arab and American experiences. He renewed his connections with family members and friends who had joined the Palestinian national movement. At the invitation of the late Ibrahim Abu-Lughod, he contributed in 1969 an essay (“The Arab Portrayed”) to a special issue of The Arab World, a periodical that was published by the Information Center of the Arab League in New York. He described in his essay how the portrayal of the Arab as bloodthirsty and backward and the perception of the Israeli as hero and pioneer were inter-related. To this end, the Palestinian tragedy, “Arab lives and property taken, lost, or destroyed, Arab villages bulldozed out of existence, Arab resistance of any sort mercilessly liquidated,” had to be ignored.</p>
+      <p id="p-pal2b">In 1974, again at the suggestion of the Abu-Lughod, he was invited to translate Yasir Arafat’s speech delivered at the United Nations in 1974. In the process, he met for the first time the Palestinian poet Mahmoud Darwish and Shafiq al-Hout, a Palestinian writer and the PLO’s representative to Lebanon. In 1977 Said was elected to the Palestine National Council (PNC) as an independent intellectual. He attended four sessions of the PNC, including the 1988 session in Algiers, which produced the Palestinian Declaration of Independence. He was not a member of any faction; he viewed his membership as an act of solidarity with his people and ultimately an affirmation of his Palestinian identity.</p>
+      <p id="p-pal3">Said pursued his intellectual and political writings to construct what he dubbed in one of his essays as “permission to narrate” for the Palestinians, permission that had long been denied them. Through public engagements and multiple media outlets in the United States and elsewhere, he advocated for the right of Palestinian self-determination, producing an enormous impact as the major advocate for the Palestinian narrative in the West over several decades. But he was also a critic when needed. After fully endorsing the 1988 PNC declaration, he sharply criticized the PLO’s acceptance of the Oslo accords in 1993. Toward this end, he wrote columns in various Arab and international outlets.</p>
+      <p id="p-music">Edward Said also served as music critic for The Nation and published several books on music. With the largesse of Palestinian philanthropists, he scouted and identified young Palestinian music talents for the West-Eastern Divan Orchestra, which he co-founded with Daniel Barenboim.</p>
+      <p id="p-death">Said passed away in New York after a long battle with leukemia. His remains were buried in Broumana, Lebanon. In 2004, one year after he passed away, the Edward Said National Conservatory of Music was established in Ramallah and other Palestinian cities, and the city of Ramallah named a street after him.</p>
+      <p id="p-awards">Edward W. Said received many awards, honors, and prizes, among them the Lionel Trilling Book Award (1976); Sultan Oweiss Award (1996–97); the Lannan Literary Prize for Lifetime Achievement (2002); and (with Daniel Barenboim) the Prince Asturias Award for Concord (2002). He received numerous honorary doctorates and was most proud of the one he received from Birzeit University in 1993. He was a member of the American Academy of Arts and Sciences and a board member of International PEN.</p>
+
+      <div class="author">Nubar Hovsepian<br><a href="#">See all texts by the author &rarr;</a></div>
+
+      <h2>Selected Works</h2>
+      <ul>
+        <li>“The Arab Portrayed”, in The Arab World. Special issue, 1969. New York: the Information Center of the Arab League. Published also in: Ibrahim Abu-Lughod, ed. The Arab-Israeli Confrontation of June 1967: An Arab Perspective. Evanston, IL: Northwestern University Press, 1970.</li>
+        <li>Beginnings. New York: Basic Book, 1976.</li>
+        <li>Orientalism. New York: Pantheon, 1978.</li>
+        <li>The Question of Palestine. New York: Times Books, 1979.</li>
+        <li>The Word, the Text, and the Critic. Cambridge, MA: Harvard University Press, 1983.</li>
+        <li>After the Last Sky. New York: Pantheon, 1985.</li>
+        <li>Culture and Imperialism. New York: Knopf, 1993.</li>
+        <li>Representations of the Intellectual. New York: Pantheon, 1994.</li>
+        <li>Covering Islam: How the Media and the Experts Determine How We See the Rest of the World. New York: Vintage Books, 1997.</li>
+        <li>Out of Place: A Memoir. New York: Vintage Books, 1999.</li>
+        <li>From Oslo to Iraq and the Road Map. New York: Vintage Books, 2004.</li>
+        <li>Humanism and Democratic Criticism. New York: Columbia University Press, 2004.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul>
+        <li>Ertur, Basak and Müge Gürsoy Sökmen, eds. Waiting for the Barbarians: A Tribute to Edward W. Said. New York: Verso, 2008.</li>
+        <li>Hovsepian, Nubar. “Edward Said: A Tribute.” Middle East Report, 33, 2003: 2–3.</li>
+        <li>Iskander, Adel and Hakem Rustom, eds. Edward Said: A Legacy of Emancipation and Representation. Berkeley: University of California Press, 2010.</li>
+        <li>Sprinker, Michael. Edward Said: A Critical Reader. Oxford: Blackwell, 1992.</li>
+      </ul>
+    </article>
+
+    <div class="rail">
+      <button class="rail__btn" type="button" aria-label="Hide related content" aria-expanded="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3l5 5-5 5M12 3v10"/></svg>
+      </button>
+    </div>
+
+    <aside class="side" aria-label="Related content">
+      <section>
+        <h2>Related Highlights</h2>
+        <a class="card" href="#">
+          <img class="card__img" src="assets/thematic/Olmert_Bush_Habbas_in_Annapolis_Conference_1600_x_1143.jpg" alt="">
+          <span class="card__t">Palestinian Declaration of Independence, 15 November 1988<span class="card__s">Historic Undertakings For the Sake of Statehood</span></span>
+        </a>
+      </section>
+      <section>
+        <h2>Related Biographies</h2>
+        <a class="person" href="#">
+          <img class="person__img" src="assets/biographies/ibrahim_abu_lughod.jpg" alt="">
+          <span><span class="person__y">1929 – 2001</span><span class="person__n">Ibrahim Abu-Lughod</span><span class="person__c">Academia</span></span>
+        </a>
+        <a class="person" href="#">
+          <img class="person__img" src="assets/biographies/Ibrahim_Tuqan.jpg" alt="">
+          <span><span class="person__y">1932 – 2009</span><span class="person__n">Shafiq al-Hout</span><span class="person__c">Politics and Media</span></span>
+        </a>
+        <a class="person" href="#">
+          <img class="person__img" src="assets/biographies/Mahmoud_Darwish.jpg" alt="">
+          <span><span class="person__y">1941 – 2008</span><span class="person__n">Mahmoud Darwish</span><span class="person__c">Arts and Literature</span></span>
+        </a>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<!-- Timeline: Said's events (plain rows) and overall chronology events (buttons that open the drawer) -->
+<div class="timeline" id="timeline">
+  <button class="tl-toggle" type="button" id="tl-toggle" aria-expanded="false" aria-controls="tl-panel">
+    <span class="tl-title">Edward W. Said's Timeline</span>
+    <span class="tl-plus" aria-hidden="true">+</span>
+  </button>
+
+  <div class="tl-panel" id="tl-panel" role="region" aria-label="Edward W. Said's timeline">
+    <div class="tl-axis" aria-hidden="true"><span></span><span></span><div class="track" id="tl-axis-track"></div></div>
+    <div id="tl-groups"></div>
+  </div>
+</div>
+
+<!-- Context drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="panel evp ctx" id="ctx" aria-label="Event" aria-hidden="true">
+  <div class="panel__in">
+    <div class="panel__top"><button class="panel__close" type="button" id="ctx-close">Close</button></div>
+    <p class="evp__date" id="ctx-date"></p>
+    <h2 id="ctx-title" tabindex="-1"></h2>
+    <dl class="meta" id="ctx-meta"></dl>
+    <div class="evp__text"><p id="ctx-desc"></p></div>
+    <div class="ctx__role">
+      <h3>In relation with Edward W. Said</h3>
+      <p id="ctx-role"></p>
+    </div>
+    <a class="ev-open" id="ctx-read" href="chronologies-overall.html">Open event in overall chronology <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+  </div>
+</aside>
+
+<script src="assets/web/site-header.js"></script>
+<script>
+(function () {
+  const START = 1935, END = 2004, SPAN = END - START;
+  const pct = y => ((y - START) / SPAN) * 100;
+
+  /* kind: 'said' = plain row; 'context' = opens the drawer.
+     y: decimal year; to: optional end year for a period.
+     ctx: content for the drawer (context events only). */
+  const EVENTS = [
+    { group: 'Early life', y: 1935.84, label: '1935, November 1', t: 'Birth of Edward W. Said in Jerusalem', kind: 'said', para: 'p-intro', major: true },
+    { group: 'Early life', y: 1947.5, label: '1947', t: "Said Studies at St. George's School in Jerusalem", kind: 'said', para: 'p-early' },
+    { group: 'Early life', y: 1948.0, to: 1951.5, label: '1948–1951', t: 'Said Studies at Victoria College in Cairo until His Expulsion', kind: 'said', para: 'p-early' },
+    { group: 'Early life', y: 1948.95, label: '1948, December', t: 'Said Leaves Jerusalem and Settles in Cairo with His Family', kind: 'said', para: 'p-early' },
+    { group: 'Early life', y: 1953.5, label: '1953', t: 'Said Graduates from Northfield Mount Hermon School in Massachusetts', kind: 'said', para: 'p-early' },
+
+    { group: 'Education and career', y: 1957.5, label: '1957', t: 'Said Completes His Undergraduate Studies at Princeton University', kind: 'said', para: 'p-education' },
+    { group: 'Education and career', y: 1960.5, label: '1960', t: 'Said Completes His MA at Harvard University', kind: 'said', para: 'p-education' },
+    { group: 'Education and career', y: 1963.0, to: 2003.7, label: '1963–2003', t: 'Joins the English and Comparative Literature Faculty of Columbia University, Where He Remains Until His Death', kind: 'said', para: 'p-education' },
+    { group: 'Education and career', y: 1964.5, label: '1964', t: 'Said Earns a Ph.D. in English Literature from Harvard University', kind: 'said', para: 'p-education' },
+    { group: 'Education and career', y: 1978.5, label: '1978', t: 'Edward W. Said Publishes Orientalism', kind: 'said', para: 'p-orientalism' },
+
+    { group: 'Palestine', y: 1967.43, label: '1967, June 5', t: 'June War', kind: 'context', para: 'p-pal2',
+      ctx: { date: '5 June 1967', title: 'June War', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
+    { group: 'Palestine', y: 1969.5, label: '1969', t: 'Said Writes "The Arab Portrayed," His First Engaged Text, following the June War', kind: 'said', para: 'p-pal1' },
+    { group: 'Palestine', y: 1974.5, label: '1974', t: "Said Translates Arafat's Speech for the UN and Meets for the First Time with Mahmoud Darwish and Shafiq al-Hout", kind: 'said', para: 'p-pal2b' },
+    { group: 'Palestine', y: 1974.87, label: '1974, November 13', t: 'Arafat Addresses the UN General Assembly', kind: 'context', para: 'p-pal2b',
+      ctx: { date: '13 November 1974', title: 'Arafat Addresses the UN General Assembly', loc: 'New York NY',
+             actors: 'Palestine Quasi-Governmental, UN Inter-Governmental', subjects: 'Diplomatic, Policy-Program',
+             desc: 'Invited to address the UN General Assembly as Chairman of the PLO Executive Committee and Commander-in-Chief of the Palestine Revolution, Yasir Arafat sets out the PLO’s goal of one democratic state.',
+             role: "Said Translates Arafat's Speech for the UN and Meets for the First Time with Mahmoud Darwish and Shafiq al-Hout" } },
+    { group: 'Palestine', y: 1977.5, label: '1977', t: 'Said Is Elected to the Palestine National Council as an Independent Intellectual', kind: 'said', para: 'p-pal2b' },
+    { group: 'Palestine', y: 1977.19, label: '1977, March 12', t: '13th Palestine National Council Meets in Cairo', kind: 'context', para: 'p-pal2b',
+      ctx: { date: '12 March 1977', title: '13th Palestine National Council Meets in Cairo', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
+    { group: 'Palestine', y: 1988.87, label: '1988, November 12', t: 'Nineteenth Palestine National Council Meets in Algiers and Proclaims the Palestinian State', kind: 'context', para: 'p-pal3',
+      ctx: { date: '12 November 1988', title: '19th Palestine National Council Meets in Algiers and Proclaims the Palestinian State', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
+    { group: 'Palestine', y: 1993.64, label: '1993, August 20', t: 'Palestinian-Israeli Declaration of Principles Initialed and Approved', kind: 'context', para: 'p-pal3',
+      ctx: { date: '20 August 1993', title: 'Palestinian-Israeli Declaration of Principles Initialed and Approved', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
+
+    { group: 'Later life', y: 1993.5, label: '1993', t: 'Said Receives an Honorary Doctorate from Birzeit University', kind: 'said', para: 'p-awards' },
+    { group: 'Later life', y: 2003.73, label: '2003, September 24', t: 'Death of Edward W. Said in New York', kind: 'said', para: 'p-death', major: true },
+    { group: 'Later life', y: 2004.5, label: '2004', t: 'The Edward Said National Conservatory of Music Is Established in Ramallah and Other Palestinian Cities', kind: 'said', para: 'p-death' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const timeline = $('timeline'), toggle = $('tl-toggle'), panel = $('tl-panel');
+  const ctx = $('ctx'), scrim = $('scrim');
+  let lastTrigger = null, ctxPara = null;
+
+  /* Count line in the bar */
+  const ctxCount = EVENTS.filter(e => e.kind === 'context').length;
+
+  /* Axis: ticks every decade plus the end year */
+  const axis = $('tl-axis-track');
+  /* Decades, plus birth and death years in bold with thicker ticks */
+  [1935, 1940, 1950, 1960, 1970, 1980, 1990, 2003].forEach(y => {
+    const major = y === 1935 || y === 2003;
+    const t = document.createElement('span'); t.className = major ? 'tick major' : 'tick'; t.style.left = pct(y) + '%'; axis.appendChild(t);
+    const l = document.createElement('span'); l.className = major ? 'lbl major' : 'lbl'; l.textContent = y; l.style.left = pct(y) + '%'; axis.appendChild(l);
+  });
+
+  /* Build rows, grouped by life stage */
+  const groupsEl = $('tl-groups');
+  const groups = [...new Set(EVENTS.map(e => e.group))];
+  groups.forEach(gName => {
+    const wrap = document.createElement('section'); wrap.className = 'tl-group'; wrap.dataset.group = gName;
+    EVENTS.filter(e => e.group === gName).forEach(ev => wrap.appendChild(buildRow(ev)));
+    groupsEl.appendChild(wrap);
+  });
+
+  function buildRow(ev) {
+    const isCtx = ev.kind === 'context';
+    const row = document.createElement(isCtx ? 'button' : 'div');
+    row.className = 'tl-row';
+    row.dataset.kind = ev.kind;
+    if (isCtx) { row.type = 'button'; row.addEventListener('click', () => openCtx(ev, row)); }
+
+    const date = document.createElement('span'); date.className = 'tl-date'; date.textContent = ev.label;
+    const evc = document.createElement('span'); evc.className = 'tl-ev';
+    const title = document.createElement('span'); title.className = 'tl-name';
+    const text = document.createElement('span'); text.className = 'tl-text';
+    if (isCtx) {
+      title.textContent = ev.ctx.role;
+      const sub = document.createElement('span'); sub.className = 'tl-sub';
+      sub.textContent = ev.t;
+      sub.insertAdjacentHTML('beforeend', ' <svg class="tl-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="visually-hidden">Show context</span>');
+      text.append(sub, title);
+    } else {
+      title.textContent = ev.t;
+      text.appendChild(title);
+    }
+    evc.appendChild(text);
+    const track = document.createElement('span'); track.className = 'tl-track';
+    const mark = document.createElement('i');
+    if (ev.to) {
+      mark.className = 'bar';
+      mark.style.left = pct(ev.y) + '%';
+      mark.style.width = Math.max(pct(ev.to) - pct(ev.y), .4) + '%';
+    } else {
+      mark.className = ev.major ? 'tick major' : 'tick';
+      mark.style.left = pct(ev.y) + '%';
+    }
+    track.appendChild(mark);
+
+    row.append(date, evc, track);
+    return row;
+  }
+
+  /* Related sidebar: fold it away and centre the text, or open it again */
+  const bodyEl = document.querySelector('.body');
+  const railBtn = document.querySelector('.rail__btn');
+  railBtn.addEventListener('click', () => {
+    const collapsed = bodyEl.classList.toggle('is-collapsed');
+    railBtn.setAttribute('aria-expanded', String(!collapsed));
+    railBtn.setAttribute('aria-label', collapsed ? 'Show related content' : 'Hide related content');
+  });
+
+  /* Expand / collapse the sheet */
+  function setTimeline(open) {
+    timeline.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open) closeCtx();
+  }
+  toggle.addEventListener('click', () => setTimeline(!timeline.classList.contains('is-open')));
+
+  /* Filters */
+  document.querySelectorAll('.tl-filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.tl-filters button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll('.tl-row').forEach(r => {
+        r.hidden = !(f === 'all' || (f === 'said' && r.dataset.kind === 'said') || (f === 'context' && r.dataset.kind === 'context'));
+      });
+      document.querySelectorAll('.tl-group').forEach(g => {
+        g.hidden = ![...g.querySelectorAll('.tl-row')].some(r => !r.hidden);
+      });
+    });
+  });
+
+  /* Context drawer */
+  function openCtx(ev, trigger) {
+    lastTrigger = trigger;
+    ctxPara = ev.para;
+    document.querySelectorAll('.tl-row.is-current').forEach(r => r.classList.remove('is-current'));
+    trigger.classList.add('is-current');
+    const c = ev.ctx;
+    $('ctx-date').textContent = c.date;
+    $('ctx-title').textContent = c.title;
+    $('ctx-desc').textContent = c.desc;
+    $('ctx-role').textContent = c.role;
+    const meta = $('ctx-meta'); meta.replaceChildren();
+    [['Location', c.loc], ['Actors', c.actors], ['Subjects', c.subjects]].forEach(([k, v]) => {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      row.append(dt, dd); meta.appendChild(row);
+    });
+    ctx.classList.add('is-open'); ctx.setAttribute('aria-hidden', 'false');
+    scrim.classList.add('is-open');
+    $('ctx-title').focus({ preventScroll: true });
+  }
+  function closeCtx() {
+    if (!ctx.classList.contains('is-open')) return;
+    ctx.classList.remove('is-open'); ctx.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('is-open');
+    document.querySelectorAll('.tl-row.is-current').forEach(r => r.classList.remove('is-current'));
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+  }
+  $('ctx-close').addEventListener('click', closeCtx);
+  scrim.addEventListener('click', closeCtx);
+
+  /* Escape closes the drawer first, then the sheet */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (ctx.classList.contains('is-open')) closeCtx();
+    else if (timeline.classList.contains('is-open')) { setTimeline(false); toggle.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

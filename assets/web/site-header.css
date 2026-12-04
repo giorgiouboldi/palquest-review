@@ -15,7 +15,7 @@
   box-shadow: 0 1px 0 var(--rule, #dbdbdb);
 }
 .hdr__logo { display: block; line-height: 0; text-decoration: none; min-width: 0; }
-.hdr__logo img { height: 44px; width: auto; display: block; }
+.hdr__logo img { width: 314px; height: auto; display: block; }
 .hdr__spacer { flex: 1; }
 .hdr__btn {
   background: none; border: 0; color: inherit; font: inherit; font-size: 15px; font-weight: 600;
@@ -25,7 +25,7 @@
 .hdr__btn:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 .hdr__btn svg { width: 22px; height: 22px; }
 .hdr__btn:last-child { margin-inline-end: -10px; }
-@media (max-width: 960px) { .hdr__logo img { height: 30px; } }
+@media (max-width: 960px) { .hdr__logo img { width: auto; height: 30px; } }
 
 /* Language dropdown */
 .lang { position: relative; }

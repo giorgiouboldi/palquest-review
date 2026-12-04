@@ -67,7 +67,7 @@ body:not(.is-grid) .vtabs { display: none; }
 body.is-grid #cat-group { display: none; }
 .vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0 0; }
 .vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease); }
-.vtab__n { flex: none; font-size: 13px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.vtab__n { flex: none; font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); font-variant-numeric: tabular-nums; }
 .vtab:hover, .vtab:hover .vtab__n { color: var(--hl); }
 .vtab[aria-selected="true"], .vtab[aria-selected="true"] .vtab__n { color: var(--ink); }
 
@@ -81,7 +81,7 @@ body.is-grid #cat-group { display: none; }
 .tl__lead { position: relative; z-index: 1; display: grid; grid-template-columns: 40px 120px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 48px; padding: 0; pointer-events: none; }
 .tl__thumb { width: 40px; height: 40px; border-radius: 2px; overflow: hidden; background: var(--soft); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 16px; color: var(--grey); }
 .tl__thumb img { width: 40px; height: 40px; object-fit: cover; display: block; }
-.tl__y { font-size: 14px; line-height: 18px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl__y { font-size: 16px; font-weight: 450; line-height: 20px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tl__name { font-size: 16px; line-height: 20px; }
 .tl__cat { display: block; font-size: 13px; line-height: 16px; color: var(--ink); margin-top: 2px; }
 .tl:hover { background: var(--soft); }
@@ -94,7 +94,7 @@ body.is-grid #cat-group { display: none; }
 .gcard__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 48px; color: var(--grey); }
 .gcard__img img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transition: transform .5s var(--ease); }
 .gcard__n { display: block; font-size: 20px; line-height: 24px; margin-top: 12px; transition: color .2s var(--ease); }
-.gcard__y { display: block; font-size: 14px; color: var(--grey); margin-top: 4px; }
+.gcard__y { display: block; font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); margin-top: 4px; }
 .gcard:hover img { transform: scale(1.04); }
 .gcard:hover .gcard__n { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -145,7 +145,7 @@ body.is-grid #cat-group { display: none; }
 <body>
 
 <header class="hdr">
-  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/web/logo-2l-dark.svg" alt=""></picture></a>
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
   <div class="hdr__spacer"></div>
   <div class="lang">
     <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden">, change language</span></button>

@@ -158,18 +158,17 @@ Prototype: [biographies.html](biographies.html)
 
 Both variants show Edward W. Said as the example person. The choice between them is still open.
 
+> **NOTE:** Mobile still needs to be refined.
+
 - [biography-page.html](biography-page.html): variant 1, timeline sheet
 - [biography-page-2.html](biography-page-2.html): variant 2, sidebar list
 
 **Variant 1: timeline sheet**
 - Person's timeline is a bar fixed to the bottom of the screen, opened from the "Person's timeline" button.
 - The sheet shows Person's events as plain rows and the overall chronology events as buttons. Those buttons open a context drawer below the header.
-- The axis has a tick every decade, with the birth and death years in bold. Events are grouped by life stage.
-- The sheet has filters and can be expanded or collapsed. The related sidebar can be folded away.
-- Escape closes the drawer first, then the sheet.
+- The axis has a tick every decade, with the birth and death years in bold. The range is defined by the person's lifespan. Events are grouped by life stage.
 
 **Variant 2: sidebar list**
 - There is no bottom timeline. Person's events appear as a list in the right sidebar, under "Person's timeline".
 - The list shows the first five events, and a button under it reveals the rest.
 - Overall chronology events in the list are buttons that open the context drawer. Person's own events are plain items.
-- The sidebar also holds Related Highlights and Related Biographies.

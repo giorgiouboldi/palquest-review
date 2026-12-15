@@ -154,21 +154,17 @@ Prototype: [biographies.html](biographies.html)
 - Timeline rows stack, with the years above each name.
 - The year axis is shown in timeline view.
 
-## Biography pages (two variants)
+## Biography page (desktop and mobile)
 
-Both variants show Edward W. Said as the example person. The choice between them is still open.
+Prototype: [biography-page-2.html](biography-page-2.html), with Edward W. Said as the example person. This is the version chosen by the client (timeline on the side).
 
-> **NOTE:** Mobile still needs to be refined.
-
-- [biography-page.html](biography-page.html): variant 1, timeline sheet
-- [biography-page-2.html](biography-page-2.html): variant 2, sidebar list
-
-**Variant 1: timeline sheet**
-- Person's timeline is a bar fixed to the bottom of the screen, opened from the "Person's timeline" button.
-- The sheet shows Person's events as plain rows and the overall chronology events as buttons. Those buttons open a context drawer below the header.
-- The axis has a tick every decade, with the birth and death years in bold. The range is defined by the person's lifespan. Events are grouped by life stage.
-
-**Variant 2: sidebar list**
-- There is no bottom timeline. Person's events appear as a list in the right sidebar, under "Person's timeline".
+**Desktop**
+- The person's timeline is a list in the right sidebar, under "Edward W. Said's Timeline", above Related Highlights and Related Biographies.
 - The list shows the first five events, and a button under it reveals the rest.
-- Overall chronology events in the list are buttons that open the context drawer. Person's own events are plain items.
+- Overall chronology events in the list are buttons that open the event panel. The person's own events are plain items.
+- The sidebar can be folded away with the button beside it, and the text then centres.
+
+**Mobile**
+- The sidebar becomes two bars pinned to the bottom of the screen, one above the other: "Edward W. Said's Timeline" (with the number of events) and "Related content" (with the number of items).
+- Tapping a bar opens its content right under it, like an accordion, in the same style as on desktop. Only one is open at a time.
+- The timeline shows all events. Tapping outside, tapping the open bar again or pressing Escape closes it.

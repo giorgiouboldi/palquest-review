@@ -199,6 +199,41 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
   .evp .panel__in { padding: 20px 16px 48px; }
   .evp .panel__top { height: 60px; margin: -20px -16px 0; padding: 0 16px; }
 }
+
+/* ---------- Mobile: two drawers pinned to the bottom (timeline, related content) ---------- */
+.side__bar, .rel-scrim { display: none; }
+@media (max-width: 960px) {
+  main.wrap { padding-bottom: 124px; }
+  .body { padding-bottom: 0; }
+  .side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 0; border-left: 0; background: var(--paper); border-top: 1px solid var(--rule); box-shadow: 0 -8px 24px rgba(6, 40, 30, .08); }
+  /* Stacked accordion: Timeline bar, its drawer, Related bar, its drawer */
+  .side__bar, .side__drawers { display: contents; }
+  .side__tab { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 16px; border: 0; background: var(--paper); text-align: left; cursor: pointer; }
+  .side__tab[data-drawer="timeline"] { order: 1; }
+  #rel-events { order: 2; }
+  .side__tab[data-drawer="related"] { order: 3; border-top: 1px solid var(--rule); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  #side-rel { order: 4; }
+  .side__tab[aria-expanded="true"] { background: var(--soft); }
+  .side__label { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+  .side__title { display: block; font-size: 16px; line-height: 20px; font-weight: 500; }
+  .side__count { color: #6b7a73; font-size: 14px; line-height: 18px; }
+  .side__tab svg { width: 18px; height: 18px; flex: none; transition: transform .3s var(--ease); }
+  .side__tab[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .side { display: flex; flex-direction: column; }
+  .side__drawer { display: none; max-height: min(62dvh, 560px); overflow: auto; overscroll-behavior: contain; padding: 0 16px 16px; border-top: 1px solid var(--rule); }
+  .side[data-open="timeline"] #rel-events, .side[data-open="related"] #side-rel { display: block; }
+  .side__drawer > h2, .side__rel > section > h2 { margin: 16px 0 10px; }
+  /* Timeline in the drawer: the desktop list, all events shown */
+  #rel-events > h2 { display: none; }
+  #rel-events .ev-list { border-top: 0; }
+  .ev-item, .ev-item.is-ctx { grid-template-columns: 112px minmax(0, 1fr); }
+  .ev-item[hidden] { display: grid; }
+  .ev-more { display: none; }
+  .side__rel section { margin: 0 0 8px; }
+  .side__rel section + section { margin-top: 20px; }
+  .rel-scrim { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(4, 22, 16, .35); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .rel-scrim.is-open { opacity: 1; visibility: visible; transition: opacity .3s; }
+}
 </style>
 </head>
 <body>
@@ -235,6 +270,7 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
       </dl>
     </div>
   </section>
+
 
   <div class="body">
     <article class="text">
@@ -285,12 +321,14 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
       </button>
     </div>
 
-    <aside class="side" aria-label="Related content">
-      <section class="rel-events">
+    <aside class="side" id="side" aria-label="Related content">
+      <div class="side__drawers">
+      <section class="rel-events side__drawer" id="rel-events">
         <h2>Edward W. Said's Timeline</h2>
         <div class="ev-list" id="ev-list"></div>
         <button class="ev-more" type="button" id="ev-more" aria-expanded="false"></button>
       </section>
+      <div class="side__rel side__drawer" id="side-rel">
       <section>
         <h2>Related Highlights</h2>
         <a class="card" href="#">
@@ -313,9 +351,22 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
           <span><span class="person__y">1941 – 2008</span><span class="person__n">Mahmoud Darwish</span><span class="person__c">Arts and Literature</span></span>
         </a>
       </section>
+      </div>
+      </div>
+      <div class="side__bar">
+        <button class="side__tab" type="button" data-drawer="timeline" aria-expanded="false" aria-controls="rel-events">
+          <span class="side__label"><span class="side__title">Edward W. Said's Timeline</span><span class="side__count">21 events</span></span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg>
+        </button>
+        <button class="side__tab" type="button" data-drawer="related" aria-expanded="false" aria-controls="side-rel">
+          <span class="side__label"><span class="side__title">Related content</span><span class="side__count">4 items</span></span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg>
+        </button>
+      </div>
     </aside>
   </div>
 </main>
+<div class="rel-scrim" id="rel-scrim"></div>
 
 <!-- Context drawer -->
 <div class="scrim" id="scrim"></div>
@@ -447,6 +498,31 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
     railBtn.setAttribute('aria-expanded', String(!collapsed));
     railBtn.setAttribute('aria-label', collapsed ? 'Show related content' : 'Hide related content');
   });
+
+  /* Mobile: two drawers pinned to the bottom, one for the timeline and one for related content */
+  const mq = window.matchMedia('(max-width: 960px)');
+  const side = document.getElementById('side');
+  const tabs = side.querySelectorAll('.side__tab');
+  const drawers = { timeline: document.getElementById('rel-events'), related: document.getElementById('side-rel') };
+  const relScrim = document.getElementById('rel-scrim');
+  let openTab = null;
+  function setDrawer(name) {
+    if (name) side.dataset.open = name; else delete side.dataset.open;
+    relScrim.classList.toggle('is-open', !!name);
+    tabs.forEach(t => t.setAttribute('aria-expanded', String(t.dataset.drawer === name)));
+    Object.entries(drawers).forEach(([k, el]) => { el.inert = mq.matches && k !== name; });
+    if (name) drawers[name].scrollTop = 0;
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    openTab = t;
+    setDrawer(side.dataset.open === t.dataset.drawer ? null : t.dataset.drawer);
+  }));
+  relScrim.addEventListener('click', () => setDrawer(null));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && side.dataset.open && !ctx.classList.contains('is-open')) { setDrawer(null); if (openTab) openTab.focus(); }
+  }, true);
+  mq.addEventListener('change', () => setDrawer(null));
+  setDrawer(null);
 })();
 </script>
 </body>

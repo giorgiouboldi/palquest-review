@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places | Interactive Encyclopedia of the Palestine Question</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #0f2a20;
+  --muted: #5d6c65;
+  --rule: #dfe5e1;
+  --accent: #2f8664;
+  --accent-soft: #e6f2ec;
+  --dark: #06281e;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 60px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --container: 1320px;
+  --inset: 12px;
+  --edge: calc(max(16px, (100% - var(--container)) / 2) + var(--inset));
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 15px; line-height: 1.5; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Header (always docked on this page) ---------- */
+
+/* ---------- Intro ---------- */
+.intro { padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
+.intro h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 3.8vw, 56px); line-height: 1; letter-spacing: -.01em; }
+.intro p { margin: 0; font-size: 14px; line-height: 1.4; justify-self: start; }
+
+/* ---------- Choice cards ---------- */
+.choices { padding: 40px var(--edge) 72px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card { display: flex; flex-direction: column; text-decoration: none; border-radius: 6px; padding: 12px; margin: -12px; transition: background .25s var(--ease); }
+.card:hover, .card:focus-visible { background: var(--accent-soft); }
+
+.card__media { position: relative; display: grid; gap: 4px; overflow: hidden; border-radius: 3px; aspect-ratio: 3 / 2; }
+.card__media--mosaic { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.card__media--mosaic .ph:first-child { grid-row: 1 / span 2; }
+.card__media--grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+.card__media--grid .ph:nth-child(n+9) { display: none; }
+.ph { position: relative; overflow: hidden; margin: 0; min-height: 0; background: var(--dark); }
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), filter .6s var(--ease); }
+.card:hover .ph img, .card:focus-visible .ph img { transform: scale(1.05); filter: brightness(1.08); }
+.ph__cap { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(to top, rgba(6,40,30,.9), rgba(6,40,30,0)); color: #fff; font-size: 13px; line-height: 1.25; }
+.ph__cap small { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-bottom: 2px; }
+
+.card__body { padding-top: 22px; display: grid; gap: 14px; }
+.card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.card h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 3vw, 44px); line-height: 1.05; transition: color .2s; }
+.card h2 span { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: color .2s, text-decoration-color .2s; }
+.card:hover h2, .card:focus-visible h2 { color: var(--accent); }
+.card:hover h2 span, .card:focus-visible h2 span { text-decoration-color: currentColor; }
+.card__go { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.card p { margin: 0; max-width: 40em; }
+
+
+/* ---------- Placeholder notice (prototype only) ---------- */
+.note { margin: 0; padding: 0 var(--edge) 40px; font-size: 13px; color: var(--muted); }
+
+
+/* Two columns with a vertical divider (final layout) */
+.choices { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
+.choices::before { content: ""; position: absolute; top: 40px; bottom: 72px; left: 50%; width: 1px; background: var(--rule); }
+.card { flex-direction: column; gap: 0; margin: 0; padding: 0; }
+.card__media { flex: none; height: auto; aspect-ratio: 16 / 9; }
+.card__body { padding: 22px 20px 24px; gap: 4px; }
+.card__head { display: flex; }
+
+
+/* ---------- Mobile ---------- */
+@media (max-width: 960px) {
+  :root { --hdr: 56px; }
+  .intro { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; }
+  .card__media { aspect-ratio: 3 / 2; }
+  .card__body { padding-top: 22px; }
+  .choices { grid-template-columns: 1fr; gap: 40px; }
+  .choices::before { display: none; }
+  .card__body { padding-inline: 0; }
+  .card__body { padding: 22px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .card:hover .ph img, .card:focus-visible .ph img { transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+<main id="top">
+  <section class="intro" aria-labelledby="pl-title">
+    <h1 id="pl-title">Places</h1>
+    <p>Two maps of the places at the heart of the Palestine Question: the Palestinian villages occupied and depopulated by Israel in 1948, and the camps where Palestinian refugees and their descendants have lived since. Each place opens a short profile, with its history, figures and pictures, and links to related events in the chronologies.</p>
+  </section>
+
+  <div class="choices">
+
+    <!-- Card 1: Villages destroyed during the Nakba -->
+    <a class="card" href="places-villages.html">
+      <div class="card__media" aria-hidden="true">
+        <figure class="ph"><img src="assets/web/places-villages.jpg" alt=""></figure>
+      </div>
+      <div class="card__body">
+        <div class="card__head">
+          <h2><span>Villages destroyed during the Nakba</span></h2>
+        </div>
+        <p>The digitized contents of All That Remains, the landmark study of the villages destroyed by Israel during the Nakba, published by the Institute for Palestine Studies in 1992 and edited by historian Walid Khalidi.</p>
+        <span class="card__go">Explore map →</span>
+      </div>
+    </a>
+
+    <!-- Card 2: Refugee camps -->
+    <a class="card" href="places-camps.html">
+      <div class="card__media" aria-hidden="true">
+        <figure class="ph"><img src="assets/web/places-camps.jpg" alt=""></figure>
+      </div>
+      <div class="card__body">
+        <div class="card__head">
+          <h2><span>Refugee camps</span></h2>
+        </div>
+        <p>The Palestinian refugee camps in the West Bank, the Gaza Strip, Jordan, Lebanon and Syria, active and dismantled, with their history, population and the events that marked them.</p>
+        <span class="card__go">Explore map →</span>
+      </div>
+    </a>
+
+  </div>
+
+</main>
+
+<script src="assets/web/site-header.js"></script>
+</body>
+</html>

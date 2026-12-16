@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refugee camps | Places | Palquest</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/web/site-header.css">
+<link rel="stylesheet" href="assets/web/places-map.css">
+</head>
+<body data-kind="camps">
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><span class="menu__item">Chronologies</span></li>
+      <li><span class="menu__item">Highlights</span></li>
+      <li><span class="menu__item">Biographies</span></li>
+      <li><span class="menu__item">Places</span></li>
+      <li><span class="menu__item">Documents</span></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+
+<section class="head">
+  <p class="crumb"><a href="places.html">← Places</a><span aria-hidden="true">/</span><span>Refugee camps</span></p>
+  <h1>Refugee camps</h1>
+  <p class="lede">The camps set up for Palestinian refugees after 1948 and 1967 in the West Bank, the Gaza Strip, Jordan, Lebanon and Syria. Each camp opens a short profile with its history, population and the events that marked it, active camps as well as those destroyed or dismantled.<span class="count">58 camps</span></p>
+</section>
+
+<div class="bar">
+  <div class="bar__in">
+    <input class="search" id="search" type="search" placeholder="Search refugee camps..." aria-label="Search refugee camps" autocomplete="off">
+    <div class="bar__group">
+      <span class="lbl" id="mode-lbl">Display as</span>
+      <div class="seg" role="group" aria-labelledby="mode-lbl"><button class="seg__btn" type="button" data-mode="map" aria-pressed="true">Map</button><button class="seg__btn" type="button" data-mode="list" aria-pressed="false">List</button></div>
+    </div>
+    <div class="bar__right">
+      <div class="bar__group">
+        <span class="lbl" id="group-lbl">Show</span>
+        <select class="dd" id="group" aria-labelledby="group-lbl"></select>
+      </div>
+      <div class="bar__group" id="base-group">
+        <span class="lbl" id="base-lbl">Base map</span>
+        <select class="dd" id="base" aria-labelledby="base-lbl">
+          <option value="light">Light</option>
+          <option value="osm">OpenStreetMap</option>
+          <option value="p1940">Palestine 1940, 1:20,000</option>
+          <option value="ltr1940">Land Transfer Regulations 1940, 1:250,000</option>
+        </select>
+      </div>
+      <a class="btn about" href="#">About the camps</a>
+    </div>
+  </div>
+</div>
+
+<main class="stage">
+  <div class="mapwrap" id="mapwrap">
+    <div id="map" role="region" aria-label="Map of refugee camps"></div>
+    <div class="legend" id="legend" aria-live="polite"></div>
+  </div>
+  <div class="plist" id="plist" hidden></div>
+</main>
+<p class="note">Prototype: places, positions and figures are a placeholder sample, and pictures are placeholders.</p>
+
+<aside class="panel pp" id="place" aria-labelledby="pp-title" aria-hidden="true">
+  <div class="panel__in">
+    <div class="panel__top"><button class="panel__close" type="button">Close</button></div>
+    <div id="pp-body"></div>
+  </div>
+</aside>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/web/places-data.js"></script>
+<script src="assets/web/places-map.js"></script>
+<script src="assets/web/site-header.js"></script>
+</body>
+</html>

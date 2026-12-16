@@ -168,3 +168,30 @@ Prototype: [biography-page-2.html](biography-page-2.html), with Edward W. Said a
 - The sidebar becomes two bars pinned to the bottom of the screen, one above the other: "Edward W. Said's Timeline" (with the number of events) and "Related content" (with the number of items).
 - Tapping a bar opens its content right under it, like an accordion, in the same style as on desktop. Only one is open at a time.
 - The timeline shows all events. Tapping outside, tapping the open bar again or pressing Escape closes it.
+
+## Places (desktop and mobile)
+
+> **NOTE:** On the map pages, the places, their positions and figures are a placeholder sample, and the pictures are placeholders.
+
+Prototypes: [places.html](places.html) (hub), [places-villages.html](places-villages.html), [places-camps.html](places-camps.html)
+
+**Hub**
+- Same layout as the chronologies hub: title and introduction, then the two maps side by side with a divider, each with a picture, title, description and "Explore map →".
+- The introduction text is a draft; the live page still has placeholder text.
+- Pictures: the villages picture is from the cover of the book *All That Remains*, and the camp picture is from Palquest. The team can choose other pictures, at a higher resolution.
+
+**Hub, mobile**
+- The two blocks stack, with the picture above the text, and the divider is hidden, as on the chronologies hub.
+
+**Map pages**
+- Breadcrumb: "← Places / Villages destroyed during the Nakba" (or "Refugee camps") above the title, with the introduction beside it, as on the chronology pages.
+- The toolbar is the same as in the chronologies: search, a Map and List switch, a "Show" dropdown (subdistricts for the villages, host countries for the camps), the base map dropdown and an "About" button.
+- The map sits in the page's column and fills the screen under the toolbar. Zoom and "Show all" buttons are top right; the legend is bottom left and counts the places shown.
+- The default base map is a light map so the places stand out; OpenStreetMap and the two 1940 maps are still in the dropdown.
+- Villages are dark pink dots (the site's #b3205e). Camps are dark green dots when active and outlined when dismantled.
+- Hovering a place shows its name in English and Arabic. Clicking it opens a panel from the right, like the event panel: name, Arabic name, key figures, picture, short text, "Open village page →" (or camp page) and related events. The panel closes with Close, Escape or a click outside.
+- List view: places grouped by subdistrict or host country, as rows like the chronology events (name, Arabic name, details). A row opens the same panel, with a "Show on map" link.
+- Search filters the map and the list as you type; Enter on a single result opens it.
+
+**Mobile**
+- The toolbar stacks and scrolls with the page, so the map gets the screen. The map is full width and the panel takes the whole screen.

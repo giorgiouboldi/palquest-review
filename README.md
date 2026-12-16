@@ -113,7 +113,8 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 **Theme list (chronologies-thematic.html)**
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
 - Category filter: in Grid view they have been improved with the number of chronologies.
-- On mobile the filters appear as rounded chips in a horizontal row above the list, and the selected category chip is filled dark.
+- On mobile the categories appear as rounded chips in a horizontal row above the list, and the selected chip is filled dark. The row starts at the content margin, in line with the list, and still scrolls to the screen edge.
+- On mobile the toolbar is the same as in the overall chronology: a row with Search and View options. Each opens as a row below (View options holds Display as).
 - Grid cards: two columns with a larger image, title and years. Hovering a card underlines its title and zooms its image slightly.
 - Timeline view (note: this view might still be improved; not fully convinced yet).
 - The timeline axis has the same three unlabelled century ticks (1600, 1700, 1800) between 1500 and 1900 as the overall chronology.
@@ -150,7 +151,8 @@ Prototype: [biographies.html](biographies.html)
 - Portraits are random placeholders drawn from the images in `assets/biographies/`, except Edward W. Said, Naji al-Ali and Najati Sidqi, which use the photos in `assets/`. Real portraits still need supplying.
 
 **Mobile**
-- The filters appear as a row of chips above the list, for both category and sort.
+- The toolbar is the same as in the overall chronology: a row with Search and View options. Each opens as a row below (View options holds Display as and Sort by).
+- The categories appear as a row of chips above the list, starting at the content margin, in line with the list; the row still scrolls to the screen edge. Sorting is in View options.
 - Timeline rows stack, with the years above each name.
 - The year axis is shown in timeline view.
 
@@ -161,6 +163,7 @@ Prototype: [biography-page-2.html](biography-page-2.html), with Edward W. Said a
 **Desktop**
 - The person's timeline is a list in the right sidebar, under "Edward W. Said's Timeline", above Related Highlights and Related Biographies.
 - The list shows the first five events, and a button under it reveals the rest.
+- Dates use short month names ("1935, Nov 1", "1967, Jun 5") and stay on one line, so every title starts at the same position.
 - Overall chronology events in the list are buttons that open the event panel. The person's own events are plain items.
 - The sidebar can be folded away with the button beside it, and the text then centres.
 
@@ -171,7 +174,11 @@ Prototype: [biography-page-2.html](biography-page-2.html), with Edward W. Said a
 
 ## Places (desktop and mobile)
 
-> **NOTE:** On the map pages, the places, their positions and figures are a placeholder sample, and the pictures are placeholders.
+> **NOTE:** The villages map loads its data live from IPS's map service (village areas and the 1949 Armistice Lines), so it takes a few seconds to appear; the wait is on IPS's server. The camps are the four on the live camps map (Aida, Baqa’a, Shatila and Zarqa). The picture in the village panel is a placeholder.
+
+> **NOTE:** IPS's service marks 370 villages as *All That Remains* villages, while the live list shows 418 rows. The difference needs checking with the team.
+
+> **NOTE:** Some occupation dates in IPS's village data look like placeholders, for example Lifta's 1 January 1948. They need checking before they are shown anywhere.
 
 Prototypes: [places.html](places.html) (hub), [places-villages.html](places-villages.html), [places-camps.html](places-camps.html)
 
@@ -185,13 +192,51 @@ Prototypes: [places.html](places.html) (hub), [places-villages.html](places-vill
 
 **Map pages**
 - Breadcrumb: "← Places / Villages destroyed during the Nakba" (or "Refugee camps") above the title, with the introduction beside it, as on the chronology pages.
-- The toolbar is the same as in the chronologies: search, a Map and List switch, a "Show" dropdown (subdistricts for the villages, host countries for the camps), the base map dropdown and an "About" button.
-- The map sits in the page's column and fills the screen under the toolbar. Zoom and "Show all" buttons are top right; the legend is bottom left and counts the places shown.
-- The default base map is a light map so the places stand out; OpenStreetMap and the two 1940 maps are still in the dropdown.
-- Villages are dark pink dots (the site's #b3205e). Camps are dark green dots when active and outlined when dismantled.
-- Hovering a place shows its name in English and Arabic. Clicking it opens a panel from the right, like the event panel: name, Arabic name, key figures, picture, short text, "Open village page →" (or camp page) and related events. The panel closes with Close, Escape or a click outside.
-- List view: places grouped by subdistrict or host country, as rows like the chronology events (name, Arabic name, details). A row opens the same panel, with a "Show on map" link.
+- The toolbar is the same as in the chronologies: search, a Map and List switch, a filter dropdown, the base map dropdown and an "About this map" button with an info icon.
+- Filter: "District / Subdistrict" for the villages (all districts, each district, and its subdistricts indented under it), "Countries" for the camps.
+- The map sits in the page's column and fills the screen under the toolbar, with the page margins around it. Zoom and "Show all" buttons are top right; the legend is bottom left.
+- Panning stops at the area of interest (historic Palestine for the villages; Palestine, Jordan and Lebanon for the camps), and you can't zoom out past the level where that whole area fits.
+- Base maps, as on the live site: OpenStreetMap (default), Palestine 1940 (1:20,000) and Land Transfer Regulations 1940 (1:250,000).
+- While the villages load, a spinner and "Loading villages…" sit in the middle of the map.
+
+**Villages map**
+- The villages are areas, not points, as on the live map: villages destroyed in 1948 are dark pink (the site's #b3205e), and the 1949 Armistice Lines are drawn in green. The legend shows both.
+- The other villages are drawn as light outlines. Hovering them shows their name in English and Arabic, as on the live map, but clicking does nothing.
+- Hovering a destroyed village shows its name in English and Arabic; clicking it opens the panel.
+- Panel: "Village", the name in English and Arabic, a small placeholder picture, District, Subdistrict and the population in 1944/45, then "Open village page →".
+
+**Camps map**
+- Camps are dark green dots when active and outlined when dismantled. The legend shows both, with how many of each are shown.
+- Panel: the status dot with "Active refugee camp" (or "Dismantled"), the name in English and Arabic, Country, Year established, Area in dunums and Status, then "Open camp page →".
+
+**Both maps**
+- The panel opens from the right, like the event panel, and closes with Close, Escape, a click outside or a click on the map.
+- List view: a table, as on the live list pages, that you can sort by any column. Villages: Name, District, Subdistrict and Population in 1944/45. Camps: Name, Country, Year established, Area (dunums) and Status. A row opens the same panel.
 - Search filters the map and the list as you type; Enter on a single result opens it.
+- "Open village page", "Open camp page" and "About this map" don't link anywhere yet.
 
 **Mobile**
-- The toolbar stacks and scrolls with the page, so the map gets the screen. The map is full width and the panel takes the whole screen.
+- The toolbar is the same as in the chronologies: a row with Search, View options and About. Search and View options (Display as, Base map, and District / Subdistrict or Countries) open as rows below it. The toolbar scrolls with the page, so the map gets the screen. The map is full width, the table scrolls sideways, and the panel takes the whole screen.
+
+## Village and camp pages (desktop and mobile)
+
+Prototypes: [places-village-page.html](places-village-page.html) (Salama) and [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp). The content, the intro and the titles follow the live pages ([Salama](https://questdev.palestine-studies.org/en/place/17133/salama), [Zarqa](https://questdev.palestine-studies.org/en/node/40179)); the text column, sidebar, navigation and mobile behaviour follow the biography page.
+
+> **NOTE:** All pictures are placeholders. The live Salama text has source markers (bookmark icons) inside the paragraphs; they are left out until we know what they open.
+
+**Desktop**
+- The intro follows the live pages' layout and sizes: on the left (710px) the back link ("← Villages destroyed during the Nakba" or "← Refugee camps"), the name, the Arabic name aligned right, then (for the camp) "Also known as:" with the label in grey, and the facts table at the bottom: two pairs per row, 200px labels, a rule above each row. On the right, a 408 × 400 map, top-aligned with the back link. A rule closes the intro.
+- Map: the village map loads Salama's lands live from IPS's map service, on the Palestine 1940 map by default (OpenStreetMap can be chosen). The camp map shows the camp on OpenStreetMap.
+- The text column and type sizes are the biography page's. Titles are styled as on the live pages: section labels ("Village before 1948", "Selected Bibliography") in grey Suisse, set off by a rule, on both pages. The camp page keeps its in-text pictures with captions, the author, the "Destroyed Villages of Origin" map and the bibliography.
+- "Destroyed Villages of Origin" is an interactive map, as on the live page: the villages ('Amqa and Ijzim for Zarqa) are drawn as pink areas loaded live from IPS's map service, with a tooltip (name, Arabic name, subdistrict and district) as on the villages map. **Next step:** clicking a village should open its village page; this is not wired yet.
+- Sidebar: the data tables first (village: population, land ownership and land use in 1944/45; camp: population and registered refugees), then related military operations, events, places, highlights and photographs. It folds away with the button beside it, as on the biography page.
+- Data tables as on the live pages: every column left-aligned, 12px grey headings, 14px values in plain figures, a comma for thousands (6,730) and "-" for empty values.
+- On the camp page, the related camps that the live page lists under Related Highlights are under Related Places.
+
+**Mobile**
+- The intro stacks: back link, name, Arabic name, facts in one column, then the map.
+- As on the biography page, the sidebar becomes two bars pinned to the bottom: "Village data" or "Camp data", and "Related content", without counts. Each opens like an accordion; only one is open at a time.
+
+**Next steps**
+- Link the map panels' "Open village page" and "Open camp page" buttons, and the villages in "Destroyed Villages of Origin", to these pages.
+- Supply the pictures, and decide what the Salama source markers should open.

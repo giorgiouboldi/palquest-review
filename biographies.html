@@ -140,6 +140,30 @@ body.is-grid #cat-group { display: none; }
 @media (max-width: 560px) {
   .ggrid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Mobile toolbar as in the overall chronology: a row of Search and View options; each opens as rows below */
+.view-opts { display: contents; }
+.m-tool { display: none; }
+@media (max-width: 960px) {
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 0; padding: 0; }
+  .bar__in > .bar__right { order: 1; }
+  .search { display: none; order: 2; width: 100%; margin: 10px 0; }
+  .bar.is-search-open .search { display: block; }
+  .view-opts { display: none; order: 2; width: 100%; flex-direction: column; gap: 12px; padding: 12px 0; }
+  .bar.is-view-open .view-opts { display: flex; }
+  .view-opts .bar__group { width: 100%; justify-content: space-between; }
+  .view-opts .seg { flex: 1; max-width: 60%; }
+  .view-opts .seg__btn { flex: 1; padding: 0 8px; }
+  .view-opts .dd-wrap { width: 60%; }
+  .view-opts .dd-wrap .dd { width: 100%; }
+  .bar__right { margin: 0; width: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2.4fr); gap: 0; border-bottom: 1px solid var(--rule); }
+  .m-tool { height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; background: none; color: var(--ink); border: 0; border-radius: 0; font-size: 14px; line-height: 1; white-space: nowrap; border-left: 1px solid var(--rule); cursor: pointer; }
+  .bar__right > .m-tool:first-child { border-left: 0; }
+  .m-tool:hover { background: var(--soft); }
+  .m-tool svg { width: 18px; height: 18px; flex: none; }
+  /* Category pills start at the content margin; the row still scrolls to the screen edge */
+  .vtabs { margin-left: calc(-1 * var(--edge)); margin-right: calc(-1 * var(--edge)); padding-left: var(--edge); padding-right: var(--edge); scroll-padding-left: var(--edge); }
+}
 </style>
 </head>
 <body>
@@ -184,18 +208,22 @@ body.is-grid #cat-group { display: none; }
 <div class="bar">
   <div class="bar__in">
     <input class="search" id="q" type="search" placeholder="Search biographies..." aria-label="Search biographies">
-    <div class="bar__group">
-      <span class="lbl" id="view-lbl">Display as</span>
-      <div class="seg" role="group" aria-labelledby="view-lbl"><button class="seg__btn" type="button" data-mode="timeline" aria-pressed="true">Timeline</button><button class="seg__btn" type="button" data-mode="grid" aria-pressed="false">Grid</button></div>
-    </div>
-    <div class="bar__group">
-      <span class="lbl" id="sort-lbl">Sort by</span>
-      <span class="dd-wrap" data-sort="old">
-        <select class="dd dd--icon" id="sort" aria-labelledby="sort-lbl"><option value="old">Oldest</option><option value="new">Newest</option><option value="az">A–Z</option><option value="za">Z–A</option></select>
-        <svg class="dd-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="ico-old"><path d="M6 20V4M2.5 7.5 6 4l3.5 3.5"/><path d="M11 5h9M11 11h6M11 17h3"/></g><g class="ico-new"><path d="M6 4v16M2.5 16.5 6 20l3.5-3.5"/><path d="M11 5h3M11 11h6M11 17h9"/></g><g class="ico-az"><path d="M5 4v16M1.5 16.5 5 20l3.5-3.5"/><path d="M12.5 10 15 3l2.5 7M13.4 7.6h3.2"/><path d="M12.5 14h5l-5 6h5"/></g><g class="ico-za"><path d="M5 20V4M1.5 7.5 5 4l3.5 3.5"/><path d="M12.5 3h5l-5 7h5"/><path d="M12.5 20l2.5-7 2.5 7M13.4 17.6h3.2"/></g></svg>
-      </span>
+    <div class="view-opts" id="view-opts">
+      <div class="bar__group">
+        <span class="lbl" id="view-lbl">Display as</span>
+        <div class="seg" role="group" aria-labelledby="view-lbl"><button class="seg__btn" type="button" data-mode="timeline" aria-pressed="true">Timeline</button><button class="seg__btn" type="button" data-mode="grid" aria-pressed="false">Grid</button></div>
+      </div>
+      <div class="bar__group">
+        <span class="lbl" id="sort-lbl">Sort by</span>
+        <span class="dd-wrap" data-sort="old">
+          <select class="dd dd--icon" id="sort" aria-labelledby="sort-lbl"><option value="old">Oldest</option><option value="new">Newest</option><option value="az">A–Z</option><option value="za">Z–A</option></select>
+          <svg class="dd-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="ico-old"><path d="M6 20V4M2.5 7.5 6 4l3.5 3.5"/><path d="M11 5h9M11 11h6M11 17h3"/></g><g class="ico-new"><path d="M6 4v16M2.5 16.5 6 20l3.5-3.5"/><path d="M11 5h3M11 11h6M11 17h9"/></g><g class="ico-az"><path d="M5 4v16M1.5 16.5 5 20l3.5-3.5"/><path d="M12.5 10 15 3l2.5 7M13.4 7.6h3.2"/><path d="M12.5 14h5l-5 6h5"/></g><g class="ico-za"><path d="M5 20V4M1.5 7.5 5 4l3.5 3.5"/><path d="M12.5 3h5l-5 7h5"/><path d="M12.5 20l2.5-7 2.5 7M13.4 17.6h3.2"/></g></svg>
+        </span>
+      </div>
     </div>
     <div class="bar__right">
+      <button class="m-tool" id="m-search" type="button" aria-label="Search" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="m-tool" id="m-view" type="button" aria-expanded="false" aria-controls="view-opts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>View options</span></button>
       <div class="bar__group" id="cat-group">
         <span class="lbl" id="cat-lbl">Show</span>
         <select class="dd" id="cat-select" aria-labelledby="cat-lbl"></select>
@@ -662,6 +690,23 @@ body.is-grid #cat-group { display: none; }
 
   render();
 })();
+</script>
+<script>
+  /* Mobile toolbar: search and view options open as rows under the buttons, as in the overall chronology */
+  (function () {
+    var bar = document.querySelector('.bar');
+    function bindTool(btnId, cls, focusId) {
+      var b = document.getElementById(btnId);
+      b.addEventListener('click', function () {
+        var open = !bar.classList.contains(cls);
+        bar.classList.toggle(cls, open);
+        b.setAttribute('aria-expanded', String(open));
+        if (open && focusId) document.getElementById(focusId).focus();
+      });
+    }
+    bindTool('m-search', 'is-search-open', 'q');
+    bindTool('m-view', 'is-view-open', null);
+  })();
 </script>
 <script src="assets/web/site-header.js"></script>
 </body>

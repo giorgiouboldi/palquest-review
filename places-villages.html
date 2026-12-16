@@ -46,31 +46,34 @@
 <section class="head">
   <p class="crumb"><a href="places.html">← Places</a><span aria-hidden="true">/</span><span>Villages destroyed during the Nakba</span></p>
   <h1>Villages destroyed during the Nakba</h1>
-  <p class="lede">This map features the digitized version of the entire contents of All That Remains, the landmark study of the villages destroyed by Israel during the Nakba. This authoritative text, published by the Institute for Palestine Studies in 1992, was developed over nearly six years by about thirty field researchers and specialists and edited by historian Walid Khalidi.<span class="count">418 villages</span></p>
+  <p class="lede">This map features the digitized version of the entire contents of All That Remains, the landmark study of the villages destroyed by Israel during the Nakba. This authoritative text, published by the Institute for Palestine Studies in 1992, was developed over nearly six years by about thirty field researchers and specialists and edited by historian Walid Khalidi.</p>
 </section>
 
 <div class="bar">
   <div class="bar__in">
     <input class="search" id="search" type="search" placeholder="Search villages..." aria-label="Search villages" autocomplete="off">
-    <div class="bar__group">
-      <span class="lbl" id="mode-lbl">Display as</span>
-      <div class="seg" role="group" aria-labelledby="mode-lbl"><button class="seg__btn" type="button" data-mode="map" aria-pressed="true">Map</button><button class="seg__btn" type="button" data-mode="list" aria-pressed="false">List</button></div>
-    </div>
-    <div class="bar__right">
+    <div class="view-opts" id="view-opts">
       <div class="bar__group">
-        <span class="lbl" id="group-lbl">Show</span>
-        <select class="dd" id="group" aria-labelledby="group-lbl"></select>
+        <span class="lbl" id="mode-lbl">Display as</span>
+        <div class="seg" role="group" aria-labelledby="mode-lbl"><button class="seg__btn" type="button" data-mode="map" aria-pressed="true">Map</button><button class="seg__btn" type="button" data-mode="list" aria-pressed="false">List</button></div>
       </div>
       <div class="bar__group" id="base-group">
         <span class="lbl" id="base-lbl">Base map</span>
         <select class="dd" id="base" aria-labelledby="base-lbl">
-          <option value="light">Light</option>
           <option value="osm">OpenStreetMap</option>
           <option value="p1940">Palestine 1940, 1:20,000</option>
           <option value="ltr1940">Land Transfer Regulations 1940, 1:250,000</option>
         </select>
       </div>
-      <a class="btn about" href="https://questdev.palestine-studies.org/en/places/Presentation">About the villages</a>
+      <div class="bar__group zone-grp">
+        <span class="lbl" id="group-lbl">District / Subdistrict</span>
+        <select class="dd" id="group" aria-labelledby="group-lbl"></select>
+      </div>
+    </div>
+    <div class="bar__right">
+      <button class="m-tool" id="m-search" type="button" aria-label="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="m-tool" id="m-view" type="button" aria-expanded="false" aria-controls="view-opts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>View options</span></button>
+      <a class="btn about" href="#"><span class="d-only">About this map</span><span class="m-only">About</span> <svg class="btn__ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><rect x="7.25" y="7" width="1.5" height="4.5" rx=".5" fill="#fff"/><circle cx="8" cy="4.9" r=".95" fill="#fff"/></svg></a>
     </div>
   </div>
 </div>
@@ -79,10 +82,10 @@
   <div class="mapwrap" id="mapwrap">
     <div id="map" role="region" aria-label="Map of the villages destroyed during the Nakba"></div>
     <div class="legend" id="legend" aria-live="polite"></div>
+    <div class="loading" id="loading" role="status" hidden><span class="loading__spin" aria-hidden="true"></span>Loading villages…</div>
   </div>
   <div class="plist" id="plist" hidden></div>
 </main>
-<p class="note">Prototype: places, positions and figures are a placeholder sample, and pictures are placeholders.</p>
 
 <aside class="panel pp" id="place" aria-labelledby="pp-title" aria-hidden="true">
   <div class="panel__in">
@@ -94,6 +97,23 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="assets/web/places-data.js"></script>
 <script src="assets/web/places-map.js"></script>
+<script>
+  /* Mobile toolbar: search and view options open as rows under the buttons, as in the chronologies */
+  (function () {
+    var bar = document.querySelector('.bar');
+    function bindTool(btnId, cls, focusId) {
+      var b = document.getElementById(btnId);
+      b.addEventListener('click', function () {
+        var open = !bar.classList.contains(cls);
+        bar.classList.toggle(cls, open);
+        b.setAttribute('aria-expanded', String(open));
+        if (open && focusId) document.getElementById(focusId).focus();
+      });
+    }
+    bindTool('m-search', 'is-search-open', 'search');
+    bindTool('m-view', 'is-view-open', null);
+  })();
+</script>
 <script src="assets/web/site-header.js"></script>
 </body>
 </html>

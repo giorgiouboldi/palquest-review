@@ -101,7 +101,7 @@ button { font: inherit; color: inherit; }
 .ev-list { border-top: 1px solid var(--rule); }
 .ev-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 20px; text-decoration: none; }
 .ev-item[hidden] { display: none; }
-.ev-date { color: var(--grey); font-size: 16px; font-weight: 450; line-height: 20px; }
+.ev-date { color: var(--grey); font-size: 16px; font-weight: 450; line-height: 20px; white-space: nowrap; }
 .ev-title { min-width: 0; }
 .ev-mark { width: 14px; height: 14px; align-self: center; opacity: .85; }
 a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
@@ -392,10 +392,10 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
   const pct = y => ((y - START) / SPAN) * 100;
 
   const EVENTS = [
-    { group: 'Early life', y: 1935.84, label: '1935, November 1', t: 'Birth of Edward W. Said in Jerusalem', kind: 'said', para: 'p-intro', major: true },
+    { group: 'Early life', y: 1935.84, label: '1935, Nov 1', t: 'Birth of Edward W. Said in Jerusalem', kind: 'said', para: 'p-intro', major: true },
     { group: 'Early life', y: 1947.5, label: '1947', t: "Said Studies at St. George's School in Jerusalem", kind: 'said', para: 'p-early' },
     { group: 'Early life', y: 1948.0, to: 1951.5, label: '1948–1951', t: 'Said Studies at Victoria College in Cairo until His Expulsion', kind: 'said', para: 'p-early' },
-    { group: 'Early life', y: 1948.95, label: '1948, December', t: 'Said Leaves Jerusalem and Settles in Cairo with His Family', kind: 'said', para: 'p-early' },
+    { group: 'Early life', y: 1948.95, label: '1948, Dec', t: 'Said Leaves Jerusalem and Settles in Cairo with His Family', kind: 'said', para: 'p-early' },
     { group: 'Early life', y: 1953.5, label: '1953', t: 'Said Graduates from Northfield Mount Hermon School in Massachusetts', kind: 'said', para: 'p-early' },
 
     { group: 'Education and career', y: 1957.5, label: '1957', t: 'Said Completes His Undergraduate Studies at Princeton University', kind: 'said', para: 'p-education' },
@@ -404,25 +404,25 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
     { group: 'Education and career', y: 1964.5, label: '1964', t: 'Said Earns a Ph.D. in English Literature from Harvard University', kind: 'said', para: 'p-education' },
     { group: 'Education and career', y: 1978.5, label: '1978', t: 'Edward W. Said Publishes Orientalism', kind: 'said', para: 'p-orientalism' },
 
-    { group: 'Palestine', y: 1967.43, label: '1967, June 5', t: 'June War', kind: 'context', para: 'p-pal2',
+    { group: 'Palestine', y: 1967.43, label: '1967, Jun 5', t: 'June War', kind: 'context', para: 'p-pal2',
       ctx: { date: '5 June 1967', title: 'June War', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
     { group: 'Palestine', y: 1969.5, label: '1969', t: 'Said Writes "The Arab Portrayed," His First Engaged Text, following the June War', kind: 'said', para: 'p-pal1' },
     { group: 'Palestine', y: 1974.5, label: '1974', t: "Said Translates Arafat's Speech for the UN and Meets for the First Time with Mahmoud Darwish and Shafiq al-Hout", kind: 'said', para: 'p-pal2b' },
-    { group: 'Palestine', y: 1974.87, label: '1974, November 13', t: 'Arafat Addresses the UN General Assembly', kind: 'context', para: 'p-pal2b',
+    { group: 'Palestine', y: 1974.87, label: '1974, Nov 13', t: 'Arafat Addresses the UN General Assembly', kind: 'context', para: 'p-pal2b',
       ctx: { date: '13 November 1974', title: 'Arafat Addresses the UN General Assembly', loc: 'New York NY',
              actors: 'Palestine Quasi-Governmental, UN Inter-Governmental', subjects: 'Diplomatic, Policy-Program',
              desc: 'Invited to address the UN General Assembly as Chairman of the PLO Executive Committee and Commander-in-Chief of the Palestine Revolution, Yasir Arafat sets out the PLO’s goal of one democratic state.',
              role: "Said Translates Arafat's Speech for the UN and Meets for the First Time with Mahmoud Darwish and Shafiq al-Hout" } },
     { group: 'Palestine', y: 1977.5, label: '1977', t: 'Said Is Elected to the Palestine National Council as an Independent Intellectual', kind: 'said', para: 'p-pal2b' },
-    { group: 'Palestine', y: 1977.19, label: '1977, March 12', t: '13th Palestine National Council Meets in Cairo', kind: 'context', para: 'p-pal2b',
+    { group: 'Palestine', y: 1977.19, label: '1977, Mar 12', t: '13th Palestine National Council Meets in Cairo', kind: 'context', para: 'p-pal2b',
       ctx: { date: '12 March 1977', title: '13th Palestine National Council Meets in Cairo', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
-    { group: 'Palestine', y: 1988.87, label: '1988, November 12', t: 'Nineteenth Palestine National Council Meets in Algiers and Proclaims the Palestinian State', kind: 'context', para: 'p-pal3',
+    { group: 'Palestine', y: 1988.87, label: '1988, Nov 12', t: 'Nineteenth Palestine National Council Meets in Algiers and Proclaims the Palestinian State', kind: 'context', para: 'p-pal3',
       ctx: { date: '12 November 1988', title: '19th Palestine National Council Meets in Algiers and Proclaims the Palestinian State', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
-    { group: 'Palestine', y: 1993.64, label: '1993, August 20', t: 'Palestinian-Israeli Declaration of Principles Initialed and Approved', kind: 'context', para: 'p-pal3',
+    { group: 'Palestine', y: 1993.64, label: '1993, Aug 20', t: 'Palestinian-Israeli Declaration of Principles Initialed and Approved', kind: 'context', para: 'p-pal3',
       ctx: { date: '20 August 1993', title: 'Palestinian-Israeli Declaration of Principles Initialed and Approved', loc: '—', actors: '—', subjects: '—', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', role: 'Edwaird said personal event title' } },
 
     { group: 'Later life', y: 1993.5, label: '1993', t: 'Said Receives an Honorary Doctorate from Birzeit University', kind: 'said', para: 'p-awards' },
-    { group: 'Later life', y: 2003.73, label: '2003, September 24', t: 'Death of Edward W. Said in New York', kind: 'said', para: 'p-death', major: true },
+    { group: 'Later life', y: 2003.73, label: '2003, Sep 24', t: 'Death of Edward W. Said in New York', kind: 'said', para: 'p-death', major: true },
     { group: 'Later life', y: 2004.5, label: '2004', t: 'The Edward Said National Conservatory of Music Is Established in Ramallah and Other Palestinian Cities', kind: 'said', para: 'p-death' }
   ];
 

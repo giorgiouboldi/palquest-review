@@ -463,6 +463,30 @@ body.is-grid #cat-group { display: none; }
   .evp .panel__in { padding: 20px 16px 48px; }
   .evp .panel__top { height: 60px; margin: -20px -16px 0; padding: 0 16px; }
 }
+
+/* Mobile toolbar as in the overall chronology: a row of Search and View options; each opens as rows below */
+.view-opts { display: contents; }
+.m-tool { display: none; }
+@media (max-width: 960px) {
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 0; padding: 0; }
+  .bar__in > .bar__right { order: 1; }
+  .search { display: none; order: 2; width: 100%; margin: 10px 0; }
+  .bar.is-search-open .search { display: block; }
+  .view-opts { display: none; order: 2; width: 100%; flex-direction: column; gap: 12px; padding: 12px 0; }
+  .bar.is-view-open .view-opts { display: flex; }
+  .view-opts .bar__group { width: 100%; justify-content: space-between; }
+  .view-opts .seg { flex: 1; max-width: 60%; }
+  .view-opts .seg__btn { flex: 1; padding: 0 8px; }
+  .view-opts .dd-wrap { width: 60%; }
+  .view-opts .dd-wrap .dd { width: 100%; }
+  .bar__right { margin: 0; width: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2.4fr); gap: 0; border-bottom: 1px solid var(--rule); }
+  .m-tool { height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; background: none; color: var(--ink); border: 0; border-radius: 0; font-size: 14px; line-height: 1; white-space: nowrap; border-left: 1px solid var(--rule); cursor: pointer; }
+  .bar__right > .m-tool:first-child { border-left: 0; }
+  .m-tool:hover { background: var(--soft); }
+  .m-tool svg { width: 18px; height: 18px; flex: none; }
+  /* Category pills start at the content margin; the row still scrolls to the screen edge */
+  .vtabs { padding-left: var(--edge); padding-right: var(--edge); scroll-padding-left: var(--edge); }
+}
 </style>
 </head>
 <body>
@@ -506,12 +530,16 @@ body.is-grid #cat-group { display: none; }
   </section>
 <div class="bar">
   <div class="bar__in">
-    <input class="search" type="search" placeholder="Search thematic chronology..." aria-label="Search thematic chronology">
-    <div class="bar__group">
-      <span class="lbl" id="group-lbl">Display as</span>
-      <div class="seg" role="group" aria-labelledby="group-lbl"><button class="seg__btn" type="button" data-mode="timeline" aria-pressed="true">Timeline</button><button class="seg__btn" type="button" data-mode="grid" aria-pressed="false">Grid</button></div>
+    <input class="search" id="search-input" type="search" placeholder="Search thematic chronology..." aria-label="Search thematic chronology">
+    <div class="view-opts" id="view-opts">
+      <div class="bar__group">
+        <span class="lbl" id="group-lbl">Display as</span>
+        <div class="seg" role="group" aria-labelledby="group-lbl"><button class="seg__btn" type="button" data-mode="timeline" aria-pressed="true">Timeline</button><button class="seg__btn" type="button" data-mode="grid" aria-pressed="false">Grid</button></div>
+      </div>
     </div>
     <div class="bar__right">
+      <button class="m-tool" id="m-search" type="button" aria-label="Search" aria-expanded="false" aria-controls="search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="m-tool" id="m-view" type="button" aria-expanded="false" aria-controls="view-opts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>View options</span></button>
       <div class="bar__group" id="cat-group">
         <span class="lbl" id="cat-lbl">Show</span>
         <select class="dd" id="cat-select" aria-labelledby="cat-lbl"></select>
@@ -852,6 +880,23 @@ body.is-grid #cat-group { display: none; }
 
   render();
 })();
+</script>
+<script>
+  /* Mobile toolbar: search and view options open as rows under the buttons, as in the overall chronology */
+  (function () {
+    var bar = document.querySelector('.bar');
+    function bindTool(btnId, cls, focusId) {
+      var b = document.getElementById(btnId);
+      b.addEventListener('click', function () {
+        var open = !bar.classList.contains(cls);
+        bar.classList.toggle(cls, open);
+        b.setAttribute('aria-expanded', String(open));
+        if (open && focusId) document.getElementById(focusId).focus();
+      });
+    }
+    bindTool('m-search', 'is-search-open', 'search-input');
+    bindTool('m-view', 'is-view-open', null);
+  })();
 </script>
 <script src="assets/web/site-header.js"></script>
 </body>

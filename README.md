@@ -198,14 +198,14 @@ Prototypes:
   <img src="assets/web/places-camps.jpg" alt="Refugee camps picture on the places hub" width="48%">
 </p>
 
-**Map pages**
+**Map pages (both)**
+- Clicking a place opens a panel from the right, like the event panel, and it closes with Close, Escape, a click outside or a click on the map. This is more consistent with how the rest of the site works, and easier to use than the tooltip and box designed earlier.
 - Breadcrumb: "← Places / Villages destroyed during the Nakba" (or "Refugee camps") above the title, with the introduction beside it, as on the chronology pages.
 - The toolbar is the same as in the chronologies: search, a Map and List switch, a filter dropdown, the base map dropdown and an "About this map" button with an info icon.
 - Filter: "District / Subdistrict" for the villages (all districts, each district, and its subdistricts indented under it), "Countries" for the camps.
 - The map sits in the page's column and fills the screen under the toolbar, with the page margins around it. Zoom and "Show all" buttons are top right; the legend is bottom left.
 - Panning stops at the area of interest (historic Palestine for the villages; Palestine, Jordan and Lebanon for the camps), and you can't zoom out past the level where that whole area fits.
 - While the villages load, a spinner and "Loading villages…" sit in the middle of the map.
-- The panel opens from the right, like the event panel, and closes with Close, Escape, a click outside or a click on the map.
 
 **Villages map**
 - Hovering a destroyed village shows its name in English and Arabic; clicking it opens the panel.
@@ -220,21 +220,12 @@ Prototypes:
 
 ## Village and camp pages (desktop and mobile)
 
-Prototypes: [places-village-page.html](places-village-page.html) (Salama) and [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp).
+Prototypes:
+- [places-village-page.html](places-village-page.html) (Salama)
+- [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp)
 
 **Desktop**
-- The intro follows the live pages' layout and sizes: on the left (710px) the back link ("← Villages destroyed during the Nakba" or "← Refugee camps"), the name, the Arabic name aligned right, then (for the camp) "Also known as:" with the label in grey, and the facts table at the bottom: two pairs per row, 200px labels, a rule above each row. On the right, a 408 × 400 map, top-aligned with the back link. A rule closes the intro.
-- Map: the village map loads Salama's lands live from IPS's map service, on the Palestine 1940 map by default (OpenStreetMap can be chosen). The camp map shows the camp on OpenStreetMap.
-- The text column and type sizes are the biography page's. Titles are styled as on the live pages: section labels ("Village before 1948", "Selected Bibliography") in grey Suisse, set off by a rule, on both pages. The camp page keeps its in-text pictures with captions, the author, the "Destroyed Villages of Origin" map and the bibliography.
-- "Destroyed Villages of Origin" is an interactive map, as on the live page: the villages ('Amqa and Ijzim for Zarqa) are drawn as pink areas loaded live from IPS's map service, with a tooltip (name, Arabic name, subdistrict and district) as on the villages map. **Next step:** clicking a village should open its village page; this is not wired yet.
-- Sidebar: the data tables first (village: population, land ownership and land use in 1944/45; camp: population and registered refugees), then related military operations, events, places, highlights and photographs. It folds away with the button beside it, as on the biography page.
-- Data tables as on the live pages: every column left-aligned, 12px grey headings, 14px values in plain figures, a comma for thousands (6,730) and "-" for empty values.
-- On the camp page, the related camps that the live page lists under Related Highlights are under Related Places.
+- The text and layout are slightly improved to make them more legible.
 
 **Mobile**
-- The intro stacks: back link, name, Arabic name, facts in one column, then the map.
 - As on the biography page, the sidebar becomes two bars pinned to the bottom: "Village data" or "Camp data", and "Related content", without counts. Each opens like an accordion; only one is open at a time.
-
-**Next steps**
-- Link the map panels' "Open village page" and "Open camp page" buttons, and the villages in "Destroyed Villages of Origin", to these pages.
-- Supply the pictures, and decide what the Salama source markers should open.

@@ -146,9 +146,7 @@ Prototype: [biographies.html](biographies.html)
 - Sort alphabetically (A to Z), or from oldest or newest by birth year, in both views. Search by name works in both views.
 
 **Content**
-- Names, dates and categories come from the dev site: 147 biographies.
-- Yusuf Diya-uddin al-Khalidi is marked "Newly added" in the live site's badge colour (#b3205e).
-- Portraits are random placeholders drawn from the images in `assets/biographies/`, except Edward W. Said, Naji al-Ali and Najati Sidqi, which use the photos in `assets/`. Real portraits still need supplying.
+- The portraits are placeholders and are not matched to the right person.
 
 **Mobile**
 - The toolbar is the same as in the overall chronology: a row with Search and View options. Each opens as a row below (View options holds Display as and Sort by).
@@ -158,7 +156,17 @@ Prototype: [biographies.html](biographies.html)
 
 ## Biography page (desktop and mobile)
 
-Prototype: [biography-page-2.html](biography-page-2.html), with Edward W. Said as the example person. This is the version chosen by the client (timeline on the side).
+Two versions, both with Edward W. Said as the example person. **The second version is preferred.**
+
+- [biography-page.html](biography-page.html): version 1, timeline sheet
+- [biography-page-2.html](biography-page-2.html): version 2, timeline in the sidebar (preferred)
+
+**Version 1: timeline sheet**
+- The person's timeline is a bar fixed to the bottom of the screen, opened from the "Edward W. Said's Timeline" button.
+- The sheet shows the person's events as plain rows and the overall chronology events as buttons that open a context drawer below the header.
+- The axis has a tick every decade, with the birth and death years in bold. The range is the person's lifespan, and events are grouped by life stage.
+
+**Version 2 (preferred): timeline in the sidebar**
 
 **Desktop**
 - The person's timeline is a list in the right sidebar, under "Edward W. Said's Timeline", above Related Highlights and Related Biographies.
@@ -174,11 +182,7 @@ Prototype: [biography-page-2.html](biography-page-2.html), with Edward W. Said a
 
 ## Places (desktop and mobile)
 
-> **NOTE:** The villages map loads its data live from IPS's map service (village areas and the 1949 Armistice Lines), so it takes a few seconds to appear; the wait is on IPS's server. The camps are the four on the live camps map (Aida, Baqa’a, Shatila and Zarqa). The picture in the village panel is a placeholder.
-
-> **NOTE:** IPS's service marks 370 villages as *All That Remains* villages, while the live list shows 418 rows. The difference needs checking with the team.
-
-> **NOTE:** Some occupation dates in IPS's village data look like placeholders, for example Lifta's 1 January 1948. They need checking before they are shown anywhere.
+> **NOTE:** The content might contain mistakes; consider it a placeholder.
 
 Prototypes: [places.html](places.html) (hub), [places-villages.html](places-villages.html), [places-camps.html](places-camps.html)
 
@@ -221,8 +225,6 @@ Prototypes: [places.html](places.html) (hub), [places-villages.html](places-vill
 ## Village and camp pages (desktop and mobile)
 
 Prototypes: [places-village-page.html](places-village-page.html) (Salama) and [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp). The content, the intro and the titles follow the live pages ([Salama](https://questdev.palestine-studies.org/en/place/17133/salama), [Zarqa](https://questdev.palestine-studies.org/en/node/40179)); the text column, sidebar, navigation and mobile behaviour follow the biography page.
-
-> **NOTE:** All pictures are placeholders. The live Salama text has source markers (bookmark icons) inside the paragraphs; they are left out until we know what they open.
 
 **Desktop**
 - The intro follows the live pages' layout and sizes: on the left (710px) the back link ("← Villages destroyed during the Nakba" or "← Refugee camps"), the name, the Arabic name aligned right, then (for the camp) "Also known as:" with the label in grey, and the facts table at the bottom: two pairs per row, 200px labels, a rule above each row. On the right, a 408 × 400 map, top-aligned with the back link. A rule closes the intro.

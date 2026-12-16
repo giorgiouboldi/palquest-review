@@ -184,15 +184,14 @@ Two versions, both with Edward W. Said as the example person. **The second versi
 
 > **NOTE:** The content might contain mistakes; consider it a placeholder.
 
-Prototypes: [places.html](places.html) (hub), [places-villages.html](places-villages.html), [places-camps.html](places-camps.html)
+Prototypes:
+- [places.html](places.html) (hub)
+- [places-villages.html](places-villages.html)
+- [places-camps.html](places-camps.html)
 
 **Hub**
 - Same layout as the chronologies hub: title and introduction, then the two maps side by side with a divider, each with a picture, title, description and "Explore map →".
-- The introduction text is a draft; the live page still has placeholder text.
 - Pictures: the villages picture is from the cover of the book *All That Remains*, and the camp picture is from Palquest. The team can choose other pictures, at a higher resolution.
-
-**Hub, mobile**
-- The two blocks stack, with the picture above the text, and the divider is hidden, as on the chronologies hub.
 
 **Map pages**
 - Breadcrumb: "← Places / Villages destroyed during the Nakba" (or "Refugee camps") above the title, with the introduction beside it, as on the chronology pages.
@@ -200,12 +199,10 @@ Prototypes: [places.html](places.html) (hub), [places-villages.html](places-vill
 - Filter: "District / Subdistrict" for the villages (all districts, each district, and its subdistricts indented under it), "Countries" for the camps.
 - The map sits in the page's column and fills the screen under the toolbar, with the page margins around it. Zoom and "Show all" buttons are top right; the legend is bottom left.
 - Panning stops at the area of interest (historic Palestine for the villages; Palestine, Jordan and Lebanon for the camps), and you can't zoom out past the level where that whole area fits.
-- Base maps, as on the live site: OpenStreetMap (default), Palestine 1940 (1:20,000) and Land Transfer Regulations 1940 (1:250,000).
 - While the villages load, a spinner and "Loading villages…" sit in the middle of the map.
+- The panel opens from the right, like the event panel, and closes with Close, Escape, a click outside or a click on the map.
 
 **Villages map**
-- The villages are areas, not points, as on the live map: villages destroyed in 1948 are dark pink (the site's #b3205e), and the 1949 Armistice Lines are drawn in green. The legend shows both.
-- The other villages are drawn as light outlines. Hovering them shows their name in English and Arabic, as on the live map, but clicking does nothing.
 - Hovering a destroyed village shows its name in English and Arabic; clicking it opens the panel.
 - Panel: "Village", the name in English and Arabic, a small placeholder picture, District, Subdistrict and the population in 1944/45, then "Open village page →".
 
@@ -213,18 +210,12 @@ Prototypes: [places.html](places.html) (hub), [places-villages.html](places-vill
 - Camps are dark green dots when active and outlined when dismantled. The legend shows both, with how many of each are shown.
 - Panel: the status dot with "Active refugee camp" (or "Dismantled"), the name in English and Arabic, Country, Year established, Area in dunums and Status, then "Open camp page →".
 
-**Both maps**
-- The panel opens from the right, like the event panel, and closes with Close, Escape, a click outside or a click on the map.
-- List view: a table, as on the live list pages, that you can sort by any column. Villages: Name, District, Subdistrict and Population in 1944/45. Camps: Name, Country, Year established, Area (dunums) and Status. A row opens the same panel.
-- Search filters the map and the list as you type; Enter on a single result opens it.
-- "Open village page", "Open camp page" and "About this map" don't link anywhere yet.
-
 **Mobile**
 - The toolbar is the same as in the chronologies: a row with Search, View options and About. Search and View options (Display as, Base map, and District / Subdistrict or Countries) open as rows below it. The toolbar scrolls with the page, so the map gets the screen. The map is full width, the table scrolls sideways, and the panel takes the whole screen.
 
 ## Village and camp pages (desktop and mobile)
 
-Prototypes: [places-village-page.html](places-village-page.html) (Salama) and [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp). The content, the intro and the titles follow the live pages ([Salama](https://questdev.palestine-studies.org/en/place/17133/salama), [Zarqa](https://questdev.palestine-studies.org/en/node/40179)); the text column, sidebar, navigation and mobile behaviour follow the biography page.
+Prototypes: [places-village-page.html](places-village-page.html) (Salama) and [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp).
 
 **Desktop**
 - The intro follows the live pages' layout and sizes: on the left (710px) the back link ("← Villages destroyed during the Nakba" or "← Refugee camps"), the name, the Arabic name aligned right, then (for the camp) "Also known as:" with the label in grey, and the facts table at the bottom: two pairs per row, 200px labels, a rule above each row. On the right, a 408 × 400 map, top-aligned with the back link. A rule closes the intro.

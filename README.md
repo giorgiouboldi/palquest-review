@@ -193,6 +193,11 @@ Prototypes:
 - Same layout as the chronologies hub: title and introduction, then the two maps side by side with a divider, each with a picture, title, description and "Explore map →".
 - Pictures: the villages picture is from the cover of the book *All That Remains*, and the camp picture is from Palquest. The team can choose other pictures, at a higher resolution.
 
+<p align="center">
+  <img src="assets/web/places-villages.jpg" alt="Villages picture on the places hub" width="48%">
+  <img src="assets/web/places-camps.jpg" alt="Refugee camps picture on the places hub" width="48%">
+</p>
+
 **Map pages**
 - Breadcrumb: "← Places / Villages destroyed during the Nakba" (or "Refugee camps") above the title, with the introduction beside it, as on the chronology pages.
 - The toolbar is the same as in the chronologies: search, a Map and List switch, a filter dropdown, the base map dropdown and an "About this map" button with an info icon.

@@ -24,7 +24,7 @@ button, input, select { font: inherit; color: inherit; }
 /* ---------- Page head (as in the chronologies) ---------- */
 .head { margin: 0; padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
 .head .crumb { grid-column: 1 / -1; }
-.crumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--grey); margin: 0 0 12px; }
+.crumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); margin: 0 0 12px; }
 .crumb a { text-decoration: none; transition: color .2s var(--ease); }
 .crumb a:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
 .head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }

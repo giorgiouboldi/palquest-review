@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essays | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #06281e; --grey: #a8a39f; --rule: #dbdbdb;
+  --hl: #4ca487; --light: #c7d7cd; --soft: #e6f2ec;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 60px; --bar: 64px;
+  --edge: max(16px, calc((100% - 1296px) / 2));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 20px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Sticky toolbar (same as the biographies and thematic chronologies) ---------- */
+.bar { position: sticky; top: var(--hdr); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar__in { margin: 0 var(--edge); height: var(--bar); display: flex; align-items: center; gap: 24px; padding: 8px 0; }
+.bar__group { display: flex; align-items: center; gap: 8px; }
+.bar__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.lbl { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; }
+.count { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
+.count b { font-weight: 450; }
+.search { width: 220px; height: 36px; border: 1px solid var(--rule); border-radius: 6px; padding: 0 16px; font-size: 14px; background: var(--paper); }
+.search::placeholder { color: var(--ink); opacity: .75; }
+.search:focus { outline: 2px solid var(--hl); outline-offset: 1px; border-color: transparent; }
+.dd { height: 36px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; padding: 4px 32px 4px 16px; font-size: 14px; letter-spacing: -.02em; appearance: none; cursor: pointer; transition: background-color .2s var(--ease); }
+.dd:hover { background-color: #0d3d2e; }
+.dd-wrap { position: relative; display: inline-flex; align-items: center; }
+.dd--icon { padding-right: 44px; }
+.dd-wrap svg g { display: none; }
+.dd-wrap[data-sort="site"] .ico-site, .dd-wrap[data-sort="az"] .ico-az, .dd-wrap[data-sort="za"] .ico-za { display: inline; }
+.dd-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #fff; pointer-events: none; }
+
+/* ---------- Page head ---------- */
+.head { margin: 0; padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
+.head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 3.8vw, 56px); line-height: 1; letter-spacing: -.01em; }
+.head .lede { margin: 0; font-size: 14px; line-height: 1.4; max-width: 60ch; }
+
+/* ---------- Layout: categories beside the cards ---------- */
+.cats-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 0 var(--edge); }
+.list { padding-bottom: 80px; min-width: 0; }
+.vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0 0; }
+.vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease); }
+.vtab__n { flex: none; font-family: var(--f-text); font-size: 16px; font-weight: 400; line-height: 20px; color: var(--grey); font-variant-numeric: normal; font-feature-settings: normal; }
+.vtab:hover, .vtab:hover .vtab__n { color: var(--hl); }
+.vtab[aria-selected="true"], .vtab[aria-selected="true"] .vtab__n { color: var(--ink); }
+.vtab.is-empty { opacity: .45; }
+
+.empty { padding: 48px 0; color: var(--grey); font-size: 16px; }
+
+/* ---------- Category sections (All) ---------- */
+.sec { padding-top: 24px; }
+.sec + .sec { margin-top: 96px; }
+.sec__h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 4px; }
+.sec__h h2 { margin: 0; font-family: var(--f-text); font-weight: 400; font-size: 18px; line-height: 24px; color: var(--grey); }
+
+/* ---------- Cards as on the live site: two columns with a divider, rules between rows,
+   title and years top left, picture on the right, sitting on the bottom of the card ---------- */
+.hgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; row-gap: 0;
+  background: linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat; }
+.list > .hgrid { padding-top: 24px; }
+.hcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 16px 0 16px; border-top: 1px solid var(--rule); text-decoration: none; }
+.hcard__txt { display: block; padding-bottom: 8px; }
+.hcard__img { display: block; position: relative; align-self: end; margin-top: 24px; overflow: hidden; background: var(--soft); }
+.hcard__img img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .5s var(--ease); }
+.hcard__cat { display: block; margin-bottom: 6px; font-size: 13px; line-height: 16px; color: var(--grey); }
+.hcard__t { display: block; font-size: 24px; line-height: 28px; letter-spacing: -.01em; text-wrap: balance; transition: color .2s var(--ease); }
+.hcard__s { display: block; margin-top: 6px; font-size: 16px; line-height: 20px; color: var(--grey); }
+.hcard:hover .hcard__img img, .hcard:focus-visible .hcard__img img { transform: scale(1.05); }
+.hcard:hover .hcard__t, .hcard:focus-visible .hcard__t { color: var(--hl); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+mark { background: var(--soft); color: inherit; padding: 0 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --bar: auto; --edge: 16px; }
+  .head { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; padding-bottom: 40px; }
+  .head h1 { font-size: 32px; }
+  .cats-layout { grid-template-columns: 1fr; }
+  .vtabs { position: static; flex-direction: row; overflow-x: auto; gap: 8px; padding: 12px 0 16px; scrollbar-width: none; }
+  .vtabs::-webkit-scrollbar { display: none; }
+  .vtab { width: auto; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14px; line-height: 18px; white-space: nowrap; color: var(--ink); gap: 8px; }
+  .vtab__n { font-size: 14px; line-height: 18px; }
+  .vtab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .vtab[aria-selected="true"] .vtab__n { color: #fff; }
+  .sec { padding-top: 8px; }
+  .sec + .sec { margin-top: 64px; }
+  .sec__h h2 { font-size: 16px; line-height: 20px; }
+  .hgrid { grid-template-columns: minmax(0, 1fr); background: none; }
+  .hcard__t { font-size: 20px; line-height: 24px; }
+  }
+/* Small phones: compact rows, small picture beside the title */
+@media (max-width: 560px) {
+  .list > .hgrid { padding-top: 0; }
+  .hcard { grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; padding: 12px 0; }
+  .hcard__img { grid-column: 1; grid-row: 1; align-self: start; margin-top: 0; }
+  .hcard__txt { grid-column: 2; grid-row: 1; padding-bottom: 0; }
+  .hcard__t { font-size: 16px; line-height: 20px; }
+  .hcard__s { margin-top: 4px; font-size: 14px; line-height: 18px; }
+  .hcard:hover { background: var(--soft); }
+}
+
+/* Mobile toolbar as in the overall chronology: a row of Search and View options; each opens as rows below */
+.view-opts { display: contents; }
+.m-tool { display: none; }
+@media (max-width: 960px) {
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 0; padding: 0; }
+  .bar__in > .bar__right { order: 1; }
+  .search { display: none; order: 2; width: 100%; margin: 10px 0; }
+  .bar.is-search-open .search { display: block; }
+  .view-opts { display: none; order: 2; width: 100%; flex-direction: column; gap: 12px; padding: 12px 0; }
+  .bar.is-view-open .view-opts { display: flex; }
+  .view-opts .bar__group { width: 100%; justify-content: space-between; }
+  .view-opts .dd-wrap { width: 60%; }
+  .view-opts .dd-wrap .dd { width: 100%; }
+  .bar__right { margin: 0; width: 100%; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2.4fr); gap: 0; border-bottom: 1px solid var(--rule); }
+  .bar__right { grid-template-columns: 56px minmax(0, 1fr); }
+  .bar__right .count { display: block; line-height: 44px; text-align: right; color: #6b7a73; }
+  .m-tool { height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; background: none; color: var(--ink); border: 0; border-radius: 0; font-size: 14px; line-height: 1; white-space: nowrap; border-left: 1px solid var(--rule); cursor: pointer; }
+  .bar__right > .m-tool:first-child { border-left: 0; }
+  .m-tool:hover { background: var(--soft); }
+  .m-tool svg { width: 18px; height: 18px; flex: none; }
+  /* Category pills start at the content margin; the row still scrolls to the screen edge */
+  .vtabs { margin-left: calc(-1 * var(--edge)); margin-right: calc(-1 * var(--edge)); padding-left: var(--edge); padding-right: var(--edge); scroll-padding-left: var(--edge); }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><a class="menu__item" href="chronologies.html">Chronologies</a></li>
+      <li><a class="menu__item" href="essays.html" aria-current="page">Essays</a></li>
+      <li><a class="menu__item" href="biographies.html">Biographies</a></li>
+      <li><a class="menu__item" href="places.html">Places</a></li>
+      <li><a class="menu__item" href="documents.html">Documents</a></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+<section class="head">
+  <h1>Essays</h1>
+  <p class="lede">For a deeper understanding of the main events and dimensions of the Palestine Question, discover an ever-growing number of Essays written by leading academics and experts in the field.</p>
+</section>
+
+<div class="bar">
+  <div class="bar__in">
+    <input class="search" id="q" type="search" placeholder="Search essays..." aria-label="Search essays">
+    <div class="bar__right">
+      <button class="m-tool" id="m-search" type="button" aria-label="Search" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<div class="cats-layout">
+  <nav class="vtabs" id="cats" role="tablist" aria-orientation="vertical" aria-label="Categories"></nav>
+  <main>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* Categories, in the order of the live site */
+  var CATS = ['Key Phases of the Palestine Question', 'Regional and International Politics and Diplomacy', 'Subjugation, Violence and Wars', 'Colonialism and Resistance', 'Politics and Political Movements', 'Refugees and Diaspora', 'Society and Economy', 'Traditions, Arts and Culture'];
+
+  /* Category index, title, subtitle: all 191 highlights from the live site, in its order */
+  var H = [[0,"I. Ottoman Rule","1516-1917"],
+    [0,"II. British Occupation and Early Mandate","1917-1936"],
+    [0,"III. Late Mandate","1936-1947"],
+    [0,"IV. The Palestine War And The Nakba","1947-1950"],
+    [0,"V. Reverberations Of the Palestine War","1950-1966"],
+    [0,"VI. Rise of The Palestinian National Movement","1966-1973"],
+    [0,"VII. After 1973 War: Separate Peace and Civil War","1973-1982"],
+    [0,"VIII. Palestinian Defeat, Divisions And Survival","1982-1987"],
+    [0,"IX. First Intifada and Israeli-Palestinian Negotiations","1987-1993"],
+    [0,"X. Oslo Process: Towards Failure","1993-2000"],
+    [0,"XI. Second Intifada and the Post-Arafat Era","2000-2006"],
+    [0,"XII. Gaza Strip Separated and Assaulted","2006-2017"],
+    [0,"XIII. A Growingly Intractable Deadlock","2017-"],
+    [1,"Ottoman Territorial Reorganization, 1840-1917","Preliminary Sketches of Mandate Palestine's Boundaries"],
+    [1,"Palestine-Egypt Border","A Line Imposed by the British on the Ottomans"],
+    [1,"Palestine-Lebanon Border","A Line Drawn with the Stroke of Foreign Pens"],
+    [1,"Balfour Declaration, 2 November 1917","Promising Palestine Away"],
+    [1,"The King-Crane Commission of 1919","Setting a Pattern of Futile 'Peace' Initiatives"],
+    [1,"The Peel Commission, 1936–1937","Sowing the Seeds of the Partition"],
+    [1,"The 1946 Anglo-American Committee","Humanitarianism Over Justice"],
+    [1,"UN Partition Plan, 29 November 1947","Paving the Way to the Impending Nakba"],
+    [1,"The United Nations Conciliation Commission for Palestine","Negotiating Palestine after the Nakba"],
+    [1,"Resolution 242, 22 November 1967","Ambiguous Parameters for a Middle East Settlement"],
+    [1,"Camp David Accords, 1978-1979","Shattering the Arab Front"],
+    [1,"Palestinian Declaration of Independence, 15 November 1988","Historic Undertakings For the Sake of Statehood"],
+    [1,"Madrid and the Oslo Agreement, 1991-1993","Short-Lived Promises of a Negotiated Settlement"],
+    [1,"Palestine and International Justice","The Long and Tortuous Quest for Accountability"],
+    [1,"The IHRA Working Definition of Antisemitism","Delegitimizing Criticism of Israel"],
+    [1,"Brazil and the Palestine Question","Competing Solidarities, Fluctuating Policies"],
+    [1,"Canada and the Palestine Question","Israel First, Palestinians Second"],
+    [1,"China and the Palestine Question","From Revolutionary Solidarity to Rhetorical Support"],
+    [1,"The European Union and the Palestine Question","From Promising Ambitions to Crippling Divisions"],
+    [1,"France and the Palestine Question Before 1948","Competition with the British, North African Considerations, Lukewarm Support for Zionism"],
+    [1,"Germany and the Palestine Question Since 1949","Breaking with the Nazi Past, Adapting to Changing Interests"],
+    [1,"The Palestine Question in German Public Discourse","A Conflation of Zionism, Israel and Judaism"],
+    [1,"Italy and the Palestine Question","From Supportive Equidistance to Hostility"],
+    [1,"Japan and the Palestine Question","A Policy still Subordinate to the US"],
+    [1,"The Republic of Ireland and the Palestine Question","Solidarity of the Colonized"],
+    [1,"Mexico and the Palestine Question","Equidistance… in Israel’s Favor"],
+    [1,"The New South Africa and the Palestine Question","From Good Offices to Total Support"],
+    [1,"Spain and the Palestine Question","Upholding Support for Palestine Amidst Growing Relations with Israel"],
+    [1,"Turkey and the Palestine Question","Torn between a Pro-Western Stance, Regional Considerations, and Identity"],
+    [1,"The United Kingdom and the Palestine Question Before 1917","Ideological and Colonialist Path to Conquest"],
+    [1,"The United States and the Palestine Question Before 1944","From Heavenly Jerusalem to Earthly Jerusalem"],
+    [1,"The USSR and the Palestine Question, 1950–1991","Between Ideology and Realism"],
+    [1,"Yugoslavia and the Palestine Question","Non-Aligned Support, Eroded by Decline and Breakup"],
+    [2,"Criminal Law in Mandate Palestine","A Repressive System with a Long-Lasting Impact"],
+    [2,"Palestine Police During the British Mandate","Law Enforcement in Service of Zionist Goals"],
+    [2,"The Nakba","Stages of a Forced Displacement"],
+    [2,"The Deir Yasin Massacre, 9 April 1948","An Ominous Sign of Worse to Come"],
+    [2,"Lydda, 9-13 July 1948","A City-Wide Massacre Culminating in the Death March"],
+    [2,"Al-Dawayima, 29 October 1948","A Most Brutal Massacre Long Kept Under Wraps"],
+    [2,"Kafr Qasim, 29 October 1956","Israel’s Army Massacres Its Own Peaceful Citizens"],
+    [2,"1956 War","The Political Failure of the Tripartite Aggression"],
+    [2,"June 1967 War","A Watershed in the Arab-Israeli Conflict"],
+    [2,"Battle of al-Karama, 21 March 1968","A Triggering Moment For the Palestinian Resistance"],
+    [2,"October 1973 War","A Daring Arab Initiative Followed by Ambivalent Results"],
+    [2,"Lebanon War, 1982","A Setback for the PLO and for Israel's 'Grand Design'"],
+    [2,"Sabra and Shatila, 16-18 September 1982","A Massacre by Proxy"],
+    [2,"The War on Gaza, 2008–2009","Israel’s Strategic Quandary"],
+    [2,"The 2014 Gaza War","An Asymetric Draw"],
+    [2,"The May 2021 Gaza War","Against New Challenges, Israel’s Old Recipes"],
+    [2,"The Israeli Military","The Myth of “the Most Moral Army in the World”"],
+    [3,"Colonization and Dispossession","Zionism's Imagined Geography"],
+    [3,"World Zionist Organization","Setting the Stage for a Jewish State in Palestine"],
+    [3,"Great Palestinian Rebellion, 1936-1939","A Popular Uprising Facing a Ruthless Repression"],
+    [3,"The Declaration of the Establishment of the State of Israel, 14 May 1948","An Ambiguous Constitutional-Legal Status"],
+    [3,"Israel’s Appropriation of Palestinian Property","Cooking Up Laws for the Sake of Land Grab"],
+    [3,"Palestinians Under Military Rule in Israel, 1948-1966","Governing the Lives of a Confined Population"],
+    [3,"Present Absentees in Israel","Exiled in Their Own Homeland"],
+    [3,"Palestinian Citizenship in Israel","An Unwanted Minority Asserts Its Narrative and Identity"],
+    [3,"Palestinians in Israel’s “Mixed Cities”","Manufacturing Ghettoes, Erasing History"],
+    [3,"The Judaization of the Galilee","A Long-Lasting Strategy Faced by a Bulwark of Palestinian Tenacity"],
+    [3,"Sumud","Steadfastness as Everyday Resistance"],
+    [3,"Palestinian Political Prisoners in Israeli Jails","Large-Scale Incarceration and Resistance"],
+    [3,"Land Day, 30 March 1976","A Turning Point in the Defense of Palestinian Lands in Israel"],
+    [3,"Palestinian Youth in Conflict","A Childhood Denied"],
+    [3,"The First Intifada, 1987-1993","Exhilaration of Revolt, Promise of Freedom"],
+    [3,"Israel’s Basic Law on Human Dignity and Liberty, 1992","Jewish Identity at the Expense of Citizen Equality"],
+    [3,"The Second Intifada, 2000-2005","Mounting Confrontation, Shattered Aspirations"],
+    [3,"The October 2000 Events in Israel","The Violent Repression of a Palestinian Solidarity Outburst"],
+    [3,"Israel’s Gaza Redeployment, 2005","Exacerbating the Siege and Targeting the Land of the West Bank"],
+    [3,"The Separation Wall","Security, Grabbing Land, Strangling Palestinians"],
+    [3,"Israel’s Apartheid Regime","Entrenching Supremacism over the Palestinians"],
+    [3,"The Great March of Return","Peaceful Demonstrations, Bloody Crackdown"],
+    [3,"Israel's Nation-State Law, 2018","Enshrining Discrimination"],
+    [3,"The Village of al-Araqib","Rebuilding Home for the Hundredth Time and Beyond"],
+    [4,"Palestine Liberation Organization (I)","The Reemergence of the Palestinian National Movement"],
+    [4,"Palestine Liberation Organization (II)","From the Limelight to the Backstage"],
+    [4,"The Palestinian National Liberation Movement – Fatah (I)","1957-1990"],
+    [4,"The Palestinian National Liberation Movement – Fatah (II)","1990-present"],
+    [4,"The Popular Front for the Liberation of Palestine – PFLP","1967-present"],
+    [4,"The Democratic Front for the Liberation of Palestine – DFLP","1969-present"],
+    [4,"The Palestine Communist Party","1919–1948"],
+    [4,"The Palestinian Communist Movement","1948-present"],
+    [4,"The Palestinians and the Israeli Communist Party","1948-present"],
+    [4,"The Islamic Resistance Movement – Hamas","1987–present"],
+    [4,"The Islamic Jihad Movement in Palestine","1980–present"],
+    [4,"The Palestinian National Initiative Movement - Al-Mubadara","2002-present"],
+    [4,"The Palestinian National Movement and the Jewish Question (I)","Before the Nakba"],
+    [4,"The Palestinian National Movement and the Jewish Question (II)","After the Nakba"],
+    [5,"UNRWA","From Relief Provider to Vector of Identity"],
+    [5,"The Evolving Infrastructure of Palestinian Refugee Camps","Perpetuating the Temporary"],
+    [5,"UNRWA's Education System","A Palestinian-Shaped Undertaking"],
+    [5,"Palestinian Refugees in Lebanon","A Vulnerable Yet Vibrant Community"],
+    [5,"Palestinian Refugees in Syria","Fully Integrated, for Better and for Worse"],
+    [5,"Palestinians in Jordan, 1948-1967","The Making of the “Jordanians of Palestinian Origin”"],
+    [5,"Palestinians in Jordan Since 1967","A Never-Ending Normalization"],
+    [5,"Palestinian Refugees in the West Bank","Determined to Stay High on the National Agenda"],
+    [5,"Palestinian Refugees in the Gaza Strip, 1948-1967","The Political and Social Remodeling of a Cramped Palestinian Space"],
+    [5,"Palestinian Refugees in the Gaza Strip Since 1967","Incubators of Resistance"],
+    [5,"The March 1955 Outburst in the Gaza Strip","Thwarting Resettlement Schemes"],
+    [5,"Israel’s Policy toward Refugees in the Gaza Strip","A Site of Continual Displacement"],
+    [5,"Aida Refugee Camp","West Bank"],
+    [5,"Balata Refugee Camp","West Bank"],
+    [5,"Baqa‘a Refugee Camp","Jordan"],
+    [5,"Beddawi Refugee Camp","Lebanon"],
+    [5,"Burj al-Barajneh Refugee Camp","Lebanon"],
+    [5,"Dera‘a Refugee Camp","Syria"],
+    [5,"Dheisheh Refugee Camp","West Bank"],
+    [5,"Ein el Tal (Handarat) Refugee Camp","Syria"],
+    [5,"Fawwar Refugee Camp","West Bank"],
+    [5,"Homs (A'ideen) Refugee Camp","Syria"],
+    [5,"Husn (Martyr Azmi el-Mufti) Refugee Camp","Jordan"],
+    [5,"Husseiniyeh Refugee (Gathering) Camp","Syria"],
+    [5,"Jabal al-Hussein Refugee Camp","Jordan"],
+    [5,"Al-Jalazone Refugee Camp","West Bank"],
+    [5,"Jaramana Refugee Camp","Syria"],
+    [5,"Jerash Refugee Camp (Gaza Camp)","Jordan"],
+    [5,"Jalil (Wavel) Refugee Camp","Lebanon"],
+    [5,"Khan Dunoun Refugee Camp","Syria"],
+    [5,"Khan Eshieh Refugee Camp","Syria"],
+    [5,"Mar Elias Refugee Camp","Lebanon"],
+    [5,"Marka (Hittin) Refugee Camp","Jordan"],
+    [5,"Nahr el-Bared Refugee Camp","Lebanon"],
+    [5,"Al-Raml (Latakia) Refugee Camp","Syria"],
+    [5,"Rashidiyya Refugee Camp","Lebanon"],
+    [5,"Shatila Refugee Camp","Lebanon"],
+    [5,"Sayida Zeinab (Qabr Essit) Refugee Camp","Syria"],
+    [5,"Sbeineh Refugee Camp","Syria"],
+    [5,"Tal al-Za‘atar Refugee Camp","Lebanon"],
+    [5,"Talbieh Refugee Camp","Jordan"],
+    [5,"Wihdat Refugee Camp","Jordan"],
+    [5,"Yarmouk Refugee Camp","Syria"],
+    [5,"Zarqa Refugee Camp","Jordan"],
+    [5,"Palestinian Emigration (I)","1850s-1967"],
+    [5,"Palestinian Emigration (II)","1967-present"],
+    [5,"Palestinians in Chile","A Large Community, Fully Chilean, Fully Engaged for Palestine"],
+    [5,"Palestinians in Germany","From Melancholia to Anger"],
+    [5,"Palestinians in Peru","A Small, Dynamic Community with a 140-Year History"],
+    [5,"Palestinians in El Salvador","A Prosperous, yet Depoliticized Diaspora"],
+    [5,"Palestinians in Sweden","Engaged for Palestine beyond their Diverse Legal Statuses"],
+    [6,"The Palestine Exploration Fund","Philanthropy, Exploration and Imperial Scheming"],
+    [6,"Demography and the Palestine Question (II)","1948-2048"],
+    [6,"Public Contracts during the Mandate","Colonial Deals in Favor of Zionist Goals"],
+    [6,"Demography and the Palestine Question (I)","1850s-1948"],
+    [6,"The Algerians of Palestine","1830-1948"],
+    [6,"The Bosnians of Palestine","1881-present"],
+    [6,"Palestinian Informal Justice","Thriving in the Shadow of Colonialism"],
+    [6,"Arab Labor in Mandate Palestine","The Emergence of a Working Class"],
+    [6,"Palestinian Women in the Labor Market","A Burgeoning Workforce Curbed by Israel’s Colonialism"],
+    [6,"Palestinian Trade Unionism, 1920-1948","A Dynamic Movement Ripped Apart by the Nakba"],
+    [6,"Olive Oil Production in the Late Ottoman Rule","Embracing New Technology within a Deeply Rooted Tradition"],
+    [6,"Nablus Soap Production","The Decline of an Ancient Heritage"],
+    [6,"Urban Palestine","Divergent Trajectories of Spatial and Social Transformations"],
+    [6,"Palestinian-Israeli Protocol on Economic Relations","Perpetuating Israel’s Structural Dominance"],
+    [6,"Palestinian Labor in Israel","A Fluctuating Market Subject to Israel’s Interests"],
+    [6,"The Education of Palestinians in Israel","Struggling to Break Free from a System of Marginalization"],
+    [7,"Palestinian Culture and Expressions of Identity","1948-1993"],
+    [7,"The Palestinian Flag","A Symbol of Identity and Solidarity"],
+    [7,"Meanings of the Nakba","Transformations through Time and Place"],
+    [7,"Preservation of Heritage in Palestine","A Rising Awareness of an Imperiled Treasure"],
+    [7,"Architecture and Urban Planning in Palestine","Caught Between Domination, Devastation and Mismanagement"],
+    [7,"Palestinian Embroidery","A Rich and Diverse National Heritage"],
+    [7,"The Palestinian Novel","Literature of the Oppressed in a Dispersed Geography"],
+    [7,"The Palestinian Short Story","Exile, Sorrow, and Black Humor"],
+    [7,"Palestinian Visual Arts (I)","Beginners (1795-1955)"],
+    [7,"Palestinian Visual Arts (II)","Pathfinders (1955-1965)"],
+    [7,"Palestinian Visual Arts (III)","Explorers (1965-1995)"],
+    [7,"Palestinian Visual Arts (IV)","Present Tense: New Directions (1995-2016)"],
+    [7,"Exhibition-Making Practices, 1917-1993","Curating the National Identity"],
+    [7,"The Palestinian Poster","Popularizing National Landmarks and Symbols"],
+    [7,"Palestinian Photographers Before 1948","Documenting Life in a Time of Change"],
+    [7,"Palestinian Cinema","From Serving the Revolution to Creative Expression"],
+    [7,"Palestinian Theater","The Bumpy History of a Maturing Art"],
+    [7,"Palestinian Music","Blending Levantine Sounds and the Power of Poetry"],
+    [7,"Palestinian Music in Exile","Traditions and Resistance"],
+    [7,"The Palestine Radio, 1936-1948","The Contradictory Effects of a Government-Run Station"],
+    [7,"Jerusalem","Colonial Transformation of a Spiritual City"],
+    [7,"Muslim Pilgrimage to Jerusalem","The Religious-Political Ramifications of Israeli Occupation"],
+    [7,"Expressions of Cultural Life in Post-1948 Haifa","Toward an Autonomous Palestinian Field"]];
+
+  /* Placeholder images: the 13 Key Phases use the period photos of the overall chronology;
+     the others cycle through the same set and the home/hub photos (assets/web/highlights, 720 x 480) */
+  var POOL = 23;
+  var items = H.map(function (r, i) {
+    var img = r[0] === 0 ? i + 1 : 1 + ((i * 7) % POOL);
+    return { c: r[0], t: r[1], s: r[2], i: i, img: 'assets/web/highlights/hl-' + (img < 10 ? '0' : '') + img + '.jpg',
+             href: 'essay-page.html' };
+  });
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’'`]/g, ''); }
+  function mark(s) {
+    if (!q) return h(s);
+    var n = norm(s), at = n.indexOf(q);
+    if (at < 0) return h(s);
+    return h(s.slice(0, at)) + '<mark>' + h(s.slice(at, at + q.length)) + '</mark>' + h(s.slice(at + q.length));
+  }
+
+  /* ---------- State ---------- */
+  var cat = -1, sort = 'site', q = '';
+
+  function match(p) { return !q || norm(p.t).indexOf(q) > -1 || norm(p.s).indexOf(q) > -1; }
+  function sorted(list) {
+    if (sort === 'site') return list;
+    return list.slice().sort(function (a, b) {
+      var d = a.t.replace(/^(The|Al-|al-)\s*/, '').localeCompare(b.t.replace(/^(The|Al-|al-)\s*/, ''), 'en', { sensitivity: 'base' });
+      return sort === 'az' ? d : -d;
+    });
+  }
+
+  /* ---------- Categories: vertical tabs on desktop, chips on mobile ---------- */
+  var catNav = $('#cats');
+  var catOpts = [{ label: 'All', i: -1 }].concat(CATS.map(function (c, i) { return { label: c, i: i }; }));
+  catNav.innerHTML = catOpts.map(function (o) {
+    return '<button class="vtab" type="button" role="tab" data-cat="' + o.i + '"><span>' + h(o.label) + '</span><span class="vtab__n"></span></button>';
+  }).join('');
+  catNav.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.vtab');
+    if (!b) return;
+    setCat(parseInt(b.getAttribute('data-cat'), 10));
+  });
+  function setCat(c) {
+    cat = c;
+    render();
+    var list = $('.cats-layout');
+    var top = list.getBoundingClientRect().top + window.scrollY - $('.hdr').offsetHeight - $('.bar').offsetHeight;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  $('#q').addEventListener('input', function () { q = norm(this.value.trim()); render(); });
+
+  /* ---------- Rendering ---------- */
+  function card(p, showCat) {
+    return '<a class="hcard" href="' + p.href + '"><span class="hcard__txt">' +
+      (showCat ? '<span class="hcard__cat">' + h(CATS[p.c]) + '</span>' : '') +
+      '<span class="hcard__t">' + mark(p.t) + '</span>' +
+      '<span class="hcard__s">' + mark(p.s) + '</span></span>' +
+      '<span class="hcard__img"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"></span></a>';
+  }
+
+  function render() {
+    var hits = items.filter(match);
+    /* Counts follow the search, so each category shows how many results it holds */
+    catNav.querySelectorAll('.vtab').forEach(function (b) {
+      var c = parseInt(b.getAttribute('data-cat'), 10);
+      var n = c < 0 ? hits.length : hits.filter(function (p) { return p.c === c; }).length;
+      b.querySelector('.vtab__n').textContent = n;
+      b.classList.toggle('is-empty', n === 0);
+      b.setAttribute('aria-selected', String(c === cat));
+    });
+    var shown = cat < 0 ? hits : hits.filter(function (p) { return p.c === cat; });
+    $('#count').innerHTML = '<b>' + shown.length + '</b> ' + (shown.length === 1 ? 'essay' : 'essays');
+
+    var out;
+    if (!shown.length) {
+      out = '<p class="empty">No essays match' + (cat >= 0 ? ' in this category' : '') + '.</p>';
+    } else if (sort === 'site') {
+      /* One section per category, with its title; a filtered category keeps its title too */
+      out = CATS.map(function (name, c) {
+        var list = shown.filter(function (p) { return p.c === c; });
+        if (!list.length) return '';
+        return '<section class="sec" aria-labelledby="sec-' + c + '"><div class="sec__h"><h2 id="sec-' + c + '">' + h(name) + '</h2>' + '</div>' +
+          '<div class="hgrid">' + list.map(function (p) { return card(p, false); }).join('') + '</div></section>';
+      }).join('');
+    } else {
+      /* A single category, or All sorted A–Z: one grid; in All the category is shown on each card */
+      out = '<div class="hgrid">' + sorted(shown).map(function (p) { return card(p, cat < 0); }).join('') + '</div>';
+    }
+    $('#list').innerHTML = out;
+  }
+
+  render();
+})();
+</script>
+<script>
+  /* Mobile toolbar: search and view options open as rows under the buttons, as in the overall chronology */
+  (function () {
+    var bar = document.querySelector('.bar');
+    function bindTool(btnId, cls, focusId) {
+      var b = document.getElementById(btnId);
+      b.addEventListener('click', function () {
+        var open = !bar.classList.contains(cls);
+        bar.classList.toggle(cls, open);
+        b.setAttribute('aria-expanded', String(open));
+        if (open && focusId) document.getElementById(focusId).focus();
+      });
+    }
+    bindTool('m-search', 'is-search-open', 'q');
+  })();
+</script>
+<script src="assets/web/site-header.js"></script>
+</body>
+</html>

@@ -35,7 +35,7 @@ Prototype: [home.html](home.html)
 
 **Featured**
 - All featured images use the same 3:2 crop, so the column looks even instead of mixing tall and wide images.
-- The "Highlight" and "Biography" labels use the site's font (Suisse). On the live site they show in Times because a font file is missing.
+- The "Essay" and "Biography" labels use the site's font (Suisse). On the live site they show in Times because a font file is missing.
 
 **Event panel**
 - The panel closes when you click anywhere outside it, as well as with Close or the Escape key.
@@ -44,7 +44,7 @@ Prototype: [home.html](home.html)
 **Hover and click**
 - The whole row or card is clickable, not only the text. This also makes items easier to tap on mobile.
 - Hovering a section or event highlights the row in light green and shows an arrow.
-- Hovering a featured item shows "Read highlight →" or "Read biography →".
+- Hovering a featured item shows "Read essay →" or "Read biography →".
 - Images in Featured and It happened today zoom in slightly on hover.
 
 **Mobile**
@@ -126,8 +126,8 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 
 - [thematic-example-long.html](https://giorgiouboldi.github.io/palquest-review/thematic-example-long.html) ("Regulating Palestinian Land")
 - [thematic-example-short.html](https://giorgiouboldi.github.io/palquest-review/thematic-example-short.html) ("Military Operations and Zionist Ethnic Cleansing")
-- Header as previously developed. The highlights, since there were many, have been moved.
-- Related Highlights: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every highlight fits, for example when there is only one.
+- Header as previously developed. The essays, since there were many, have been moved.
+- Related Essays: on the short page these are a single horizontal row with the arrows aligned to the right of the heading. The row has a light white fade on its right edge to show there is more to scroll. The scrollbar is hidden, and the fade and arrows disappear when every essay fits, for example when there is only one.
 - The year axis is designed like in the other timelines. It could be interesting to understand if it can be rescaled to be from the oldest to the newest date of the timeline, in order to better visualize the events.
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
 
@@ -169,7 +169,7 @@ Two versions, both with Edward W. Said as the example person. **The second versi
 **Version 2 (preferred): timeline in the sidebar**
 
 **Desktop**
-- The person's timeline is a list in the right sidebar, under "Edward W. Said's Timeline", above Related Highlights and Related Biographies.
+- The person's timeline is a list in the right sidebar, under "Edward W. Said's Timeline", above Related Essays and Related Biographies.
 - The list shows the first five events, and a button under it reveals the rest.
 - Dates use short month names ("1935, Nov 1", "1967, Jun 5") and stay on one line, so every title starts at the same position.
 - Overall chronology events in the list are buttons that open the event panel. The person's own events are plain items.
@@ -229,3 +229,18 @@ Prototypes:
 
 **Mobile**
 - As on the biography page, the sidebar becomes two bars pinned to the bottom: "Village data" or "Camp data", and "Related content", without counts. Each opens like an accordion; only one is open at a time.
+
+## Essays (desktop and mobile)
+
+Prototypes: [essays.html](essays.html), [essay-page.html](essay-page.html)
+
+- **Name:** the section formerly called "Highlights" is renamed "Essays", which says more plainly what it holds. Other names considered: Overviews, Introductions, Key Phases / Periods, Narratives, Perspectives.
+- **Design:** the list and the essay page follow the live layout. The one real difference is on mobile, where the related events and related content sit in drawers pinned to the bottom of the screen.
+
+## Documents (desktop and mobile)
+
+Prototypes: [documents.html](documents.html), [historic-text-page.html](historic-text-page.html) (Balfour Declaration), [media-page.html](media-page.html) (Ottoman Empire - Administrative Division)
+
+- The section stays more or less the same as on the live site: one list with the types as filters on the left and the sorting kept, and document pages with the information on the left and the document on the right.
+- **Improved:** the viewer for documents and maps (zoom, drag, full screen, keyboard) with the transcript set as a printed sheet beside it, and the view options for texts (a language label on every text) and maps (a three-column grid with the author, and a height limit for tall maps).
+- Documents is now linked from the side menu and the home page, and the related texts, maps and photographs on other pages open these templates.

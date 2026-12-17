@@ -250,6 +250,25 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
   </div>
   <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><a class="menu__item" href="chronologies.html">Chronologies</a></li>
+      <li><a class="menu__item" href="essays.html">Essays</a></li>
+      <li><a class="menu__item" href="biographies.html">Biographies</a></li>
+      <li><a class="menu__item" href="places.html">Places</a></li>
+      <li><a class="menu__item" href="documents.html">Documents</a></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
 
 <main class="wrap">
   <a class="back" href="biographies.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Biographies</a>
@@ -330,23 +349,23 @@ a.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-u
       </section>
       <div class="side__rel side__drawer" id="side-rel">
       <section>
-        <h2>Related Highlights</h2>
-        <a class="card" href="#">
+        <h2>Related Essays</h2>
+        <a class="card" href="essay-page.html">
           <img class="card__img" src="assets/thematic/Olmert_Bush_Habbas_in_Annapolis_Conference_1600_x_1143.jpg" alt="">
           <span class="card__t">Palestinian Declaration of Independence, 15 November 1988<span class="card__s">Historic Undertakings For the Sake of Statehood</span></span>
         </a>
       </section>
       <section>
         <h2>Related Biographies</h2>
-        <a class="person" href="#">
+        <a class="person" href="biography-page.html">
           <img class="person__img" src="assets/biographies/ibrahim_abu_lughod.jpg" alt="">
           <span><span class="person__y">1929 – 2001</span><span class="person__n">Ibrahim Abu-Lughod</span><span class="person__c">Academia</span></span>
         </a>
-        <a class="person" href="#">
+        <a class="person" href="biography-page.html">
           <img class="person__img" src="assets/biographies/Ibrahim_Tuqan.jpg" alt="">
           <span><span class="person__y">1932 – 2009</span><span class="person__n">Shafiq al-Hout</span><span class="person__c">Politics and Media</span></span>
         </a>
-        <a class="person" href="#">
+        <a class="person" href="biography-page.html">
           <img class="person__img" src="assets/biographies/Mahmoud_Darwish.jpg" alt="">
           <span><span class="person__y">1941 – 2008</span><span class="person__n">Mahmoud Darwish</span><span class="person__c">Arts and Literature</span></span>
         </a>

@@ -296,7 +296,7 @@
 
     var kind = V ? '<span class="dot" aria-hidden="true"></span>Village' : '<span class="dot dot--' + p.status + '" aria-hidden="true"></span>' + (p.status === 'active' ? 'Active' : 'Dismantled') + ' refugee camp';
     $('pp-body').innerHTML = (V ? villageBody(p) : campBody(p, kind)) +
-      '<div class="pp__act"><a class="ev-open" href="' + '#' + '">Open ' + (V ? 'village' : 'camp') + ' page ' + ARROW + '</a></div>';
+      '<div class="pp__act"><a class="ev-open" href="' + (V ? 'places-village-page.html' : 'places-camp-page.html') + '">Open ' + (V ? 'village' : 'camp') + ' page ' + ARROW + '</a></div>';
     if (state.mode === 'map') showOnMap(p, true);
 
     panel.classList.add('is-open'); panel.setAttribute('aria-hidden', 'false');

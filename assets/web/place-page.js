@@ -8,7 +8,7 @@
   /* Image placeholders: <div class="ph" data-label="..."></div>, and <div class="photos" data-n="10"></div> */
   document.querySelectorAll('.photos[data-n]').forEach(function (g) {
     for (var i = 0; i < +g.dataset.n; i++) {
-      var a = document.createElement('a'); a.href = '#'; a.className = 'ph'; a.setAttribute('aria-label', 'Photograph ' + (i + 1));
+      var a = document.createElement('a'); a.href = 'media-page.html'; a.className = 'ph'; a.setAttribute('aria-label', 'Photograph ' + (i + 1));
       g.appendChild(a);
     }
   });

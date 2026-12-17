@@ -67,7 +67,7 @@ body:not(.is-grid) .vtabs { display: none; }
 body.is-grid #cat-group { display: none; }
 .vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0 0; }
 .vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease); }
-.vtab__n { flex: none; font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.vtab__n { flex: none; font-family: var(--f-text); font-size: 16px; font-weight: 400; line-height: 20px; color: var(--grey); font-variant-numeric: normal; font-feature-settings: normal; }
 .vtab:hover, .vtab:hover .vtab__n { color: var(--hl); }
 .vtab[aria-selected="true"], .vtab[aria-selected="true"] .vtab__n { color: var(--ink); }
 
@@ -186,11 +186,11 @@ body.is-grid #cat-group { display: none; }
   <nav class="menu__nav" aria-label="Main navigation">
     <ul>
       <li><span class="menu__item">Search</span></li>
-      <li><span class="menu__item">Chronologies</span></li>
-      <li><span class="menu__item">Highlights</span></li>
-      <li><span class="menu__item">Biographies</span></li>
-      <li><span class="menu__item">Places</span></li>
-      <li><span class="menu__item">Documents</span></li>
+      <li><a class="menu__item" href="chronologies.html">Chronologies</a></li>
+      <li><a class="menu__item" href="essays.html">Essays</a></li>
+      <li><a class="menu__item" href="biographies.html" aria-current="page">Biographies</a></li>
+      <li><a class="menu__item" href="places.html">Places</a></li>
+      <li><a class="menu__item" href="documents.html">Documents</a></li>
       <li><span class="menu__item">About</span></li>
     </ul>
   </nav>
@@ -637,7 +637,7 @@ body.is-grid #cat-group { display: none; }
   function timelineRow(p) {
     var a = pos(p.from), b = pos(p.to);
     var thumb = p.img ? '<img src="' + p.img + '" alt="">' : h(initials(p.n));
-    return '<a class="tl" href="#">' +
+    return '<a class="tl" href="biography-page.html">' +
       '<span class="tl__track"><i style="left:' + (a * 100).toFixed(3) + '%;width:' + (Math.max(0.004, b - a) * 100).toFixed(3) + '%"></i></span>' +
       '<span class="tl__lead"><span class="tl__thumb">' + thumb + '</span>' +
       '<span class="tl__y">' + h(p.y) + '</span>' +
@@ -648,7 +648,7 @@ body.is-grid #cat-group { display: none; }
     var media = p.img
       ? '<img src="' + p.img + '" alt="">'
       : '<span aria-hidden="true">' + h(initials(p.n)) + '</span>';
-    return '<a class="gcard" href="#"><span class="gcard__img">' + media + (p.nw ? '<span class="badge">Newly added</span>' : '') + '</span>' +
+    return '<a class="gcard" href="biography-page.html"><span class="gcard__img">' + media + (p.nw ? '<span class="badge">Newly added</span>' : '') + '</span>' +
       '<span class="gcard__n">' + h(p.n) + '</span><span class="gcard__y">' + h(p.y) + '</span></a>';
   }
 

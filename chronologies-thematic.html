@@ -55,7 +55,7 @@ button, input, select { font: inherit; color: inherit; }
 /* ---------- Page head ---------- */
 .head { margin: 0; padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
 .head .crumb { grid-column: 1 / -1; }
-.crumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--grey); margin: 0 0 12px; }
+.crumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); margin: 0 0 12px; }
 .crumb a { text-decoration: none; transition: color .2s var(--ease); }
 .crumb a:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
 .head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -.01em; }
@@ -362,7 +362,7 @@ body.is-grid #cat-group { display: none; }
 .cats-layout .list { margin: 0; }
 .vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0 0; }
 .vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease); }
-.vtab__n { flex: none; font-size: 16px; font-weight: 450; line-height: 20px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.vtab__n { flex: none; font-family: var(--f-text); font-size: 16px; font-weight: 400; line-height: 20px; color: var(--grey); font-variant-numeric: normal; font-feature-settings: normal; }
 .vtab:hover { color: var(--hl); }
 .vtab:hover .vtab__n { color: var(--hl); }
 .vtab[aria-selected="true"] { color: var(--ink); }
@@ -509,11 +509,11 @@ body.is-grid #cat-group { display: none; }
   <nav class="menu__nav" aria-label="Main navigation">
     <ul>
       <li><span class="menu__item">Search</span></li>
-      <li><span class="menu__item">Chronologies</span></li>
-      <li><span class="menu__item">Highlights</span></li>
-      <li><span class="menu__item">Biographies</span></li>
-      <li><span class="menu__item">Places</span></li>
-      <li><span class="menu__item">Documents</span></li>
+      <li><a class="menu__item" href="chronologies.html">Chronologies</a></li>
+      <li><a class="menu__item" href="essays.html">Essays</a></li>
+      <li><a class="menu__item" href="biographies.html">Biographies</a></li>
+      <li><a class="menu__item" href="places.html">Places</a></li>
+      <li><a class="menu__item" href="documents.html">Documents</a></li>
       <li><span class="menu__item">About</span></li>
     </ul>
   </nav>
@@ -581,7 +581,7 @@ body.is-grid #cat-group { display: none; }
     <h3>Related Events</h3>
     <div id="evp-related"></div>
     <div id="evp-thematic"></div>
-    <h3>Related Highlights</h3>
+    <h3>Related Essays</h3>
     <div id="evp-highlights"></div>
     <div id="evp-extra"></div>
   </div>
@@ -689,7 +689,7 @@ body.is-grid #cat-group { display: none; }
     if (mode === 'timeline') {
       list.innerHTML = themes.filter(function (t) { return !gridCat || t.cat === gridCat; }).map(function (t) {
         var a = pos(t.from), b = pos(t.to);
-        return '<a class="tl" href="#"><span class="tl__head"><span class="tl__track"><i style="left:' + (a * 100).toFixed(3) + '%;width:' + (Math.max(0.004, b - a) * 100).toFixed(3) + '%"></i></span>' +
+        return '<a class="tl" href="thematic-example-long.html"><span class="tl__head"><span class="tl__track"><i style="left:' + (a * 100).toFixed(3) + '%;width:' + (Math.max(0.004, b - a) * 100).toFixed(3) + '%"></i></span>' +
           '<span class="tl__lead"><span class="tl__thumb"><img src="' + t.img + '" alt=""></span>' +
           '<span class="tl__y">' + h(t.years) + '</span><span class="tl__txt"><span class="tl__name">' + h(t.name) + '</span><span class="tl__cat">' + h(t.cat) + '</span></span></span></span></a>';
       }).join('');
@@ -744,7 +744,7 @@ body.is-grid #cat-group { display: none; }
   var mode = 'timeline';
   function gridView() {
     var cards = themes.filter(function (t) { return !gridCat || t.cat === gridCat; }).map(function (t) {
-      return '<a class="gcard" href="#"><span class="gcard__txt"><span class="gcard__t">' + h(t.name) + '</span><span class="gcard__y">' + h(t.years) + '</span></span>' +
+      return '<a class="gcard" href="thematic-example-long.html"><span class="gcard__txt"><span class="gcard__t">' + h(t.name) + '</span><span class="gcard__y">' + h(t.years) + '</span></span>' +
         '<img src="' + t.img + '" alt=""></a>';
     }).join('');
     return '<div class="ggrid">' + cards + '</div>';
@@ -778,20 +778,20 @@ body.is-grid #cat-group { display: none; }
       return '<a class="rel rel--ic" href="#" data-event="' + r.ev.id + '"><span class="rel__ic">' + r.icon + '</span><span><span class="rel__d">' + h(r.ev.date) + '</span><span class="rel__t">' + h(r.ev.title) + '</span></span></a>';
     }).join('');
     $('#evp-thematic').innerHTML = '<h3>Related Thematic Chronologies</h3>' +
-      '<a class="thm" href="#"><img src="' + PLACEHOLDER_IMG + '" alt=""><span class="evp__y">1915–1954</span><span class="evp__t">Placeholder thematic chronology title</span></a>';
+      '<a class="thm" href="thematic-example-long.html"><img src="' + PLACEHOLDER_IMG + '" alt=""><span class="evp__y">1915–1954</span><span class="evp__t">Placeholder thematic chronology title</span></a>';
     $('#evp-highlights').innerHTML = highlights.map(function (x) {
-      return '<a class="hl" href="#"><img src="' + x.img + '" alt=""><span><span class="hl__t">' + h(x.t) + '</span><span class="hl__s">' + h(x.s) + '</span></span></a>';
+      return '<a class="hl" href="essay-page.html"><img src="' + x.img + '" alt=""><span><span class="hl__t">' + h(x.t) + '</span><span class="hl__s">' + h(x.s) + '</span></span></a>';
     }).join('');
     var row = function (img, year, title, sub) {
-      return '<a class="evp__row" href="#">' + (img ? '<img src="' + img + '" alt="">' : '<span></span>') +
+      return '<a class="evp__row" href="media-page.html">' + (img ? '<img src="' + img + '" alt="">' : '<span></span>') +
         '<span>' + (year ? '<span class="evp__y">' + h(year) + '</span>' : '') + '<span class="evp__t">' + h(title) + '</span>' +
         (sub ? '<span class="evp__sub">' + h(sub) + '</span>' : '') + '</span></a>';
     };
     var txt = function (year, title) {
-      return '<a class="evp__txt" href="#"><span class="evp__y">' + h(year) + '</span><span class="evp__t">' + h(title) + '</span></a>';
+      return '<a class="evp__txt" href="historic-text-page.html"><span class="evp__y">' + h(year) + '</span><span class="evp__t">' + h(title) + '</span></a>';
     };
     var place = function (cat, name, where) {
-      return '<a class="evp__place" href="#"><span class="evp__cat">' + h(cat) + '</span><span><span class="evp__t">' + h(name) + '</span><span class="evp__sub">' + h(where) + '</span></span></a>';
+      return '<a class="evp__place" href="' + (cat === 'Camp' ? 'places-camp-page.html' : 'places-village-page.html') + '"><span class="evp__cat">' + h(cat) + '</span><span><span class="evp__t">' + h(name) + '</span><span class="evp__sub">' + h(where) + '</span></span></a>';
     };
     $('#evp-extra').innerHTML =
       '<h3>Related Places</h3>' +

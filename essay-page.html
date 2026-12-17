@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIII. Palestinian Defeat, Divisions and Survival | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #06281e; --grey: #a8a39f; --rule: #dbdbdb;
+  --hl: #4ca487; --soft: #e6f2ec; --light: #c7d7cd;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 70px;
+  --edge: max(16px, calc((100% - 1296px) / 2));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 20px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.wrap { padding: 0 var(--edge); }
+
+/* Back link */
+.back { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; font-size: 16px; text-decoration: none; }
+.back svg { width: 18px; height: 18px; }
+.back:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Head: as on the live page. Back link, title and years on the left, the picture top right,
+   its caption right-aligned beside it at the bottom, then a full-width rule */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 725px); column-gap: 16px; margin-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.head__main { display: flex; flex-direction: column; min-width: 0; }
+.head .back { margin-top: 8px; }
+.head h1 { margin: 28px 0 0; font-family: var(--f-display); font-weight: 400; font-size: 64px; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+.years { margin: 16px 0 0; font-size: 26px; line-height: 32px; font-weight: 450; }
+.cap { margin: auto 0 0; padding-top: 32px; max-width: 440px; align-self: flex-end; text-align: right; font-size: 13px; line-height: 17px; }
+.cap__t { display: block; }
+.cap__src { display: block; color: var(--grey); }
+.hero { margin: 0; }
+.hero img { width: 100%; height: auto; }
+
+/* Body */
+.body { display: grid; grid-template-columns: 705px 151px minmax(0, 1fr); padding-top: 32px; padding-bottom: 40px; }
+.text { width: 705px; max-width: 100%; justify-self: start; }
+.text p { margin: 0 0 22px; font-size: 20px; line-height: 32px; }
+.text h2 { margin: 40px 0 12px; font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 32px; }
+.text ul { margin: 0 0 22px; padding-left: 20px; font-size: 16px; line-height: 26px; }
+.text li + li { margin-top: 6px; }
+.author { font-size: 16px; line-height: 20px; margin: 32px 0 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.author a { display: inline-block; margin-top: 4px; font-size: 16px; }
+.author a:hover { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tagged names in the text: people, places, organizations and named events */
+.tag { display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; line-height: inherit; color: inherit; cursor: pointer; text-align: inherit;
+  text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--hl); transition: color .2s var(--ease), background-color .2s var(--ease); }
+.tag:hover, .tag[aria-expanded="true"] { color: var(--hl); text-decoration-style: solid; }
+.tag[aria-expanded="true"] { background: var(--soft); }
+.pop { position: absolute; z-index: 35; width: 300px; max-width: calc(100vw - 32px); padding: 14px 16px 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 10px 30px rgba(6, 25, 18, .14); font-size: 15px; line-height: 20px;
+  opacity: 0; transform: translateY(-4px); visibility: hidden; transition: opacity .15s, transform .2s var(--ease), visibility 0s .2s; }
+.pop.is-open { opacity: 1; transform: none; visibility: visible; transition: opacity .15s, transform .2s var(--ease); }
+.pop__type { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; text-transform: uppercase; letter-spacing: .04em; color: #6b7a73; }
+.pop__type svg { width: 14px; height: 14px; }
+.pop__name { margin: 6px 0 0; font-size: 18px; line-height: 22px; font-weight: 500; }
+.pop__alt { margin: 2px 0 0; color: #6b7a73; }
+.pop__ar { margin: 8px 0 0; font-family: var(--f-display); font-size: 22px; line-height: 28px; direction: rtl; text-align: right; }
+.pop__desc { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+.pop__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.pop__go:hover { color: var(--hl); }
+.pop__close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; cursor: pointer; }
+.pop__close:hover { background: var(--soft); }
+.pop__close svg { width: 14px; height: 14px; }
+
+/* Sidebar, as on the biography page */
+.rail { position: relative; }
+.rail__btn { position: absolute; top: 2px; right: 0; width: 22px; height: 22px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rail__btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.side { padding-left: 13px; border-left: 1px solid var(--rule); }
+.side h2 { margin: 0 0 14px; font-size: 18px; line-height: 24px; font-weight: 500; }
+.side section { margin-bottom: 40px; }
+.card { display: grid; grid-template-columns: 103px minmax(0, 1fr); column-gap: 14px; text-decoration: none; padding: 10px 0; border-top: 1px solid var(--rule); }
+.card:first-of-type { border-top: 0; }
+.card__img { display: block; width: 103px; height: 68px; object-fit: cover; background: var(--soft); }
+.card__y { display: block; color: var(--grey); font-size: 16px; font-weight: 450; line-height: 20px; margin-bottom: 2px; }
+.card__t { font-size: 16px; line-height: 20px; }
+.card__s { display: block; color: var(--grey); font-size: 14px; line-height: 18px; margin-top: 4px; }
+.person { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; text-decoration: none; padding: 12px 0; border-top: 1px solid var(--rule); }
+.person:first-of-type { border-top: 0; }
+.person__img { display: block; width: 64px; height: 64px; object-fit: cover; object-position: top; background: var(--soft); }
+.person__y { display: block; color: var(--grey); font-size: 16px; font-weight: 450; line-height: 20px; }
+.person__n { display: block; font-size: 16px; line-height: 20px; margin-top: 2px; }
+.person__c { display: block; color: var(--grey); font-size: 14px; line-height: 18px; margin-top: 2px; }
+.card:hover .card__t, .person:hover .person__n, .doc:hover .doc__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+/* Related texts: year and title rows, like the documents list */
+.doc-list { border-top: 1px solid var(--rule); }
+.doc { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 15px; line-height: 20px; }
+.doc__y { color: var(--grey); font-size: 16px; font-weight: 450; }
+.doc:hover { background: var(--soft); }
+
+/* Related events: buttons that open the event panel */
+.rel-events h2 { margin-bottom: 8px; }
+.ev-list { border-top: 1px solid var(--rule); }
+.ev-item { display: grid; grid-template-columns: 128px minmax(0, 1fr) 14px; column-gap: 12px; align-items: baseline; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; cursor: pointer; font-size: 15px; line-height: 20px; transition: background-color .2s var(--ease); }
+.ev-date { color: var(--grey); font-size: 16px; font-weight: 450; line-height: 20px; white-space: nowrap; }
+.ev-mark { width: 14px; height: 14px; align-self: center; opacity: .7; transition: transform .25s var(--ease); }
+.ev-item:hover { background: var(--soft); }
+.ev-item:hover .ev-title { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+.ev-item:hover .ev-mark { transform: translateX(3px); opacity: 1; }
+
+.body.is-collapsed { grid-template-columns: minmax(0, 1fr) 0 0; }
+.body.is-collapsed .side { display: none; }
+.body.is-collapsed .text { justify-self: center; }
+.body.is-collapsed .rail__btn svg { transform: rotate(180deg); }
+
+/* ---------- Event panel (as on the biography page and home) ---------- */
+.scrim { position: fixed; inset: 0; z-index: 55; background: transparent; visibility: hidden; }
+.scrim.is-open { visibility: visible; }
+.panel { position: fixed; top: 0; right: 0; height: 100dvh; width: min(680px, 100%); background: var(--paper); z-index: 60; box-shadow: -16px 0 36px rgba(6, 40, 30, .12); transform: translateX(100%); transition: transform .4s var(--ease), visibility 0s .4s; overflow: auto; overscroll-behavior: contain; visibility: hidden; }
+.panel.is-open { transform: none; visibility: visible; transition: transform .4s var(--ease); }
+.panel__in { padding: 20px 32px 48px; }
+.panel__top { display: flex; justify-content: flex-end; align-items: center; height: 72px; margin: -20px -32px 0; padding: 0 32px; border-bottom: 1px solid var(--rule); }
+.panel__close { background: none; border: 0; font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; cursor: pointer; padding: 4px 0; transition: color .2s var(--ease); }
+.panel__close:hover { color: var(--hl); }
+.evp__date { font-size: 16px; font-weight: 450; line-height: 20px; color: #0f2a20; margin: 20px 0 0; }
+.evp h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.12; margin: 6px 0 0; text-wrap: balance; }
+.meta { margin: 36px 0 0; border-top: 1px solid var(--rule); }
+.meta div { display: grid; grid-template-columns: 160px minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.meta dt { color: #6b7a73; padding-right: 12px; }
+.meta dd { margin: 0; }
+.evp__text { margin: 32px 0 0; font-size: 17px; line-height: 1.55; max-width: 62ch; }
+.evp__text p { margin: 0 0 1em; }
+.ev-open { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; padding: 14px 20px; background: var(--ink); color: #fff; border-radius: 4px; text-decoration: none; font-size: 16px; transition: background .2s; }
+.ev-open svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.ev-open:hover, .ev-open:focus-visible { background: var(--hl); }
+.ev-open:hover svg, .ev-open:focus-visible svg { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Tablet: narrower text column ---------- */
+@media (max-width: 1200px) and (min-width: 961px) {
+  .body { grid-template-columns: minmax(0, 1fr) 48px 320px; }
+  .text { width: auto; }
+  .head { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); }
+  .head h1 { font-size: 48px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --edge: 16px; }
+  .head { grid-template-columns: 1fr; margin-top: 20px; }
+  .head__main { display: contents; }
+  .head .back { order: 1; margin-top: 16px; }
+  .head h1 { order: 2; font-size: 36px; margin-top: 20px; }
+  .years { order: 3; font-size: 20px; line-height: 26px; }
+  .hero { order: 4; margin-top: 24px; }
+  .cap { order: 5; align-self: stretch; text-align: left; max-width: none; padding-top: 8px; }
+  .years { font-size: 20px; line-height: 26px; }
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .text { width: auto; justify-self: stretch; }
+  .rail { display: none; }
+  .text p { font-size: 17px; line-height: 27px; }
+  .text .tag { text-underline-offset: 4px; }
+  .ev-open { width: 100%; justify-content: center; }
+  .panel__in { padding: 20px 16px 48px; }
+  .panel__top { height: 60px; margin: -20px -16px 0; padding: 0 16px; }
+  .meta div { grid-template-columns: 120px minmax(0, 1fr); }
+}
+
+/* ---------- Mobile: two drawers pinned to the bottom (related events, related content) ---------- */
+.side__bar, .rel-scrim { display: none; }
+@media (max-width: 960px) {
+  main.wrap { padding-bottom: 124px; }
+  .body { padding-bottom: 0; }
+  .side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 0; border-left: 0; background: var(--paper); border-top: 1px solid var(--rule); box-shadow: 0 -8px 24px rgba(6, 40, 30, .08); display: flex; flex-direction: column; }
+  .side__bar, .side__drawers { display: contents; }
+  .side__tab { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 16px; border: 0; background: var(--paper); text-align: left; cursor: pointer; }
+  .side__tab[data-drawer="events"] { order: 1; }
+  #rel-events { order: 2; }
+  .side__tab[data-drawer="related"] { order: 3; border-top: 1px solid var(--rule); padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  #side-rel { order: 4; }
+  .side__tab[aria-expanded="true"] { background: var(--soft); }
+  .side__label { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+  .side__title { display: block; font-size: 16px; line-height: 20px; font-weight: 500; }
+  .side__count { color: #6b7a73; font-size: 14px; line-height: 18px; }
+  .side__tab svg { width: 18px; height: 18px; flex: none; transition: transform .3s var(--ease); }
+  .side__tab[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .side__drawer { display: none; max-height: min(62dvh, 560px); overflow: auto; overscroll-behavior: contain; padding: 0 16px 16px; border-top: 1px solid var(--rule); }
+  .side[data-open="events"] #rel-events, .side[data-open="related"] #side-rel { display: block; }
+  .side__rel > section > h2 { margin: 16px 0 10px; }
+  #rel-events > h2 { display: none; }
+  #rel-events .ev-list { border-top: 0; }
+  .ev-item { grid-template-columns: 112px minmax(0, 1fr) 14px; }
+  .side__rel section { margin: 0 0 8px; }
+  .side__rel section + section { margin-top: 20px; }
+  .rel-scrim { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(4, 22, 16, .35); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .rel-scrim.is-open { opacity: 1; visibility: visible; transition: opacity .3s; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><a class="menu__item" href="chronologies.html">Chronologies</a></li>
+      <li><a class="menu__item" href="essays.html">Essays</a></li>
+      <li><a class="menu__item" href="biographies.html">Biographies</a></li>
+      <li><a class="menu__item" href="places.html">Places</a></li>
+      <li><a class="menu__item" href="documents.html">Documents</a></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+<main class="wrap">
+  <section class="head">
+    <div class="head__main">
+      <a class="back" href="essays.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Essays</a>
+      <h1>VIII. Palestinian Defeat, Divisions and Survival</h1>
+      <p class="years">1982–1987</p>
+      <p class="cap" id="hero-cap">
+        <span class="cap__t">The 18th Session of the Palestine National Council</span>
+        Participants in the 18th Session of the Palestine National Council, held in Algiers in April 1987.<br>
+        Algiers (25 April 1987)
+        <span class="cap__src">The Palestinian Museum Digital Archive, Palestine Red Crescent Society (PRCS) Collection</span>
+      </p>
+    </div>
+    <figure class="hero">
+      <img src="assets/web/periods/period-8.jpg" alt="Participants in the 18th Session of the Palestine National Council, Algiers, April 1987" aria-describedby="hero-cap">
+    </figure>
+  </section>
+
+  <div class="body">
+    <article class="text" id="text">
+      <p>During the period 1982–87, the <button class="tag" type="button" aria-expanded="false">Palestine Liberation Organization</button> (PLO) lost its base in <button class="tag" type="button" aria-expanded="false">Lebanon</button> as a result of Israel’s invasion of this country in 1982. This was followed by a scission within <button class="tag" type="button" aria-expanded="false">Fatah</button>, dissensions among organizations within the PLO, and a strategic shift by PLO Chairman <button class="tag" type="button" aria-expanded="false">Yasir Arafat</button> in the direction of a negotiated settlement to the Palestinian-Israeli conflict and a return to coordination with <button class="tag" type="button" aria-expanded="false">Egypt</button> and <button class="tag" type="button" aria-expanded="false">Jordan</button>. This policy did not lead to significant progress in the peace process, and Israel appeared in a strong position, both at the strategic regional level, and insofar as its settlement activity in the occupied territories was concerned. By 1987, the main Palestinian organizations (except those dependent on <button class="tag" type="button" aria-expanded="false">Syria</button>) had reconciled, while the fire was smoldering under the ashes in the occupied territories, on the eve of the outbreak of the <button class="tag" type="button" aria-expanded="false">First Intifada</button> at the end of 1987.</p>
+      <p>The March 1979 Egypt-Israel Peace Treaty removed the strategic threat of the Egyptian army from Israel’s southern front, thus freeing the government of Israeli prime minister Menachem Begin and Defense Minister Ariel Sharon to use the Israeli army to destroy the PLO’s estimated 15,000–18,000 fighters in Lebanon. Crippling the Palestinian quasi-state in Lebanon (with its political and military leadership, its bureaucratic organs, and its military formations) would not only rid Israel’s northern border of a hostile force, but would weaken the PLO influence internationally, regionally, and in the occupied <button class="tag" type="button" aria-expanded="false">West Bank</button> and <button class="tag" type="button" aria-expanded="false">Gaza</button>, where Begin’s government was busy establishing Jewish settlements to maintain Israel’s hold on the areas.</p>
+      <p>A July 1981 Israeli-PLO cease-fire agreement engineered by the American government had led to a brief period of peace along the Israeli-Lebanese border, but on 6 June 1982 the Israeli government used the attempted assassination in London of the Israeli ambassador by an anti-PLO Palestinian group as a pretext to launch an invasion of Lebanon. Originally claiming that Israel only wanted to advance 40 kilometers into Lebanon to clear a “security zone,” Sharon quickly ordered the Israeli army to advance toward the capital, <button class="tag" type="button" aria-expanded="false">Beirut</button>. Ultimately, approximately 76,000 Israeli troops, and over 1,000 Israeli tanks, crossed into Lebanon. In addition to fierce fighting with PLO fighters and Lebanese militias allied with the PLO, the Israelis engaged in tank and air battles with Syrian forces that led to the loss of over eighty Syrian aircraft.</p>
+      <p>The Israelis quickly encircled <button class="tag" type="button" aria-expanded="false">West Beirut</button>, site of the PLO’s headquarters, and laid siege to that part of the city throughout the summer, subjecting it to heavy and at times sustained bombardments from land, air, and sea. They made several attempts to enter West Beirut, but succeeded only in conquering open areas south of the city. Eventually Arafat and the beleaguered PLO leadership agreed to evacuate under the terms of another American-brokered agreement that came into effect on 20 August 1982. Some 14,000 PLO fighters left the city under the protection of a multinational force consisting of French, Italian, and American soldiers, who also were supposed to guarantee the safety of Palestinian refugees in West Beirut. Arafat himself left by ship and eventually resettled in <button class="tag" type="button" aria-expanded="false">Tunis</button>, where the PLO established its new headquarters.</p>
+      <p>Under the agreement, Israeli troops were not allowed to enter West Beirut. After the 14 September 1982 assassination of Lebanon’s president-elect, <button class="tag" type="button" aria-expanded="false">Bashir Gemayel</button>, however, Israeli forces entered West Beirut and encircled the <button class="tag" type="button" aria-expanded="false">Shatila refugee camp</button> and the <button class="tag" type="button" aria-expanded="false">Sabra</button> neighborhood. They allowed <button class="tag" type="button" aria-expanded="false">Phalangists</button> (members of the militia that Gemayel had headed) and other anti-PLO Lebanese fighters into the camp, who then murdered more than 3,000 Palestinian civilians. The <button class="tag" type="button" aria-expanded="false">UN</button> condemned the massacre and an Israeli commission of inquiry determined that Sharon bore “personal responsibility” for the crime. Moreover, the massacre highlighted the vulnerability of Palestinian refugees in the absence of PLO forces.</p>
+      <p>As a result of the war, two peace plans emerged that were designed to offer a diplomatic path to negotiations on the Palestinian issue. The first was the Reagan Plan, announced on 1 September 1982 by U.S. President Ronald Reagan. It offered Palestinian autonomy in the West Bank and Gaza, which eventually would be associated politically with Jordan. One week later, the <button class="tag" type="button" aria-expanded="false">Arab League</button> announced the <button class="tag" type="button" aria-expanded="false">Fez Initiative</button>. It was similar to the 7 August 1981 <button class="tag" type="button" aria-expanded="false">Fahd Plan</button>, issued by <button class="tag" type="button" aria-expanded="false">Saudi Arabia</button>’s King <button class="tag" type="button" aria-expanded="false">Fahd</button>, which had called for establishment of a Palestinian state and implied Arab recognition of Israel in return.</p>
+      <p>Another consequence of the Lebanon War was strong dissension within the Palestinian national movement. A major rebellion broke out within Fatah that weakened Arafat’s influence within his own organization. In May 1983, <button class="tag" type="button" aria-expanded="false">Sa'id Muragha</button> (Abu Musa), a high-level Fatah military officer who had organized the defense of Beirut during the war, publicly criticized Arafat for his political positions, including his rapprochement with Jordan, his readiness to consider the Reagan Plan as a basis for negotiations, and his mismanagement of the affairs inside Fatah, such as promoting several undeserving Fatah officers. Soon, with support from Syria, fighters loyal to Abu Musa took over Fatah arms depots, and the rebellion within Fatah spread to include other Palestinian groups hostile to Arafat, including the <button class="tag" type="button" aria-expanded="false">Popular Front for the Liberation of Palestine–General Command</button> (PFLP-GC), led by <button class="tag" type="button" aria-expanded="false">Ahmad Jibril</button>. Fighting then broke out between Arafat loyalists and Abu Musa’s fighters, who were referred to popularly as <button class="tag" type="button" aria-expanded="false">Fatah Uprising</button> (<em>Fatah al-Intifada</em>). Abu Musa’s rebels managed to push the Arafat loyalists out of most of Lebanon despite the fact that Arafat himself traveled to <button class="tag" type="button" aria-expanded="false">Tripoli</button>, in northern Lebanon, to rally his loyal Fatah fighters. Some 4,000 Arafat loyalists eventually accepted a Saudi-brokered deal by which they were evacuated on Greek ships flying the UN flag in December 1983.</p>
+      <p>Beyond the Abu Musa secession, tense polarization emerged within the PLO. On one side, pro-Syrian organizations (PFLP-GC, <button class="tag" type="button" aria-expanded="false">Saiqa</button>, <button class="tag" type="button" aria-expanded="false">Palestinian Popular Struggle Front</button>, Fatah al-Intifada) called for Arafat’s destitution, and even to form an alternative PLO. On the other side, a grouping (<button class="tag" type="button" aria-expanded="false">Popular Front for the Liberation of Palestine</button>, <button class="tag" type="button" aria-expanded="false">Democratic Front for the Liberation of Palestine</button>, <button class="tag" type="button" aria-expanded="false">Palestinian Liberation Front</button>, <button class="tag" type="button" aria-expanded="false">Palestinian Communist Party</button>) emerged that opposed Arafat’s leadership and Palestinian-Jordanian coordination but was not willing to abandon the PLO or work directly under Syrian sponsorship. In March 1984, it constituted the <button class="tag" type="button" aria-expanded="false">Democratic Alliance</button> and started a dialogue with Fatah leadership. The pro-Syrian coalition formed the <button class="tag" type="button" aria-expanded="false">National Alliance</button> in July 1984, criticizing the dialogue conducted by the Democratic Alliance with Fatah.</p>
+      <p>In the meantime, and against the background of PLO political-military losses in the Lebanese arena, the mounting tensions with Syria, and internal dissensions (that erupted as the “<button class="tag" type="button" aria-expanded="false">War of the Camps</button>” in Lebanon between 1985 and 1987), Arafat attempted to preserve the PLO diplomatic status and its role in efforts related to settling the Palestine question. As soon as he withdrew from Tripoli at the end of December 1983, he traveled to <button class="tag" type="button" aria-expanded="false">Cairo</button> and met with Egyptian president <button class="tag" type="button" aria-expanded="false">Husni Mubarak</button>, thus ending Palestinian official boycott of Egypt since <button class="tag" type="button" aria-expanded="false">Anwar al-Sadat</button>’s trip to Israel in November 1977. He also resumed attempts to coordinate with Jordan on the terms that would allow negotiations with Israel. The Arafat-<button class="tag" type="button" aria-expanded="false">Hussein</button> rapprochement opened the way for convening the 17th session of the <button class="tag" type="button" aria-expanded="false">Palestine National Council</button> (PNC) in <button class="tag" type="button" aria-expanded="false">Amman</button> in November 1984, although both the Democratic Alliance and the National Alliance boycotted the meeting. Following this, in February 1985, Arafat reached an agreement with Hussein (“<button class="tag" type="button" aria-expanded="false">Palestinian-Jordanian Joint Action Agreement</button>”) that included creating a joint Palestinian-Jordanian negotiating delegation for any future Arab-Israeli peace talks as well as the principle of establishing a confederation between Jordan and a Palestinian state.</p>
+      <p>The Jordanian-Palestinian agreement left a number of ambiguous points, mainly by not explicitly referring to Resolution 242, as Jordan had requested. The fact is that the approach to the resolution remained a sticking point that prevented any progress in the negotiation process, not only in terms of Palestinian-Jordanian relations, but mainly relative to a possible PLO-<button class="tag" type="button" aria-expanded="false">US</button> dialogue. While the PLO demanded complementing the resolution with a provision recognizing the right of the Palestinian people to self-determination, the United States wanted an unconditional Palestinian acceptance of the resolution as a necessary (though not sufficient) step toward opening such dialogue, and without any US commitment concerning the PLO participation in the negotiation process. This impasse led to the failure of Jordanian-Palestinian talks at the beginning of 1986 and then to the Jordanian decision to terminate the talks. The end of the joint Jordanian-Palestinian action opened the way for the reconciliation between Fatah and the organizations not affiliated with Syria in September 1986 and then to the convening of the 18th session of the PNC in <button class="tag" type="button" aria-expanded="false">Algiers</button> in April 1987.</p>
+      <p>Israel adamantly rejected giving the PLO any role in the negotiations over the future of the West Bank and Gaza, a point made clear when the Israeli air force bombed Arafat’s headquarters in Tunis in October 1985. Israel’s colonizing activities in the occupied territories brought the additional message to the Palestinians in the West Bank and Gaza Strip that occupation would continue. The uprising that broke out in December 1987 showed that the situation could not be so easily contained.</p>
+
+      <div class="author">Michael Fischbach<br><a href="#">See all texts by the author &rarr;</a></div>
+
+      <h2>Selected Bibliography</h2>
+      <ul>
+        <li>al-Hout, Bayan Nuwayhed. <em>Sabra and Shatila: September 1982</em>. London: Pluto Press, 2004.</li>
+        <li>Hussein bin Talal. “The Jordanian-Palestinian Peace Initiative: Mutual Recognition and Territory for Peace.” <em>Journal of Palestine Studies</em> 14, no. 4 (Summer 1985): 11–22.</li>
+        <li>Khalidi, Rashid. <em>Under Siege: P.L.O. Decisionmaking during the 1982 War</em>. New York: Columbia University Press, 1985.</li>
+        <li>Sayigh, Yezid. <em>Armed Struggle and the State: The Palestinian National Movement, 1949–1993</em>. Oxford: Oxford University Press; Washington, DC: Institute for Palestine Studies, 2000.</li>
+        <li>Schiff, Ze’ev, and Ehud Ya’ari. <em>Israel’s Lebanon War</em>. New York: Touchstone, 1985.</li>
+      </ul>
+    </article>
+
+    <div class="rail">
+      <button class="rail__btn" type="button" aria-label="Hide related content" aria-expanded="true" aria-controls="side">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3l5 5-5 5M12 3v10"/></svg>
+      </button>
+    </div>
+
+    <aside class="side" id="side" aria-label="Related content">
+      <div class="side__drawers">
+        <section class="rel-events side__drawer" id="rel-events">
+          <h2>Related Events</h2>
+          <div class="ev-list" id="ev-list"></div>
+        </section>
+        <div class="side__rel side__drawer" id="side-rel">
+          <section>
+            <h2>Related Thematic Chronologies</h2>
+            <a class="card" href="thematic-example-long.html">
+              <img class="card__img" src="assets/thematic/PC_82-55.jpg" alt="">
+              <span><span class="card__y">1982 – 1983</span><span class="card__t">Lebanon War, 1982</span></span>
+            </a>
+          </section>
+          <section>
+            <h2>Related Periods</h2>
+            <a class="card" href="chronologies-overall.html">
+              <img class="card__img" src="assets/web/highlights/hl-08.jpg" alt="">
+              <span><span class="card__y">1982 – 1987</span><span class="card__t">VIII. Palestinian Defeat, Divisions and Survival</span></span>
+            </a>
+          </section>
+          <section>
+            <h2>Related Essays</h2>
+            <a class="card" href="essay-page.html"><img class="card__img" src="assets/web/highlights/hl-15.jpg" alt=""><span class="card__t">Sabra and Shatila, 16-18 September 1982<span class="card__s">A Massacre by Proxy</span></span></a>
+            <a class="card" href="essay-page.html"><img class="card__img" src="assets/web/highlights/hl-06.jpg" alt=""><span class="card__t">The Palestinian National Liberation Movement – Fatah (I)<span class="card__s">1957–1990</span></span></a>
+            <a class="card" href="essay-page.html"><img class="card__img" src="assets/web/highlights/hl-16.jpg" alt=""><span class="card__t">The Popular Front for the Liberation of Palestine – PFLP<span class="card__s">1967–present</span></span></a>
+            <a class="card" href="essay-page.html"><img class="card__img" src="assets/web/highlights/hl-17.jpg" alt=""><span class="card__t">The Democratic Front for the Liberation of Palestine – DFLP<span class="card__s">1969–present</span></span></a>
+            <a class="card" href="essay-page.html"><img class="card__img" src="assets/web/highlights/hl-09.jpg" alt=""><span class="card__t">The First Intifada, 1987-1993<span class="card__s">Exhilaration of Revolt, Promise of Freedom</span></span></a>
+          </section>
+          <section>
+            <h2>Related Biographies</h2>
+            <a class="person" href="biography-page.html">
+              <img class="person__img" src="assets/biographies/Yasser_Arafat.jpeg" alt="">
+              <span><span class="person__y">1929 – 2004</span><span class="person__n">Yasir Arafat</span><span class="person__c">Leadership and Militancy</span></span>
+            </a>
+          </section>
+          <section>
+            <h2>Related Texts</h2>
+            <div class="doc-list">
+              <a class="doc" href="historic-text-page.html"><span class="doc__y">1979</span><span class="doc__t">Peace Treaty between Israel and Egypt</span></a>
+              <a class="doc" href="historic-text-page.html"><span class="doc__y">1981</span><span class="doc__t">Crown Prince Fahd Peace Plan</span></a>
+              <a class="doc" href="historic-text-page.html"><span class="doc__y">1982</span><span class="doc__t">Reagan Plan</span></a>
+              <a class="doc" href="historic-text-page.html"><span class="doc__y">1982</span><span class="doc__t">Twelfth Arab Summit: the Fez Initiative</span></a>
+              <a class="doc" href="historic-text-page.html"><span class="doc__y">1985</span><span class="doc__t">Palestinian-Jordanian Joint Action Agreement</span></a>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="side__bar">
+        <button class="side__tab" type="button" data-drawer="events" aria-expanded="false" aria-controls="rel-events">
+          <span class="side__label"><span class="side__title">Related Events</span><span class="side__count" id="ev-count"></span></span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg>
+        </button>
+        <button class="side__tab" type="button" data-drawer="related" aria-expanded="false" aria-controls="side-rel">
+          <span class="side__label"><span class="side__title">Related content</span><span class="side__count" id="rel-count"></span></span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l5-5 5 5"/></svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="rel-scrim" id="rel-scrim"></div>
+
+<!-- Tag popover: one element, filled for the name that was clicked -->
+<div class="pop" id="pop" role="dialog" aria-labelledby="pop-name" hidden>
+  <button class="pop__close" type="button" id="pop-close" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+  <div class="pop__type" id="pop-type"></div>
+  <p class="pop__name" id="pop-name"></p>
+  <p class="pop__alt" id="pop-alt"></p>
+  <p class="pop__ar" id="pop-ar" lang="ar"></p>
+  <p class="pop__desc" id="pop-desc"></p>
+  <a class="pop__go" id="pop-go" href="#">Search across the encyclopedia <span aria-hidden="true">→</span></a>
+</div>
+
+<!-- Event panel -->
+<div class="scrim" id="scrim"></div>
+<aside class="panel evp" id="evp" aria-label="Event" aria-hidden="true">
+  <div class="panel__in">
+    <div class="panel__top"><button class="panel__close" type="button" id="evp-close">Close</button></div>
+    <p class="evp__date" id="evp-date"></p>
+    <h2 id="evp-title" tabindex="-1"></h2>
+    <dl class="meta" id="evp-meta"></dl>
+    <div class="evp__text"><p id="evp-desc"></p></div>
+    <a class="ev-open" href="chronologies-overall.html">Open event in overall chronology <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+  </div>
+</aside>
+
+<script src="assets/web/site-header.js"></script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  /* ---------- Related events: the four overall chronology events linked to this highlight (live content) ---------- */
+  var EVENTS = [
+    { label: '1982, May 25', date: '25 May 1982', t: 'Sharon Goes to Washington to Get Green Light on Lebanon War',
+      loc: 'USA', actors: 'Israel Governmental, USA Governmental', subjects: 'Diplomatic',
+      desc: 'Defense Minister Ariel Sharon meets with Secretary of State Alexander Haig and presents Israel’s war plan “to rid Lebanon of the PLO’s military and political infrastructure.” Haig’s main concern is that war be triggered by a Palestinian violation of the cease-fire attained in July 1981. Israeli leaders conclude they have a US green light.' },
+    { label: '1982, Jun 3', date: '3 June 1982', t: 'Assassination Attempt of Israeli Ambassador in London',
+      loc: 'Great Britain', actors: 'Palestine Non-Governmental, Israel Governmental', subjects: 'Violence',
+      desc: 'Israeli ambassador Shlomo Argov is shot and critically wounded in London. Israeli leaders take advantage of the event to accuse the PLO of having breached the cease-fire agreement of July 1981. (In fact, the operation against Argov is carried out by the Abu Nidal group, which was opposed to the Fatah leadership and does not involve the Lebanese-Israeli border.)' },
+    { label: '1982, Jun 4', date: '4 June 1982 – 5 June 1982', t: 'Israeli Aerial Bombardment and Palestinian Artillery Across the Lebanon-Israel Border',
+      loc: 'Israel, Lebanon, South Lebanon', actors: 'Israel Governmental, Palestine Quasi-Governmental', subjects: 'Violence',
+      desc: 'Several waves of Israeli aircrafts strike refugee camps in Lebanon, PLO strongholds in Beirut and all over South Lebanon, and the Beirut airport. The PLO responds with rocket and artillery attacks on northern Israel.' },
+    { label: '1982, Jun 5', date: '5 June 1982', t: 'SC Res. 508: Calling Upon all Parties to Cease Military Activities in Lebanon and across Lebanese-Israeli Border',
+      loc: '—', actors: 'UN Inter-Governmental', subjects: 'Diplomatic, Violence',
+      desc: 'The Security Council resolution, which is unanimously passed, expresses its concern at the deterioration of the situation in Lebanon and in the Lebanese-Israeli border area and “calls upon all the parties to the conflict to cease immediately and simultaneously all military activities within Lebanon and across the Lebanese-Israeli border and no later than 0600 hours local time on Sunday, 6 June 1982.”' }
+  ];
+
+  var list = $('#ev-list');
+  EVENTS.forEach(function (ev) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ev-item';
+    b.innerHTML = '<span class="ev-date"></span><span class="ev-title"></span><svg class="ev-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+    b.querySelector('.ev-date').textContent = ev.label;
+    b.querySelector('.ev-title').textContent = ev.t;
+    b.addEventListener('click', function () { openEvent(ev, b); });
+    list.appendChild(b);
+  });
+  $('#ev-count').textContent = EVENTS.length + ' events';
+  $('#rel-count').textContent = $('#side-rel').querySelectorAll('a.card, a.person, a.doc').length + ' items';
+
+  /* ---------- Event panel ---------- */
+  var evp = $('#evp'), scrim = $('#scrim'), lastTrigger = null;
+  function openEvent(ev, trigger) {
+    lastTrigger = trigger;
+    $('#evp-date').textContent = ev.date;
+    $('#evp-title').textContent = ev.t;
+    $('#evp-desc').textContent = ev.desc;
+    var meta = $('#evp-meta'); meta.replaceChildren();
+    [['Location', ev.loc], ['Actors', ev.actors], ['Subjects', ev.subjects]].forEach(function (kv) {
+      var row = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = kv[0];
+      var dd = document.createElement('dd'); dd.textContent = kv[1];
+      row.append(dt, dd); meta.appendChild(row);
+    });
+    evp.classList.add('is-open'); evp.setAttribute('aria-hidden', 'false');
+    scrim.classList.add('is-open');
+    evp.scrollTop = 0;
+    $('#evp-title').focus({ preventScroll: true });
+  }
+  function closeEvent() {
+    if (!evp.classList.contains('is-open')) return false;
+    evp.classList.remove('is-open'); evp.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('is-open');
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    return true;
+  }
+  $('#evp-close').addEventListener('click', closeEvent);
+  scrim.addEventListener('click', closeEvent);
+
+  /* ---------- Tagged names: a small card with the type, the Arabic name and a search link ---------- */
+  var TAGS = {"Palestine Liberation Organization": {"t": "Organization", "alt": "", "ar": "منظمة التحرير الفلسطينية", "d": ""}, "Lebanon": {"t": "Place", "alt": "", "ar": "لبنان", "d": ""}, "Fatah": {"t": "Organization", "alt": "", "ar": "فتح", "d": ""}, "Yasir Arafat": {"t": "Person", "alt": "", "ar": "ياسر عرفات", "d": ""}, "Egypt": {"t": "Place", "alt": "", "ar": "مصر", "d": ""}, "Jordan": {"t": "Place", "alt": "", "ar": "الأردن", "d": ""}, "Syria": {"t": "Place", "alt": "", "ar": "سوريا", "d": ""}, "First Intifada": {"t": "Named Event", "alt": "", "ar": "الانتفاضة الأولى", "d": ""}, "West Bank": {"t": "Place", "alt": "", "ar": "الضفة الغربية", "d": ""}, "Gaza": {"t": "Place", "alt": "", "ar": "غزة", "d": ""}, "Beirut": {"t": "Place", "alt": "", "ar": "بيروت", "d": ""}, "West Beirut": {"t": "Place", "alt": "", "ar": "بيروت الغربية", "d": ""}, "Tunis": {"t": "Place", "alt": "", "ar": "مدينة تونس", "d": ""}, "Bashir Gemayel": {"t": "Person", "alt": "", "ar": "بشير جميّل", "d": ""}, "Shatila refugee camp": {"t": "Place", "alt": "", "ar": "مخيم شاتيلا للاجئين", "d": ""}, "Sabra": {"t": "Place", "alt": "", "ar": "صبرا", "d": ""}, "Phalangists": {"t": "Organization", "alt": "Lebanese Phalangist forces", "ar": "قوات الكتائب اللبنانية", "d": ""}, "UN": {"t": "Organization", "alt": "United Nations", "ar": "", "d": ""}, "Arab League": {"t": "Organization", "alt": "League of Arab States", "ar": "جامعة الدول العربية", "d": "The loose confederation of Arab states founded in March 1945 with its headquarters in Cairo. Its founding members were Egypt, Iraq, Lebanon, Syria, Saudi Arabia, Transjordan, and Yemen."}, "Fez Initiative": {"t": "Named Event", "alt": "", "ar": "مبادرة فاس", "d": ""}, "Fahd Plan": {"t": "Named Event", "alt": "", "ar": "خطة فهد", "d": ""}, "Saudi Arabia": {"t": "Place", "alt": "", "ar": "المملكة العربية السعودية", "d": ""}, "Fahd": {"t": "Person", "alt": "Fahd bin Abdulaziz", "ar": "فهد بن عبد العزيز", "d": ""}, "Sa'id Muragha": {"t": "Person", "alt": "", "ar": "سعيد مراغة", "d": ""}, "Popular Front for the Liberation of Palestine–General Command": {"t": "Organization", "alt": "", "ar": "الجبهة الشعبية لتحرير فلسطين-القيادة العامة", "d": ""}, "Ahmad Jibril": {"t": "Person", "alt": "", "ar": "أحمد جبريل", "d": ""}, "Fatah Uprising": {"t": "Organization", "alt": "Fatah-Intifada", "ar": "فتح الانتفاضة", "d": ""}, "Tripoli": {"t": "Place", "alt": "", "ar": "طرابلس", "d": ""}, "Saiqa": {"t": "Organization", "alt": "", "ar": "الصاعقة", "d": ""}, "Palestinian Popular Struggle Front": {"t": "Organization", "alt": "", "ar": "جبهة النضال الشعبي الفلسطيني", "d": ""}, "Popular Front for the Liberation of Palestine": {"t": "Organization", "alt": "", "ar": "الجبهة الشعبية لتحرير فلسطين", "d": ""}, "Democratic Front for the Liberation of Palestine": {"t": "Organization", "alt": "Popular Democratic Front for the Liberation of Palestine", "ar": "الجبهة الشعبية الديمقراطية لتحرير فلسطين", "d": ""}, "Palestinian Liberation Front": {"t": "Organization", "alt": "", "ar": "جبهة التحرير الفلسطينية", "d": ""}, "Palestinian Communist Party": {"t": "Organization", "alt": "", "ar": "الحزب الشيوعي الفلسطيني", "d": ""}, "Democratic Alliance": {"t": "Organization", "alt": "", "ar": "التحالف الديمقراطي", "d": ""}, "National Alliance": {"t": "Organization", "alt": "", "ar": "التحالف الوطني", "d": ""}, "War of the Camps": {"t": "Named Event", "alt": "", "ar": "حرب المخيمات", "d": ""}, "Cairo": {"t": "Place", "alt": "", "ar": "القاهرة", "d": ""}, "Husni Mubarak": {"t": "Person", "alt": "", "ar": "حسني مبارك", "d": ""}, "Anwar al-Sadat": {"t": "Person", "alt": "", "ar": "أنور السادات", "d": ""}, "Hussein": {"t": "Person", "alt": "King Hussein", "ar": "الملك حسين", "d": ""}, "Palestine National Council": {"t": "Organization", "alt": "", "ar": "المجلس الوطني الفلسطيني", "d": ""}, "Amman": {"t": "Place", "alt": "", "ar": "عمّان", "d": ""}, "Palestinian-Jordanian Joint Action Agreement": {"t": "Named Event", "alt": "", "ar": "اتفاق العمل الفلسطيني - الأردني المشترك", "d": ""}, "US": {"t": "Place", "alt": "United States", "ar": "", "d": ""}, "Algiers": {"t": "Place", "alt": "", "ar": "الجزائر العاصمة", "d": ""}};
+  var ICONS = {
+    'Person': '<circle cx="7" cy="4.5" r="2.5"/><path d="M2 13c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/>',
+    'Place': '<path d="M7 13s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C2.5 8.8 7 13 7 13z"/><circle cx="7" cy="5.5" r="1.6"/>',
+    'Organization': '<rect x="2" y="4" width="10" height="8.5" rx="1"/><path d="M5 4V2h4v2M2 8h10"/>',
+    'Named Event': '<rect x="2" y="3" width="10" height="9.5" rx="1"/><path d="M2 6h10M5 1.5v3M9 1.5v3"/>'
+  };
+  var pop = $('#pop'), openTag = null;
+  function placePop(btn) {
+    var r = btn.getClientRects()[0] || btn.getBoundingClientRect();
+    var w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    var left = Math.min(Math.max(16, r.left + window.scrollX), window.scrollX + vw - w - 16);
+    var top = r.bottom + window.scrollY + 8;
+    /* Not enough room below: open above the name */
+    if (r.bottom + pop.offsetHeight + 16 > window.innerHeight && r.top > pop.offsetHeight + 80) top = r.top + window.scrollY - pop.offsetHeight - 8;
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  function showTag(btn) {
+    var name = btn.textContent, d = TAGS[name] || { t: '', alt: '', ar: '', d: '' };
+    $('#pop-type').innerHTML = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' + (ICONS[d.t] || '') + '</svg>';
+    $('#pop-type').append(d.t);
+    $('#pop-name').textContent = name;
+    $('#pop-alt').textContent = d.alt; $('#pop-alt').hidden = !d.alt;
+    $('#pop-ar').textContent = d.ar; $('#pop-ar').hidden = !d.ar;
+    $('#pop-desc').textContent = d.d; $('#pop-desc').hidden = !d.d;
+    var go = $('#pop-go');
+    if (d.t === 'Person') {
+      go.href = 'biography-page.html';
+      go.innerHTML = 'Open biography <span aria-hidden="true">→</span>';
+      go.setAttribute('aria-label', 'Open the biography of ' + name);
+    } else {
+      go.href = '#';
+      go.innerHTML = 'Search across the encyclopedia <span aria-hidden="true">→</span>';
+      go.setAttribute('aria-label', 'Search across the encyclopedia for ' + name);
+    }
+    if (openTag) openTag.setAttribute('aria-expanded', 'false');
+    openTag = btn; btn.setAttribute('aria-expanded', 'true');
+    pop.hidden = false;
+    placePop(btn);
+    requestAnimationFrame(function () { pop.classList.add('is-open'); });
+  }
+  function hideTag(refocus) {
+    if (!openTag) return false;
+    pop.classList.remove('is-open'); pop.hidden = true;
+    openTag.setAttribute('aria-expanded', 'false');
+    if (refocus) openTag.focus({ preventScroll: true });
+    openTag = null;
+    return true;
+  }
+  $('#text').addEventListener('click', function (e) {
+    var b = e.target.closest('.tag');
+    if (!b) return;
+    if (openTag === b) hideTag(false); else showTag(b);
+  });
+  $('#pop-close').addEventListener('click', function () { hideTag(true); });
+  document.addEventListener('click', function (e) { if (openTag && !e.target.closest('.tag, .pop')) hideTag(false); });
+  window.addEventListener('resize', function () { if (openTag) placePop(openTag); });
+
+  /* ---------- Sidebar: fold it away and centre the text, or open it again ---------- */
+  var bodyEl = $('.body'), railBtn = $('.rail__btn');
+  railBtn.addEventListener('click', function () {
+    var collapsed = bodyEl.classList.toggle('is-collapsed');
+    railBtn.setAttribute('aria-expanded', String(!collapsed));
+    railBtn.setAttribute('aria-label', collapsed ? 'Show related content' : 'Hide related content');
+    hideTag(false);
+  });
+
+  /* ---------- Mobile: two drawers pinned to the bottom, one for related events and one for related content ---------- */
+  var mq = window.matchMedia('(max-width: 960px)');
+  var side = $('#side'), tabs = side.querySelectorAll('.side__tab');
+  var drawers = { events: $('#rel-events'), related: $('#side-rel') };
+  var relScrim = $('#rel-scrim'), openTab = null;
+  function setDrawer(name) {
+    if (name) side.dataset.open = name; else delete side.dataset.open;
+    relScrim.classList.toggle('is-open', !!name);
+    tabs.forEach(function (t) { t.setAttribute('aria-expanded', String(t.dataset.drawer === name)); });
+    Object.keys(drawers).forEach(function (k) { drawers[k].inert = mq.matches && k !== name; });
+    if (name) { drawers[name].scrollTop = 0; hideTag(false); }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      openTab = t;
+      setDrawer(side.dataset.open === t.dataset.drawer ? null : t.dataset.drawer);
+    });
+  });
+  relScrim.addEventListener('click', function () { setDrawer(null); });
+  mq.addEventListener('change', function () { setDrawer(null); });
+  setDrawer(null);
+
+  /* Escape closes the top layer first: event panel, then tag card, then drawer */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (closeEvent()) return;
+    if (hideTag(true)) return;
+    if (side.dataset.open) { setDrawer(null); if (openTab) openTab.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents | Palquest</title>
+<link rel="stylesheet" href="assets/web/site-header.css">
+<style>
+@font-face { font-family: "Suisse Intl"; src: url("assets/fonts/SuisseIntl-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lyon Text"; src: url("assets/fonts/LyonArabicText-Regular-Web.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #06281e; --grey: #a8a39f; --mute: #6b7a73; --rule: #dbdbdb;
+  --hl: #4ca487; --light: #c7d7cd; --soft: #e6f2ec;
+  --f-display: "Lyon Text", Georgia, "Times New Roman", serif;
+  --f-text: "Suisse Intl", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hdr: 60px; --bar: 64px;
+  --edge: max(16px, calc((100% - 1296px) / 2));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font-synthesis: none; background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 20px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; border-radius: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Sticky toolbar (as in the chronologies, biographies and essays) ---------- */
+.bar { position: sticky; top: var(--hdr); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar__in { margin: 0 var(--edge); height: var(--bar); display: flex; align-items: center; gap: 24px; padding: 8px 0; }
+.bar__group { display: flex; align-items: center; gap: 8px; }
+.view-opts { display: contents; }
+.sort-grp { margin-left: auto; }
+.bar__right { display: flex; align-items: center; gap: 16px; }
+.m-tool { display: none; }
+.lbl { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; }
+.search { width: 220px; height: 36px; border: 1px solid var(--rule); border-radius: 6px; padding: 0 16px; font-size: 14px; background: var(--paper); }
+.search::placeholder { color: var(--ink); opacity: .75; }
+.search:focus { outline: 2px solid var(--hl); outline-offset: 1px; border-color: transparent; }
+.dd { height: 36px; border: 0; border-radius: 6px; background: var(--ink); color: #fff; padding: 4px 34px 4px 16px; font-size: 14px; letter-spacing: -.02em; appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 17px) 17px, calc(100% - 12px) 17px; background-size: 5px 5px; background-repeat: no-repeat; transition: background-color .2s var(--ease); }
+.dd:hover { background-color: #0d3d2e; }
+
+/* ---------- Page head ---------- */
+.head { margin: 0; padding: 40px var(--edge) 64px; display: grid; grid-template-columns: 5fr 7fr; column-gap: 24px; align-items: start; border-bottom: 1px solid var(--rule); }
+.head h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 3.8vw, 56px); line-height: 1; letter-spacing: -.01em; }
+.head .lede { margin: 0; font-size: 14px; line-height: 1.4; max-width: 60ch; }
+
+/* ---------- Periods beside the list (as the essay categories) ---------- */
+.cats-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 0 var(--edge); }
+.list { padding-bottom: 80px; min-width: 0; }
+.vtabs { position: sticky; top: calc(var(--hdr) + var(--bar) + 24px); display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 24px 0 0; max-height: calc(100vh - var(--hdr) - var(--bar) - 32px); overflow-y: auto; scrollbar-width: thin; }
+.vtab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 12px; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--grey); cursor: pointer; transition: color .2s var(--ease); }
+.vtab__n { flex: none; font-family: var(--f-text); font-size: 16px; font-weight: 400; line-height: 20px; color: var(--grey); font-variant-numeric: normal; font-feature-settings: normal; }
+.vtab:hover, .vtab:hover .vtab__n { color: var(--hl); }
+.vtab[aria-selected="true"], .vtab[aria-selected="true"] .vtab__n { color: var(--ink); }
+.vtab.is-empty { opacity: .45; }
+.empty { padding: 48px 0; color: var(--grey); font-size: 16px; }
+
+/* Texts: one list of year and title rows, as on the live page, each with the language of the original */
+.list { padding-top: 24px; }
+.trows { border-top: 1px solid var(--rule); max-width: 960px; }
+.trow { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 16px; line-height: 20px; transition: background-color .2s var(--ease); }
+.trow__y { align-self: baseline; color: var(--grey); font-size: 16px; line-height: 20px; }
+.trow__txt { align-self: baseline; }
+.trow__lang { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid var(--rule); border-radius: 999px; font-size: 12px; line-height: 16px; color: var(--mute); white-space: nowrap; vertical-align: 1px; }
+.trow:hover { background: var(--soft); }
+.trow:hover .trow__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Maps: three columns with vertical dividers and a rule above each row, as on the live page.
+   Each map keeps its proportions; very tall maps are capped, so a row does not stretch */
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; }
+.mcard { display: block; padding: 16px 20px 40px; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); text-decoration: none; }
+.mcard:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+.mcard:nth-child(3n) { padding-right: 0; }
+.mcard__img { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; }
+.mcard__img img { display: block; width: auto; max-width: 100%; height: auto; max-height: 360px; transition: transform .5s var(--ease); }
+.mcard__y { display: block; margin-top: 10px; color: var(--grey); font-size: 14px; line-height: 18px; }
+.mcard__t { display: block; margin-top: 2px; font-size: 16px; line-height: 20px; text-wrap: balance; }
+.mcard__a { display: block; margin-top: 2px; color: var(--grey); font-size: 14px; line-height: 18px; }
+.mcard:hover .mcard__img img { transform: scale(1.03); }
+.mcard:hover .mcard__t { color: var(--hl); text-decoration: underline; text-underline-offset: 3px; }
+mark { background: var(--soft); color: inherit; padding: 0 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 960px) {
+  :root { --hdr: 56px; --bar: auto; --edge: 16px; }
+  .head { grid-template-columns: 1fr; row-gap: 24px; padding-top: 36px; padding-bottom: 40px; }
+  .head h1 { font-size: 32px; }
+  .cats-layout { grid-template-columns: 1fr; }
+  /* Periods become a row of chips; it starts at the content margin and scrolls to the screen edge */
+  .vtabs { position: static; max-height: none; flex-direction: row; overflow-x: auto; gap: 8px; padding: 12px var(--edge) 16px; margin: 0 calc(-1 * var(--edge)); scroll-padding-left: var(--edge); scrollbar-width: none; }
+  .vtabs::-webkit-scrollbar { display: none; }
+  .vtab { width: auto; flex: none; align-items: center; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14px; line-height: 18px; white-space: nowrap; color: var(--ink); gap: 8px; }
+  .vtab__n { font-size: 14px; line-height: 18px; color: var(--grey); }
+  .vtab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .vtab[aria-selected="true"] .vtab__n { color: #fff; }
+  .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mcard, .mcard:nth-child(3n), .mcard:nth-child(3n+1) { padding: 12px 12px 28px; border-left: 1px solid var(--rule); }
+  .mcard:nth-child(2n+1) { padding-left: 0; border-left: 0; }
+  .mcard:nth-child(2n) { padding-right: 0; }
+  .mcard__img img { max-height: 260px; }
+  .list { padding-top: 0; }
+  .trow { grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; font-size: 15px; }
+  
+  /* Toolbar: a row with Search, View options and the count; each opens as a row below */
+  .bar__in { display: flex; flex-wrap: wrap; height: auto; gap: 0; padding: 0; }
+  .bar__in > .bar__right { order: 1; }
+  .search { display: none; order: 2; width: 100%; margin: 10px 0; }
+  .bar.is-search-open .search { display: block; }
+  .view-opts { display: none; order: 2; width: 100%; flex-direction: column; gap: 12px; padding: 12px 0; }
+  .bar.is-view-open .view-opts { display: flex; }
+  .view-opts .bar__group { width: 100%; justify-content: space-between; }
+  .view-opts   .view-opts   .sort-grp { margin-left: 0; }
+  .view-opts .dd { width: 60%; }
+  .bar__right { margin: 0; width: 100%; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--rule); }
+  .m-tool { height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; background: none; color: var(--ink); border: 0; border-left: 1px solid var(--rule); font-size: 14px; line-height: 1; white-space: nowrap; cursor: pointer; }
+  .bar__right > .m-tool:first-child { border-left: 0; }
+  .m-tool:hover { background: var(--soft); }
+  .m-tool svg { width: 18px; height: 18px; flex: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="hdr__logo" href="home.html" aria-label="Interactive Encyclopedia of the Palestine Question, home"><picture><source media="(max-width: 960px)" srcset="assets/web/logo-mobile-dark.png"><img src="assets/logo-palquest.svg" alt=""></picture></a>
+  <div class="hdr__spacer"></div>
+  <div class="lang">
+    <button class="hdr__btn lang__btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">English <svg class="lang__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8h14l-7 8z"/></svg><span class="visually-hidden">, change language</span></button>
+    <ul class="lang__menu" id="lang-menu" aria-labelledby="lang-btn">
+      <li><a href="#lang-en" hreflang="en" lang="en" aria-current="true">English <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+      <li><a href="#lang-ar" hreflang="ar"><span lang="ar" dir="rtl">العربية</span> <svg class="lang__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></a></li>
+    </ul>
+  </div>
+  <button class="hdr__btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="menu-scrim" id="menu-scrim"></div>
+<aside class="menu" id="menu" aria-label="Main navigation" aria-hidden="true">
+  <button class="menu__close" type="button" id="menu-close" aria-label="Close menu"><img src="assets/web/close.svg" alt=""></button>
+  <nav class="menu__nav" aria-label="Main navigation">
+    <ul>
+      <li><span class="menu__item">Search</span></li>
+      <li><a class="menu__item" href="chronologies.html">Chronologies</a></li>
+      <li><a class="menu__item" href="essays.html">Essays</a></li>
+      <li><a class="menu__item" href="biographies.html">Biographies</a></li>
+      <li><a class="menu__item" href="places.html">Places</a></li>
+      <li><a class="menu__item" href="documents.html" aria-current="page">Documents</a></li>
+      <li><span class="menu__item">About</span></li>
+    </ul>
+  </nav>
+  <div class="menu__about">
+    <p>Conceived by the Institute for Palestine Studies, the Interactive Encyclopedia of the Palestine Question traces the history of modern Palestine, from the end of the Ottoman era to the present.</p>
+    <a href="https://www.palestine-studies.org/" target="_blank" rel="noopener"><img src="assets/web/ips_sidemenu_logo.png" alt="Institute for Palestine Studies" width="296" height="150"></a>
+  </div>
+</aside>
+
+<section class="head">
+  <h1>Documents</h1>
+  <p class="lede">Explore hundreds of historical texts, photographs, maps and charts.</p>
+</section>
+
+<div class="bar">
+  <div class="bar__in">
+    <input class="search" id="q" type="search" placeholder="Search documents..." aria-label="Search documents">
+    <div class="view-opts" id="view-opts">
+      <div class="bar__group sort-grp">
+        <label class="lbl" for="sort">Sort from</label>
+        <select class="dd" id="sort"><option value="old">Oldest</option><option value="new">Newest</option></select>
+      </div>
+    </div>
+    <div class="bar__right">
+      <button class="m-tool" id="m-search" type="button" aria-label="Search" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="m-tool" id="m-view" type="button" aria-expanded="false" aria-controls="view-opts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>View options</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="cats-layout">
+  <nav class="vtabs" id="types" role="tablist" aria-orientation="vertical" aria-label="Document types"></nav>
+  <main>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<script src="assets/web/documents/texts-data.js"></script>
+<script>
+(function () {
+  /* Texts: all 587 from the live list (texts-data.js), in its order. Every text gets a language label:
+     "(in Arabic)" and "(in French)" at the end of a title become the label, the others are in English */
+  var docs = window.PQ_TEXTS.split('\n').map(function (line, i) {
+    var parts = line.split('|'), y = +parts[0], t = parts[1], lang = 'English';
+    var m = t.match(/\s*\(in (Arabic|French)\)\s*$/);
+    if (m) { lang = m[1]; t = t.slice(0, m.index); }
+    return { k: 'texts', y: y, t: t, lang: lang, i: i, href: 'historic-text-page.html' };
+  });
+
+  /* Maps: the 17 maps of the live list, in its order, with their images (small copies in assets/maps/thumbs).
+     Years from each map page or its title; authors from the live list */
+  var MAPS = [
+    [1899, 'Ottoman Empire - Administrative Division', '1280px-R-_Huber_-_1899_-_Empire_Ottoman_division_administrat', 'R. Huber'],
+    [1911, 'Jerusalem', 'Jerusalem', 'Louis-Hugues Vincent'],
+    [1916, 'Sykes-Picot Agreement', '1916-Map-Sykes-Picot-original', 'Royal Geographical Society'],
+    [1930, 'Jewish Lands and Settlements in Palestine, 1930', 'Jewish_Lands_Settelments_in_Palestine_0', 'Malby & Sons'],
+    [1937, 'Peel Commission Proposes Partition Map', 'PeelCommissionPartitionOriginalMap-page-001_1_1'],
+    [1940, 'Land Transfers Regulations - Zones A and B', '00071706-80-89-05-AF_'],
+    [1944, 'Land in Jewish Possession, 1944', 'Palestine_Index_to_Villages_and_Settlements_showing_Land_in_'],
+    [1946, 'Jewish Agency Partition Proposal, 1946', 'orig_271422844673_115865'],
+    [1947, 'UNSCOP Majority Proposal: Partition Plan', 'tumblr_msp6lb0TI21qhoi9qo1_1280', 'UNSCOP'],
+    [1947, 'UNSCOP Minority Proposal: Federal State Plan', 'M00345_FederatedStatePlan1947', 'UNSCOP'],
+    [1947, 'Land in Jewish Possession, 1947', '00071706-81-BB_-AE_-19'],
+    [1947, 'City of Jerusalem - Boundaries Proposed', 'City_Of_Jerusalem_Boundaries_Proposed'],
+    [1947, 'Partition Plan (Ad Hoc Committee Proposal)', '1947-Map3-adhocCom-Proposal', 'Ad Hoc Committee on the Palestine Question'],
+    [1949, 'Armistice lines of 1949', 'e55f901779c1f8e485256b9800714cef_image0'],
+    [2000, 'Projection of the Final Status Map Presented by Israel - December 2000', 'projection_of_the_Final_Status_Map_Presented_by_Israel_-_Dec', 'Jan de Jong'],
+    [2020, 'Conceptual Map: A Future State of Palestine', '2020-01-28-Peace-to-Prosperity-maps_1_2_page-0001'],
+    [2020, 'Conceptual Map: The State of Israel', '2020-01-28-Peace-to-Prosperity-maps_1_1_page-0001']
+  ];
+  MAPS.forEach(function (m, i) {
+    docs.push({ k: 'maps', y: m[0], t: m[1], i: 1000 + i, href: 'media-page.html', img: 'assets/maps/thumbs/' + m[2] + '.jpg', au: m[3] || '' });
+  });
+
+  var TYPES = [['texts', 'Historical Texts', ['text', 'texts']], ['maps', 'Maps', ['map', 'maps']]];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’'`]/g, ''); }
+  function mark(s) {
+    if (!q) return h(s);
+    var at = norm(s).indexOf(q);
+    if (at < 0) return h(s);
+    return h(s.slice(0, at)) + '<mark>' + h(s.slice(at, at + q.length)) + '</mark>' + h(s.slice(at + q.length));
+  }
+
+  /* ---------- State: the type is kept in the address, so a link can open the maps (documents.html?type=maps) ---------- */
+  var params = new URLSearchParams(location.search);
+  var type = TYPES.some(function (t) { return t[0] === params.get('type'); }) ? params.get('type') : 'texts';
+  var sort = 'old', q = '';
+  function match(d) { return !q || norm(d.t).indexOf(q) > -1 || String(d.y).indexOf(q) === 0; }
+
+  /* ---------- Types: vertical filters on the left (chips on mobile), as the essay categories ---------- */
+  var nav = $('#types');
+  nav.innerHTML = TYPES.map(function (t) {
+    return '<button class="vtab" type="button" role="tab" data-type="' + t[0] + '"><span>' + t[1] + '</span><span class="vtab__n"></span></button>';
+  }).join('');
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('.vtab'); if (!b) return;
+    type = b.dataset.type;
+    history.replaceState(null, '', location.pathname + (type === 'texts' ? '' : '?type=' + type));
+    render();
+    var top = $('.cats-layout').getBoundingClientRect().top + window.scrollY - $('.hdr').offsetHeight - $('.bar').offsetHeight;
+    if (window.scrollY > top) window.scrollTo({ top: top });
+  });
+  $('#sort').addEventListener('change', function () { sort = this.value; render(); });
+  $('#q').addEventListener('input', function () { q = norm(this.value.trim()); render(); });
+
+  /* ---------- Rendering ---------- */
+  function textRow(d) {
+    return '<a class="trow" href="' + d.href + '"><span class="trow__y">' + d.y + '</span>' +
+      '<span class="trow__txt"><span class="trow__t">' + mark(d.t) + '</span>' +
+      '<span class="trow__lang"><span class="visually-hidden">Original language: </span>' + d.lang + '</span></span></a>';
+  }
+  function mediaCard(d) {
+    return '<a class="mcard mcard--' + 'map' + '" href="' + d.href + '"><span class="mcard__img"><img src="' + d.img + '" alt="" loading="lazy" decoding="async"></span>' +
+      '<span class="mcard__y">' + d.y + '</span><span class="mcard__t">' + mark(d.t) + '</span>' + (d.au ? '<span class="mcard__a">' + h(d.au) + '</span>' : '') + '</a>';
+  }
+
+  function render() {
+    var hits = docs.filter(match);
+    /* Counts follow the search; a type with no results is greyed out */
+    nav.querySelectorAll('.vtab').forEach(function (b) {
+      var n = hits.filter(function (d) { return d.k === b.dataset.type; }).length;
+      b.querySelector('.vtab__n').textContent = n;
+      b.classList.toggle('is-empty', n === 0);
+      b.setAttribute('aria-selected', String(b.dataset.type === type));
+    });
+    /* Live order is chronological; Newest reverses it */
+    var shown = hits.filter(function (d) { return d.k === type; });
+    if (sort === 'new') shown = shown.slice().sort(function (a, b) { return b.y - a.y || b.i - a.i; });
+
+    if (!shown.length) { $('#list').innerHTML = '<p class="empty">No documents match.</p>'; return; }
+    $('#list').innerHTML = type === 'texts'
+      ? '<div class="trows">' + shown.map(textRow).join('') + '</div>'
+      : '<div class="mgrid">' + shown.map(mediaCard).join('') + '</div>';
+  }
+
+  render();
+})();
+
+/* Mobile toolbar: search and view options open as rows under the buttons, as in the overall chronology */
+(function () {
+  var bar = document.querySelector('.bar');
+  function bindTool(btnId, cls, focusId) {
+    var b = document.getElementById(btnId);
+    b.addEventListener('click', function () {
+      var open = !bar.classList.contains(cls);
+      bar.classList.toggle(cls, open);
+      b.setAttribute('aria-expanded', String(open));
+      if (open && focusId) document.getElementById(focusId).focus();
+    });
+  }
+  bindTool('m-search', 'is-search-open', 'q');
+  bindTool('m-view', 'is-view-open');
+})();
+</script>
+<script src="assets/web/site-header.js"></script>
+</body>
+</html>

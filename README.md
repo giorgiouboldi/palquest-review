@@ -232,15 +232,19 @@ Prototypes:
 
 ## Essays (desktop and mobile)
 
-Prototypes: [essays.html](essays.html), [essay-page.html](essay-page.html)
+Prototypes:
+- [essays.html](essays.html)
+- [essay-page.html](essay-page.html)
 
-- **Name:** the section formerly called "Highlights" is renamed "Essays", which says more plainly what it holds. Other names considered: Overviews, Introductions, Key Phases / Periods, Narratives, Perspectives.
+- **Name:** I propose to change the name to Essays, but it's just a proposal. I know you have already discussed this internally, but I still think Highlights is not the best wording. Other names considered: Overviews, Narratives, Perspectives.
 - **Design:** the list and the essay page follow the live layout. The one real difference is on mobile, where the related events and related content sit in drawers pinned to the bottom of the screen.
 
 ## Documents (desktop and mobile)
 
-Prototypes: [documents.html](documents.html), [historic-text-page.html](historic-text-page.html) (Balfour Declaration), [media-page.html](media-page.html) (Ottoman Empire - Administrative Division)
+Prototypes:
+- [documents.html](documents.html)
+- [historic-text-page.html](historic-text-page.html) (Balfour Declaration)
+- [media-page.html](media-page.html) (Ottoman Empire - Administrative Division)
 
-- The section stays more or less the same as on the live site: one list with the types as filters on the left and the sorting kept, and document pages with the information on the left and the document on the right.
+- The section stays more or less the same: one list with the types as filters on the left and the sorting kept, and document pages with the information on the left and the document on the right. Added a label with the language of the document.
 - **Improved:** the viewer for documents and maps (zoom, drag, full screen, keyboard) with the transcript set as a printed sheet beside it, and the view options for texts (a language label on every text) and maps (a three-column grid with the author, and a height limit for tall maps).
-- Documents is now linked from the side menu and the home page, and the related texts, maps and photographs on other pages open these templates.

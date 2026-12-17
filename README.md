@@ -23,7 +23,8 @@ Applies to all pages.
 
 ## Home (desktop and mobile)
 
-Prototype: [home.html](home.html)
+**Prototypes**
+- [home.html](home.html)
 
 **Scrolling**
 - The page scrolls more naturally. The intro banner stays in place and the three columns slide up over it.
@@ -61,7 +62,8 @@ Prototype: [home.html](home.html)
 
 ## Chronologies hub (desktop and mobile)
 
-Prototype: [chronologies.html](chronologies.html)
+**Prototypes**
+- [chronologies.html](chronologies.html)
 
 **Content**
 - Each section shows its count between the title and the description: 13 periods (Overall Chronology) and 39 themes (Thematic Chronologies). The count is styled like the years on the live thematic page.
@@ -82,7 +84,8 @@ Prototype: [chronologies.html](chronologies.html)
 
 > **NOTE:** The visualization and the data are not real. They are placeholders, and there are sometimes mistakes in the visualization, content and images.
 
-Prototype: [chronologies-overall.html](chronologies-overall.html)
+**Prototypes**
+- [chronologies-overall.html](chronologies-overall.html)
 
 **Breadcrumb**
 - Breadcrumb: "← Chronologies / Overall Chronology" above the title.
@@ -108,7 +111,8 @@ Prototype: [chronologies-overall.html](chronologies-overall.html)
 
 ## Thematic chronologies (desktop and mobile)
 
-Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
+**Prototypes**
+- [chronologies-thematic.html](chronologies-thematic.html) (list of themes)
 
 **Theme list (chronologies-thematic.html)**
 - Breadcrumb: "← Chronologies / Thematic Chronologies" above the title.
@@ -133,7 +137,8 @@ Prototype: [chronologies-thematic.html](chronologies-thematic.html) (list of the
 
 ## Biographies (desktop and mobile)
 
-Prototype: [biographies.html](biographies.html)
+**Prototypes**
+- [biographies.html](biographies.html)
 
 **Views**
 - Timeline and Grid switch, as in the thematic chronologies.
@@ -158,6 +163,7 @@ Prototype: [biographies.html](biographies.html)
 
 Two versions, both with Edward W. Said as the example person. **The second version is preferred.**
 
+**Prototypes**
 - [biography-page.html](biography-page.html): version 1, timeline sheet
 - [biography-page-2.html](biography-page-2.html): version 2, timeline in the sidebar (preferred)
 
@@ -184,7 +190,7 @@ Two versions, both with Edward W. Said as the example person. **The second versi
 
 > **NOTE:** The content might contain mistakes; consider it a placeholder.
 
-Prototypes:
+**Prototypes**
 - [places.html](places.html) (hub)
 - [places-villages.html](places-villages.html)
 - [places-camps.html](places-camps.html)
@@ -220,7 +226,7 @@ Prototypes:
 
 ## Village and camp pages (desktop and mobile)
 
-Prototypes:
+**Prototypes**
 - [places-village-page.html](places-village-page.html) (Salama)
 - [places-camp-page.html](places-camp-page.html) (Zarqa Refugee Camp)
 
@@ -232,19 +238,25 @@ Prototypes:
 
 ## Highlights/Essays (desktop and mobile)
 
-Prototypes:
+**Prototypes**
 - [essays.html](essays.html)
 - [essay-page.html](essay-page.html)
 
-- **Name:** I propose to change the name to Essays, but it's just a proposal. I know you have already discussed this internally, but I still think Highlights is not the best wording. Other names considered: Overviews, Narratives, Perspectives.
-- **Design:** the list and the essay page follow the live layout. The one real difference is on mobile, where the related events and related content sit in drawers pinned to the bottom of the screen.
+**Name**
+- I propose to change the name to Essays, but it's just a proposal. I know you have already discussed this internally, but I still think Highlights is not the best wording. Other names considered: Overviews, Narratives, Perspectives.
+
+**Design**
+- The list and the essay page follow the live layout. The one real difference is on mobile, where the related events and related content sit in drawers pinned to the bottom of the screen.
 
 ## Documents (desktop and mobile)
 
-Prototypes:
+**Prototypes**
 - [documents.html](documents.html)
 - [historic-text-page.html](historic-text-page.html) (Balfour Declaration)
 - [media-page.html](media-page.html) (Ottoman Empire - Administrative Division)
 
+**Design**
 - The section stays more or less the same: one list with the types as filters on the left and the sorting kept, and document pages with the information on the left and the document on the right. Added a label with the language of the document.
-- **Improved:** the viewer for documents and maps (zoom, drag, full screen, keyboard) with the transcript set as a printed sheet beside it, and the view options for texts (a language label on every text) and maps (a three-column grid with the author, and a height limit for tall maps).
+
+**Improved**
+- The viewer for documents and maps (zoom, drag, full screen, keyboard) with the transcript set as a printed sheet beside it, and the view options for texts (a language label on every text) and maps (a three-column grid with the author, and a height limit for tall maps).

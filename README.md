@@ -230,7 +230,7 @@ Prototypes:
 **Mobile**
 - As on the biography page, the sidebar becomes two bars pinned to the bottom: "Village data" or "Camp data", and "Related content", without counts. Each opens like an accordion; only one is open at a time.
 
-## Essays (desktop and mobile)
+## Highlights/Essays (desktop and mobile)
 
 Prototypes:
 - [essays.html](essays.html)
